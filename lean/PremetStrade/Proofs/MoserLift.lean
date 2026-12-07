@@ -1512,8 +1512,8 @@ theorem cor_4_3_conformal_seq_proof
     obtain ⟨y, yInv, hconf, hyInv, hc1, hc2, hconj⟩ := hKS.surjective φ hmem hbrack hinv
     exact ⟨y, hconf, hpart1 y hconf, yInv, hyInv, hc1, hc2, hconj⟩
 
-/-- **Theorem 4.4 (Exact Separable Isomorphism of Connected Reductive Quotients)**:
-proof matching `Paper/Statements.lean`. -/
+/-- **Theorem 4.4 (Height-Block-Diagonal `F`-Point Section, `Π̃` Compatibility, and Separability Matrix Identities — Partial Formalization)**:
+proof matching `Paper/Statements.lean` (abstract reductive-quotient isomorphism, `ker(Π̃) ≤ R_u` inclusion, and regular two-sided inverse are outside this formalized result). -/
 theorem thm_4_4_reductive_bridge_proof
     {F : Type*} [Field F] {p m : ℕ} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p)
     (n : Fin m → ℕ) (hn : ∀ i : Fin m, 0 < n i)
@@ -1657,8 +1657,8 @@ theorem thm_4_4_reductive_bridge_proof
     have h00 := congrFun (congrFun h0 0) 0
     simp at h00
 
-/-- **Theorem 1.3 (Introduction Summary: Parametric Regular Moser Lift & Separable Reductive Bridge)**:
-proof matching `Paper/Statements.lean`. -/
+/-- **Theorem 1.3 (Introduction Summary: Moser-Lift Family and Compatible `F`-Point Section — Partial Formalization)**:
+proof matching `Paper/Statements.lean` (see `thm_4_2_moser_lift` for base change and `thm_4_4_reductive_bridge` for `σ 1 1 = dpIdMap m` and the two separability matrix identities). -/
 theorem thm_1_3_moser_intro_proof
     {F : Type u} [Field F] {p m : ℕ} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p)
     (n : Fin m → ℕ) (hn : ∀ i : Fin m, 0 < n i)

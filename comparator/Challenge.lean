@@ -259,15 +259,12 @@ theorem cor_4_3_conformal_seq
                  φ D = dpConjDeriv y yInv D) :=
   sorry
 
-/-- **Theorem 4.4 (Exact Separable Isomorphism of Connected Reductive Quotients):**
-For any height-block-diagonal subgroup `S ≤ (L_m ×_{Fr_m} L_m) ∩ H_{A,B}` over `F` (`p > 3`),
-the Parametric Regular Moser Lift `σ(s) = ϕ(s) ∘ ψ_0(s)` of `ψ_0 : S → G(m; n)` satisfies:
-(1) `σ(s) ∈ Stab_{G}(Fˣ ω')`, `Π̃(σ(s)) = s`, `σ(1) = id`;
-(2) for all `s₁, s₂ ∈ S`, the homomorphism discrepancy `σ(s₁) ∘ σ(s₂) ∘ σ(s₁ s₂)⁻¹` lies strictly
-in the unipotent kernel `ker(Π̃)` (i.e., `Π̃(σ(s₁) ∘ σ(s₂)) = Π̃(σ(s₁ s₂))`), so `σ` descends modulo
-`ker(Π̃) ≤ R_u` to a regular two-sided inverse of `Π̃` on `S`;
-(3) differential separability ingredients for `p > 3`: `I_{2k} ∉ sp_{2k}(F)` for every `k ≥ 1`,
-and the root `sl_2`-triple commutator `[e, f] = h ≠ 0` is diagonal and nonzero. -/
+/-- **Theorem 4.4 (Height-Block-Diagonal `F`-Point Section, `Π̃` Compatibility, and Separability Matrix Identities — Partial Formalization):**
+For a first-kind form `ω` over `F` (`p > 3`), establishes:
+(1) a normalized section `σ(M, lam)` on admissible height-block-diagonal `F`-points `(M, lam)` (`InHeightLevi n M` preserving `(constMatrix2 ω, cohomMatrix2 p n ω)` up to `lam`) with `InConformalAutStab p n ω (σ M lam)`, pullback scaling `dpPullback2 (σ M lam) ω = lam • ω`, `piTildeM (σ M lam) = M`, `piTildeU p n (σ M lam) = leviFrob p n M`, and identity normalization `σ 1 1 = dpIdMap m`;
+(2) compatibility after applying `Π̃`: for admissible `(M₁, lam₁)` and `(M₂, lam₂)`, `piTildeM (dpComp (σ M₁ lam₁) (σ M₂ lam₂)) = piTildeM (σ (M₁ * M₂) (lam₁ * lam₂))` and `piTildeU p n (dpComp (σ M₁ lam₁) (σ M₂ lam₂)) = piTildeU p n (σ (M₁ * M₂) (lam₁ * lam₂))`;
+(3) two matrix identities used in the separability argument for `p > 3`: `I_{2k} ∉ sp_{2k}(F)` for every `k ≥ 1`, and the `2 × 2` `sl_2` commutator `e * f - f * e = diag(1, -1) ≠ 0`.
+Outside this formalized result: the abstract separable isomorphism of connected reductive quotients, the inclusion of `ker(Π̃)` in the unipotent radical `R_u`, and descent of `σ` to a regular two-sided inverse. -/
 theorem thm_4_4_reductive_bridge
     {F : Type*} [Field F] {p m : ℕ} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p)
     (n : Fin m → ℕ) (hn : ∀ i : Fin m, 0 < n i)
@@ -297,8 +294,11 @@ theorem thm_4_4_reductive_bridge
      e * f - f * e = ![![1, 0], ![0, -1]] ∧ e * f - f * e ≠ 0) :=
   sorry
 
-/-- **Theorem 1.3 (Introduction Summary: Parametric Regular Moser Lift & Separable Reductive Bridge):**
-Combines Theorem 4.2(B) and Theorem 4.4 into the single introductory statement for `p > 3`. -/
+/-- **Theorem 1.3 (Introduction Summary: Moser-Lift Family and Compatible `F`-Point Section — Partial Formalization):**
+For a first-kind form `ω` over `F` (`p > 3`), establishes:
+(1) a Moser-lift family `lift R` over arbitrary commutative `F`-algebras `R` in universe `u` (including algebras with nilpotents, avoiding extracting `p`-th roots) satisfying the conformal pullback and `Π̃`-preservation specification together with identity normalization `lift R (dpIdMap m) 1 = dpIdMap m`;
+(2) a section `σ(M, lam)` on admissible height-block-diagonal `F`-points `(M, lam)` satisfying `InConformalAutStab`, `piTildeM`/`piTildeU` section equations, and compatibility after applying `Π̃`.
+See `thm_4_2_moser_lift` (Theorem 4.2(B)) for base-change functoriality under `ev : R →ₐ[F] S`, and `thm_4_4_reductive_bridge` (Theorem 4.4) for identity normalization `σ 1 1 = dpIdMap m` of the `F`-point section, pullback scaling, and the two separability matrix identities. Outside this formalized result: the abstract separable isomorphism of connected reductive quotients. -/
 theorem thm_1_3_moser_intro
     {F : Type u} [Field F] {p m : ℕ} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p)
     (n : Fin m → ℕ) (hn : ∀ i : Fin m, 0 < n i)

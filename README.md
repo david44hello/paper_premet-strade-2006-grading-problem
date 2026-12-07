@@ -16,6 +16,12 @@ Over an algebraically closed field $F$ of prime characteristic $p > 3$, we resol
 - **Main Theorem 2:** For every first-kind Hamiltonian simple Lie algebra $L = H(2r;\underline{n};\omega)^{(2)}$, we determine the exact linear algebraic group isomorphism type (not merely up to isogeny) of the connected reductive quotient $\operatorname{Aut}(L)^\circ / R_u(\operatorname{Aut}(L)^\circ)$, the exact maximal toral rank, and the exact solvability criterion, proving that the diagonal stabilizer torus in Skryabin normal coordinates is always maximal.
 - **Parametric Regular Moser Lift:** We upgrade Skryabin's pointwise Moser conjugacy to a regular variety lift avoiding $p$-th roots, whose failure to be a homomorphism lies strictly in the unipotent radical.
 
+## Persistent Identifiers
+
+- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24912412
+- **Zenodo (v1.01):** https://doi.org/10.5281/zenodo.24912413
+- **Hexagon Math:** https://hexagonmath.org/2612.00636
+
 ## Contents
 
 - `paper/premet_strade_grading_v1.01.pdf` — Standalone focused preprint (28 pages).

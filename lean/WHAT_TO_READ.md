@@ -20,7 +20,7 @@ All `24` mapped declarations in `PremetStrade/Paper/Statements.lean` (covering a
   3. `AlgebraicGroupStructure` (Borel 1991; Humphreys 1975): used only for `(2) ↔ (3)` (Borel–Kolchin non-unipotence equivalence) in `prop_2_1_equiv` and the non-unipotence clause of `thm_1_1_main1`. Equivalence `(1) ↔ (2)` (`HasNontrivialZGrading ↔ HasNontrivialGmAction`) is proved unconditionally.
   4. `ReductiveQuotientDescent` (Borel 1991; Humphreys 1975; Section 5 algebraic-group quotient descent): used in `thm_1_2_main2` to lift the unconditional algebraic results (`lem_5_1_conformal_rigidity` and `thm_1_2_algebraic_core`) to the abstract connected reductive quotient $\operatorname{Aut}(L)^\circ / R_u(\operatorname{Aut}(L)^\circ)$.
 
-- **Not formalized in Lean:** Expository Remark 3.2 (`rem:height-uniform`, listed as `NOT COUNTED` in `CLAIM_MAP.tsv`), historical introduction, and bibliography.
+- **Not formalized in Lean:** Expository Remark 3.2 (`rem:caranti-mattarei`, Two-variable precedent, lines 582–584, listed as `NOT COUNTED` in `CLAIM_MAP.tsv`), historical introduction, and bibliography. Also note scope boundaries documented in `CLAIM_MAP.tsv` and `formalization.yaml`: `lem_B_3_kunneth` covers degrees `q = 0, 1, 2` (the exact degrees used in Section 4; printed Lemma B.3 states all degrees), `prop_5_2_strict_section` formalizes the unconditional Part (1) + Appendix C algebraic core (Part (2) quotient and self-dual Type II dual-space transport enter `thm_1_2_main2` via `ReductiveQuotientDescent`), and `thm_4_4_reductive_bridge` / `thm_1_3_moser_intro` formalize the concrete `F`-point height-block-diagonal section `σ`, `ker(Π̃)` homomorphism discrepancy, and differential separability core (while explicit `ev : R →ₐ[F] S` base-change functoriality is proved in `thm_4_2_moser_lift`).
 
 ## 2. File Layout
 
@@ -38,9 +38,9 @@ All `24` mapped declarations in `PremetStrade/Paper/Statements.lean` (covering a
 
 ## 3. Mathematical and Mathlib Notes
 
-- **Imported Mathlib theorems:** The formalization relies on Mathlib's `MvPolynomial` universal evaluation (`MvPolynomial.eval₂Hom`, `MvPolynomial.aeval`), `Matrix.det` and adjugate identities (`Matrix.mul_adjugate`, `Matrix.det_mul`, `Matrix.det_transpose`), `Finset` big operators and `Finset.gcd`/`Finset.lcm`, `Nat.digits`, `Nat.Prime` divisibility and `CharP` Frobenius (`add_pow_char`), `IsAlgClosed` root extraction (used in Proposition 4.1 surjectivity and Proposition 2.1/Theorem 1.2 field roots), `FiniteDimensional` linear algebra (`Module.finrank`, `LinearMap`), and `ZMod` arithmetic for Examples 6.1–6.2.
+- **Imported Mathlib theorems:** The formalization relies on Mathlib's `MvPolynomial` universal evaluation (`MvPolynomial.eval₂Hom`, `MvPolynomial.eval₂_X`), `Matrix.det` and adjugate identities (`Matrix.mul_adjugate`, `Matrix.det_mul`, `Matrix.det_transpose`), `Finset` big operators and `Finset.gcd`/`Finset.lcm`, `Nat.digits`, `Nat.Prime` divisibility and `CharP` Frobenius (`add_pow_char`), `IsAlgClosed` root extraction (used in Proposition 4.1 surjectivity and Proposition 2.1/Theorem 1.2 field roots), `FiniteDimensional` linear algebra (`Module.finrank`, `LinearMap`), and `ZMod` arithmetic for Examples 6.1–6.2.
 - **Constructive ring-functorial cohomology:** `AppendixB2.lean` defines explicit primitives `dpPrim1`, `dpPrim2`, and `powerKillH` over arbitrary `CommRing R` (commuting automatically with every ring homomorphism `φ : R →+* S`), which directly powers the parametric base-change regularity of Theorem 4.2(B) without choosing non-canonical bases or extracting $p$-th roots.
-- **Zero `native_decide`:** Examples 6.1–6.2 use pure kernel reduction over `ZMod 5`, and Example 6.3 is proved symbolically for every field `F` of characteristic `5`.
+- **Zero `native_decide`:** Examples 6.1–6.2 (`Examples61_62.lean`) and Example 6.3 (`Ex63.lean`) use kernel `decide` only on small finite `Fin`/`Finset`/`ZMod 5` checks (zero `native_decide`), with Example 6.3 proved symbolically over every field `F` of characteristic `5`.
 
 ## 4. Verification Summary
 

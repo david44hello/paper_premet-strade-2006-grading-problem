@@ -1,32 +1,11 @@
 # Premet and Strade's (2006) Grading Problem Has an Affirmative Answer: Reductive Quotients of First-Kind Hamiltonian Automorphism Groups
 
-**Author:** Dave Goel  
-**Version:** v1.01 (December 6, 2026)
+## What is in this repository
 
-## Overview
+- [lean/](lean/) — Lean 4 (`v4.35.0`) formalization of all 23 numbered results (`24` mapped declarations) of the paper, with zero custom Lean axioms, zero `native_decide`, and zero `sorry` placeholders anywhere in `lean/PremetStrade/` or `lean/RegistrySolution.lean` (every mapped declaration depends solely on Lean's three standard kernel axioms `propext`, `Classical.choice`, `Quot.sound`):
+  - **18 of 24 mapped declarations** are proved unconditionally without any external mathematical hypotheses — covering the entire Appendix B divided-power coordinate engine (Lemmas B.1, B.3–B.6, Proposition B.2), Lemma 2.2 and Appendix A transitivity across all Cartan families, Theorem 3.1 (explicit closed-form primitive diagonal tori for all Skryabin normal forms), Proposition 4.1, Theorem 4.2 (Pointwise and Parametric Regular Moser Lift over arbitrary commutative $F$-algebras $R$ with zero $p$-th roots), Theorem 4.4, Theorem 1.3, Lemma 5.1 (universal conformal rigidity), Proposition 5.2 and Appendix C (cumulative Frobenius transport, strict embeddings, backward polynomial normalization), Theorem 1.2's full algebraic core ($\Lambda_{\mathrm{cent}}$, $c_{\min}$, $\ker(dm) = 0$, exact $\mu_2^{\mathrm{diag}}$ vs $\{1\}$ parity trichotomy, maximal toral rank and rank-1 criteria), and Examples 6.1–6.3.
+  - **6 of 24 mapped declarations** (`thm_1_1_main1`, `thm_1_2_main2`, `prop_2_1_equiv`, `prop_2_3_sep_aut`, `thm_2_4_non_h1`, `cor_4_3_conformal_seq`) take explicit named `Prop` hypotheses (`PremetStrade/Defs/ExternalInputs.lean`) for published classification and algebraic-group theorems while proving all underlying algebraic subclaims unconditionally.
+  - Includes the self-contained Mathlib-only 4-theorem unconditional Palomar challenge (`lean/RegistryChallenge.lean`, `290` lines, statement-side Comparator scaffolding with 4 deliberate `sorry` placeholders), solution entry point (`lean/RegistrySolution.lean`), `lean/comparator.json`, `lean/formalization.yaml`, reading guide ([lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md)), claim map ([lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv)), proof steps ([lean/PROOF_STEPS.tsv](lean/PROOF_STEPS.tsv)), audit notes ([lean/AUDIT_NOTES.md](lean/AUDIT_NOTES.md)), kernel axiom report ([lean/AUDIT.md](lean/AUDIT.md)), and verification scripts ([lean/scripts/check.sh](lean/scripts/check.sh)).
+- [comparator/](comparator/) — All 24 mapped theorem statements with their proofs left open (`comparator/Challenge.lean`) and configuration for comparing them against `PremetStrade` with `lake comparator`.
 
-This repository accompanies the standalone preprint:
-
-> **Premet and Strade's (2006) Grading Problem Has an Affirmative Answer: Reductive Quotients of First-Kind Hamiltonian Automorphism Groups**  
-> Dave Goel
-
-Over an algebraically closed field $F$ of prime characteristic $p > 3$, we resolve the twenty-year-old grading and non-unipotence question of Alexander Premet and Helmut Strade (Problem 4 of their 2006 classification survey) completely in the affirmative:
-
-- **Main Theorem 1:** Every finite-dimensional simple Lie algebra $L$ over $F$ admits a nontrivial $\mathbb{Z}$-grading $L = \bigoplus_{i \in \mathbb{Z}} L_i$ with $L_0 \neq L$ (equivalently, $\operatorname{Aut}(L)^\circ$ contains a nontrivial one-dimensional algebraic torus $\mathbb{G}_m$ and is never unipotent), with explicit closed-form primitive integer weights across all classification families and all Skryabin normal forms.
-- **Main Theorem 2:** For every first-kind Hamiltonian simple Lie algebra $L = H(2r;\underline{n};\omega)^{(2)}$, we determine the exact linear algebraic group isomorphism type (not merely up to isogeny) of the connected reductive quotient $\operatorname{Aut}(L)^\circ / R_u(\operatorname{Aut}(L)^\circ)$, the exact maximal toral rank, and the exact solvability criterion, proving that the diagonal stabilizer torus in Skryabin normal coordinates is always maximal.
-- **Parametric Regular Moser Lift:** We upgrade Skryabin's pointwise Moser conjugacy to a regular variety lift avoiding $p$-th roots, whose failure to be a homomorphism lies strictly in the unipotent radical.
-
-## Persistent Identifiers
-
-- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24912412
-- **Zenodo (v1.01):** https://doi.org/10.5281/zenodo.24912413
-- **Hexagon Math:** https://hexagonmath.org/2612.00636
-
-## Contents
-
-- `paper/premet_strade_grading_v1.01.pdf` — Standalone focused preprint (28 pages).
-- `paper/premet_strade_grading_v1.01.tex` — Single-source LaTeX file compiling identically to the PDF above.
-
-## License
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

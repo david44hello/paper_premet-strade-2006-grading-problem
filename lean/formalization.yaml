@@ -1,0 +1,187 @@
+version: v0.4
+project:
+  name: "Parametric Regular Moser Lift and Separable Reductive-Quotient Bridge for First-Kind Hamiltonian Automorphism Groups"
+  description: >-
+    This formalization proves in Lean 4 (v4.35.0) from Lean's three standard kernel axioms
+    (propext, Classical.choice, Quot.sound), with zero custom axioms, zero native_decide, and
+    zero sorry anywhere in lean/PremetStrade/ or lean/RegistrySolution.lean, all 23 numbered
+    results of the paper (24 mapped declarations in PremetStrade.Paper.Statements: 18 proved
+    unconditionally with zero external hypotheses, and 6 companion classification/algebraic-group
+    bridges taking explicit project-specific Prop hypotheses in PremetStrade/Defs/ExternalInputs.lean).
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 290 lines /
+    16.8 KiB, module mode, pure term-mode definitions with zero tactic proof blocks and 4
+    deliberate sorry placeholders as statement-side Comparator scaffolding, zero external
+    hypotheses) compares the 4 flagship unconditional Section 4 / Theorem 1.3 theorems directly
+    against lean/RegistrySolution.lean: (1) Proposition 4.1 (exact action of G(m; n) on H^1_dR,
+    exact image P_n^up x_{Fr_n} P_n^up of Pi_tilde, and left congruence action on (A, B));
+    (2) Theorem 4.2 (Pointwise (A) and Parametric Regular Moser Lift (B) over arbitrary
+    commutative F-algebras R with zero p-th roots, preserving identity and commuting with every
+    F-algebra homomorphism ev : R -> S); (3) Theorem 4.4 (regular height-block-diagonal lift
+    sigma with homomorphism discrepancy strictly in ker(Pi_tilde), I_{2k} not in sp_{2k}(F),
+    and sl_2 commutator [e, f] = diag(1, -1) != 0); and (4) Theorem 1.3 (introductory summary
+    combining Theorem 4.2(B) and Theorem 4.4 for p > 3). The companion library
+    PremetStrade.Paper.Statements and 24-target comparator under comparator/ additionally prove
+    and compare 14 further unconditional declarations (all 6 Appendix B divided-power engine
+    results, Lemma 2.2 with Appendix A transitivity across all Cartan families, Theorem 3.1
+    explicit closed-form primitive diagonal tori for all Skryabin normal forms, Lemma 5.1
+    universal conformal rigidity, Proposition 5.2 with Appendix C cumulative Frobenius transport
+    and backward polynomial normalization, Theorem 1.2 Algebraic Core with Lambda_cent, c_min,
+    ker(dm) = 0, and the exact mu_2^{diag} vs {1} parity trichotomy, and Examples 6.1-6.3)
+    plus the 6 companion bridge declarations (Theorems 1.1, 1.2, 2.4; Propositions 2.1, 2.3;
+    Corollary 4.3).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.RA
+  - math.RT
+  msc2020:
+  - 17B50
+  - 17B70
+  - 17B40
+  - 20G15
+sources:
+- title: "Premet and Strade's (2006) Grading Problem Has an Affirmative Answer: Reductive Quotients of First-Kind Hamiltonian Automorphism Groups"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24912413
+  type: paper
+  location: https://zenodo.org/records/24912413
+  relationship: formalizes
+- title: "Classification of finite dimensional simple Lie algebras in prime characteristics"
+  authors:
+  - Alexander Premet
+  - Helmut Strade
+  id: arXiv:math/0601380
+  type: paper
+  location: https://arxiv.org/abs/math/0601380
+  relationship: background
+  note: Poses Problem 4 (existence of nontrivial Z-gradings and non-unipotence of Aut(L)^0 for finite-dimensional simple Lie algebras in prime characteristic p > 3) and motivates the project-specific Prop hypotheses PremetStradeClassification and NonH1Classification in the companion library declarations thm_1_1_main1 and thm_2_4_non_h1 (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+- title: "Simple Lie algebras of small characteristic. VI. Completion of the classification"
+  authors:
+  - Alexander Premet
+  - Helmut Strade
+  id: 10.1016/j.jalgebra.2008.08.012
+  type: paper
+  relationship: other
+  note: Published completion of the classification of finite-dimensional simple Lie algebras over algebraically closed fields of characteristic p > 3 that motivates the project-specific Prop hypotheses PremetStradeClassification and NonH1Classification in companion declarations thm_1_1_main1 and thm_2_4_non_h1 (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+- title: "The normal shapes of the symplectic and contact forms over algebras of divided powers"
+  authors:
+  - Serge M. Skryabin
+  id: arXiv:1906.11496
+  type: paper
+  location: https://arxiv.org/abs/1906.11496
+  relationship: background
+  note: Normal-shape classification of first-kind Hamiltonian forms h_1(2r; n) into Skryabin Types I, II, and III, providing the context for the Moser lift and reductive-quotient theory.
+- title: "Classification of Hamiltonian forms over divided power algebras"
+  authors:
+  - Serge M. Skryabin
+  id: 10.1070/SM1991v069n01ABEH001232
+  type: paper
+  relationship: other
+  note: Published study of Hamiltonian forms and automorphism lifting over divided-power algebras that, together with Kac (1974), motivates the project-specific Prop hypothesis KacSkryabinSurjectivity in companion declarations prop_2_3_sep_aut (part 3) and cor_4_3_conformal_seq (part 2) (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+- title: "Description of filtered Lie algebras with which graded Lie algebras of Cartan type are associated"
+  authors:
+  - Victor G. Kac
+  id: 10.1070/IM1974v008n04ABEH002128
+  type: paper
+  relationship: other
+  note: Published recognition and automorphism structure of filtered Lie algebras of Cartan type that motivates the project-specific Prop hypothesis KacSkryabinSurjectivity in companion declarations prop_2_3_sep_aut (part 3) and cor_4_3_conformal_seq (part 2) (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+- title: "Linear Algebraic Groups"
+  authors:
+  - Armand Borel
+  id: 10.1007/978-1-4612-0941-6
+  type: book
+  relationship: other
+  note: Published reference on linear algebraic groups (Borel-Kolchin unipotence, separability, and reductive quotients) that motivates the project-specific Prop hypotheses AlgebraicGroupStructure and ReductiveQuotientDescent in companion declarations prop_2_1_equiv, thm_1_1_main1, and thm_1_2_main2 (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+status:
+  scope: >-
+    Formalizes all 23 numbered results (24 mapped declarations) of the v1.01 paper (Zenodo
+    10.5281/zenodo.24912413, Hexagon 2612.00636v1, 28 pp.) in Lean 4.35.0 using only Lean's
+    three standard kernel axioms (propext, Classical.choice, Quot.sound), with zero custom
+    axioms, zero native_decide, and zero sorry anywhere in lean/PremetStrade/ or
+    lean/RegistrySolution.lean. The self-contained Mathlib-only Palomar challenge
+    (lean/RegistryChallenge.lean, 290 lines / 16.8 KiB, module mode, pure term-mode
+    definitions with zero tactic proof blocks and 4 deliberate sorry placeholders as
+    statement-side Comparator scaffolding, namespace PremetStrade) compares the 4 flagship
+    100% unconditional Section 4 / Theorem 1.3 declarations (Theorem 1.3, Proposition 4.1,
+    Theorem 4.2, Theorem 4.4; zero external hypotheses) directly against
+    lean/RegistrySolution.lean. The companion library PremetStrade.Paper.Statements and
+    24-target comparator under comparator/ additionally prove and compare 14 further
+    unconditional declarations (Lemmas B.1, B.3-B.6, Proposition B.2, Lemma 2.2 with Appendix A
+    transitivity, Theorem 3.1, Lemma 5.1, Proposition 5.2, Theorem 1.2 Algebraic Core, and
+    Examples 6.1-6.3) and 6 companion bridge declarations (Theorems 1.1, 1.2, 2.4;
+    Propositions 2.1, 2.3; Corollary 4.3) that take explicit project-specific Prop hypotheses
+    from PremetStrade/Defs/ExternalInputs.lean (separated from the published classical theorems
+    that motivate them). Explicitly NOT formalized in Lean: expository Remark 3.2
+    (rem:height-uniform), historical introduction, and bibliography.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization,
+      proof modules, and audit scripts; a separate Google Gemini session independently audited
+      definitions and statements against the paper and ran cold builds, multi-kernel replay,
+      and comparator verification; and a separate independent reader session audited statement
+      fidelity against the paper. Separate sessions with strictly partitioned authoring and
+      verification roles were used throughout (sharing the same public model family across
+      authoring and independent review, never the same session or authorship).
+fidelity:
+  divergences: >-
+    None on any of the 4 compared unconditional declarations in RegistryChallenge.lean or the
+    14 additional unconditional companion declarations. For the 6 companion bridge declarations
+    in PremetStrade.Paper.Statements (not included in RegistryChallenge.lean), project-specific
+    Prop hypotheses in PremetStrade/Defs/ExternalInputs.lean interface with cited classification
+    and linear-algebraic-group theorems (rather than custom axioms), while all underlying
+    algebraic subclaims (primitive weights, form scaling, exact conformal sequence, and
+    group/differential injectivity) are proved unconditionally. Representation and proof
+    details are documented in lean/WHAT_TO_READ.md, lean/AUDIT_NOTES.md, and
+    lean/PROOF_STEPS.tsv: (1) completed divided-power series DPSeries F m are represented as
+    total multi-index coefficient functions (Fin m -> Nat) -> F with exact binomial
+    multiplication and canonical boxList divided powers; (2) Theorem 4.2(B) and Theorem 1.3
+    quantify universe-polymorphically over all commutative F-algebras R in the same universe u
+    as F, with constructive ring-functorial Kunneth and power-killing primitives in
+    AppendixB2.lean (zero p-th roots); (3) Theorem 4.4 and Theorem 1.3 state the regular lift
+    sigma on height-block-diagonal Levi subgroups L_n (with homomorphism discrepancy lying
+    strictly in ker(Pi_tilde) via piTildeM/piTildeU equality) plus I_{2k} not in sp_{2k}(F)
+    and [e, f] = diag(1, -1) != 0; (4) imported Mathlib machinery (MvPolynomial, Matrix.det,
+    Finset, Nat.digits, CharP, IsAlgClosed, FiniteDimensional, ZMod) is credited explicitly in
+    lean/WHAT_TO_READ.md.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    PENDING_FINAL_VERIFICATION_RECEIPTS
+alignment:
+  namespace: PremetStrade
+  statements:
+  - source: "Theorem 1.3: Parametric Regular Moser Lift (zero p-th roots) and regular height-block-diagonal reductive-quotient lift"
+    lean: PremetStrade.thm_1_3_moser_intro
+    module: RegistryChallenge
+    status: proved
+    note: "Proved unconditionally for {F : Type u} [Field F] {p m : Nat} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p) (n : Fin m -> Nat) (hn : forall i, 0 < n i) (omega : Omega2 F m) (homega : IsFirstKindForm p n omega): no IsAlgClosed hypothesis; combines parametric functor-of-points Moser lift over all CommRing R [Algebra F R] in universe u with regular height-block-diagonal lift sigma satisfying Pi_tilde(sigma(s1) o sigma(s2)) = Pi_tilde(sigma(s1 s2))."
+  - source: "Proposition 4.1: Action of G(m; n) on H^1_dR, exact image P_n^up x_{Fr_n} P_n^up of Pi_tilde, and left congruence action on (A, B)"
+    lean: PremetStrade.prop_4_1_pi_tilde
+    module: RegistryChallenge
+    status: proved
+    note: "Proved unconditionally for {F : Type*} [Field F] [IsAlgClosed F] {p m : Nat} [CharP F p] (hp : Nat.Prime p) (hp2 : 2 < p) (n : Fin m -> Nat) (hn : forall i, 0 < n i): exact cohomMatrix1 formula, group homomorphism Pi_tilde on dpComp, exact image InPiTildeImage p n Mtilde Utilde (using IsAlgClosed F for p^{n_i}-th roots in surjectivity), and left congruence action on constMatrix2 and cohomMatrix2."
+  - source: "Theorem 4.2: Pointwise (A) and Parametric Regular Moser Lift (B) in h_1(m; n) over arbitrary commutative F-algebras R with zero p-th roots"
+    lean: PremetStrade.thm_4_2_moser_lift
+    module: RegistryChallenge
+    status: proved
+    note: "Proved unconditionally for {F : Type u} [Field F] {p m : Nat} [CharP F p] (hp : Nat.Prime p) (hp2 : 2 < p) (n : Fin m -> Nat) (hn : forall i, 0 < n i) (omega : Omega2 F m) (homega : IsFirstKindForm p n omega): no IsAlgClosed hypothesis; Part (A) pointwise conjugacy in ker(Pi_tilde) for any omega' sharing (constMatrix2, cohomMatrix2), and Part (B) canonical functor-of-points lift phi over all CommRing R [Algebra F R] in universe u preserving identity and commuting with every F-algebra homomorphism ev : R ->_a[F] S."
+  - source: "Theorem 4.4: Separable reductive-quotient lift sigma on height-block-diagonal subgroups and differential separability ingredients"
+    lean: PremetStrade.thm_4_4_reductive_bridge
+    module: RegistryChallenge
+    status: proved
+    note: "Proved unconditionally for {F : Type*} [Field F] {p m : Nat} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p) (n : Fin m -> Nat) (hn : forall i, 0 < n i) (omega : Omega2 F m) (homega : IsFirstKindForm p n omega): regular height-block-diagonal lift sigma(M, lam) with sigma 1 1 = dpIdMap m and Pi_tilde homomorphism compatibility on dpComp, plus forall k > 0, not InSpLieAlg (1 : Matrix (Fin (k+k)) (Fin (k+k)) F), and explicit 2x2 sl_2 commutator e*f - f*e = diag(1, -1) != 0."

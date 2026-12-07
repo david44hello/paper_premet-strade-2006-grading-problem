@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "PremetStrade.thm_1_3_moser_intro",
+    "PremetStrade.prop_4_1_pi_tilde",
+    "PremetStrade.thm_4_2_moser_lift",
+    "PremetStrade.thm_4_4_reductive_bridge"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -161,7 +161,24 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    PENDING_FINAL_VERIFICATION_RECEIPTS
+    An independent verifier executed cold bash scripts/check.sh from empty (2,080 jobs, 7m27s,
+    exit 0, 0 warnings, clean working tree, 24/24 declarations strictly propext,
+    Classical.choice, Quot.sound), RegistrySolution build (2.1s) and leanchecker
+    RegistrySolution (exit 0), independent 24-declaration #print axioms probe (rows 24 = 24
+    standard-only + 0 with cited axioms, error lines 0), whole-library kernel_replay.sh
+    (14m43s, 25 non-empty modules plus 1 empty parent = 26 inventoried, 1,237/1,237 safe
+    names, missing=0, 23,538 declaration records, 181,830,731 bytes, export SHA-256
+    f62b66308f5f9d9fc4bc8de01d52bdca166bf43260c6eb74b454f24682cc9399, 6/6 configured export
+    checkers accepted: leanchecker 99s, leanchecker-paranoid 108s, lean4lean 23,535 decls
+    168s, bundled nanoda 24,789 decls 33s, con-leche 23,538 decls 60s, con-ron 23,538 decls
+    21s), separate standalone nanoda 0.4.32 run on the retained export (24,789 declarations,
+    zero errors, 31.6s, 193.8 MiB RSS), sandboxed 3-mode 4-target lake comparator on
+    RegistryChallenge vs RegistrySolution (standard 1m35s, external nanoda 0.4.32 1m21s,
+    6-kernel --paranoid 3m51s with lean4lean 14,874 and con-leche/con-ron 14,877), sandboxed
+    3-mode 24-target lake comparator on comparator/Challenge.lean vs PremetStrade (standard
+    2m39s, external nanoda 0.4.32 3m32s, 6-kernel --paranoid 10m33s with lean4lean 23,184 and
+    con-leche/con-ron 23,187), and a mutated-definition negative control changing n j < n i to
+    n j <= n i in InParabolicUp in RegistryChallenge.lean (properly rejected, exit 1, 45s).
 alignment:
   namespace: PremetStrade
   statements:

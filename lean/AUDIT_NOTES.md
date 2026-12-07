@@ -1,6 +1,6 @@
 # Audit Notes
 
-Target paper text: `paper/premet_strade_grading_v1.01.tex` (v1.01, 28 pp., 1,239 lines, Zenodo `10.5281/zenodo.24912413`, Hexagon `2612.00636v1`, TeX MD5 `91b47f22a7c82d2544eeaae36e4052ed`, PDF `paper/premet_strade_grading_v1.01.pdf` MD5 `c74c936da6c02491b35010ae13fa2614`).
+Target paper text: `paper/premet_strade_grading_v1.01.tex` (on `main`; v1.01, 28 pp., 1,239 lines, Zenodo `10.5281/zenodo.24912413`, Hexagon `2612.00636v1`, TeX MD5 `91b47f22a7c82d2544eeaae36e4052ed`, PDF `paper/premet_strade_grading_v1.01.pdf` MD5 `c74c936da6c02491b35010ae13fa2614`).
 
 ## Scope & Axiom Summary
 

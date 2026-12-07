@@ -44,6 +44,13 @@ All `24` mapped declarations in `PremetStrade/Paper/Statements.lean` (covering a
 
 ## 4. Verification Summary
 
-`PENDING_FINAL_VERIFICATION_RECEIPTS`
+Verified independently from a cold build (`Lean v4.35.0`, `Mathlib v4.35.0`) on the exact frozen Lean and comparator sources:
+
+- **Cold `bash scripts/check.sh` from empty:** PASS (`2,080` jobs, `7m 27s`, `0` errors, `0` warnings, clean working tree, `AUDIT.md` exact match, all `24/24` mapped declarations strictly `[propext, Classical.choice, Quot.sound]`), plus `lake --no-cache build RegistrySolution` (`2.1s`) and `lake env leanchecker RegistrySolution` (PASS).
+- **Whole-library kernel replay (`bash scripts/kernel_replay.sh`, `14m 43s`):** PASS — `26` inventoried modules (`25` non-empty + `1` empty parent `PremetStrade`), `1,237/1,237` safe names (`missing=0`), `23,538` declaration records (`181,830,731` bytes, export SHA-256 `f62b66308f5f9d9fc4bc8de01d52bdca166bf43260c6eb74b454f24682cc9399`), accepted by all 6 export checkers: `leanchecker` (`99 s`), `leanchecker-paranoid` (`108 s`), `lean4lean` (`23,535` decls, `168 s`), bundled `nanoda` (`24,789` decls, `33 s`), `con-leche --verified` (`23,538` decls, `60 s`), and `con-ron --verified` (`23,538` decls, `21 s`).
+- **Standalone `nanoda 0.4.32`:** PASS on the same export `f62b6630...` (`Checked 24789 declarations with no typechecker errors`, `31.6 s`, `193.8 MiB` RSS).
+- **Sandboxed `lake comparator` (`6` positive modes + `1` mutated-definition negative control = `7/7` PASS):**
+  - `lean/comparator.json` (`RegistryChallenge` vs `RegistrySolution`, 4 flagship unconditional targets): standard PASS (`1m 35s`), external `nanoda 0.4.32` PASS (`1m 21s`), `--paranoid` (6 kernels: `nanoda`, `leanchecker-paranoid`, `lean4lean` `14,874`, `con-leche` `14,877`, `con-ron` `14,877`, Lean default) PASS (`3m 51s`), mutated-definition negative control (`InParabolicUp`: `n j < n i` → `n j ≤ n i`) properly rejected (`exit 1`, `45 s`).
+  - `comparator/comparator.json` (`comparator/Challenge.lean` vs `PremetStrade`, all 24 mapped targets): standard PASS (`2m 39s`), external `nanoda 0.4.32` PASS (`3m 32s`), `--paranoid` (6 kernels: `leanchecker-paranoid`, `lean4lean` `23,184`, `nanoda`, `con-leche` `23,187`, `con-ron` `23,187`, Lean default) PASS (`10m 33s`).
 
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

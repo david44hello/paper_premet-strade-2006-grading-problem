@@ -1,0 +1,1239 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fQ}{\mathfrak{Q}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\fk}{\mathfrak{k}}
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bs}{\mathbf{s}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\htroot}{\operatorname{ht}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\strict}{\mathrm{strict}}
+\newcommand{\conf}{\mathrm{conf}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\cent}{\mathrm{cent}}
+\newcommand{\sd}{\mathrm{sd}}
+\newcommand{\nsd}{\mathrm{nsd}}
+\newcommand{\up}{\mathrm{up}}
+\newcommand{\np}{\mathrm{np}}
+\newcommand{\Moser}{\mathrm{Moser}}
+\newcommand{\tors}{\operatorname{tors}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\psl}{\mathfrak{psl}}
+\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\fgl}{\mathfrak{gl}}
+\newcommand{\fsp}{\mathfrak{sp}}
+
+\title{\textbf{Premet and Strade's (2006) Grading Problem Has an Affirmative Answer: Reductive Quotients of First-Kind Hamiltonian Automorphism Groups}}
+\author{Dave Goel}
+\date{First version: December 6, 2026. This version: December 6, 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $F$ be an algebraically closed field of characteristic $p > 3$. In Problem~4 of their 2006 classification survey, Alexander Premet and Helmut Strade asked whether every finite-dimensional simple Lie algebra $L$ over $F$ admits a nontrivial $\Z$-grading $L = \bigoplus_{i \in \Z} L_i$ with $L_0 \neq L$, or equivalently whether the identity component $\Aut(L)^\circ$ of its automorphism group is never unipotent. We resolve Premet and Strade's grading problem completely in the affirmative. Every finite-dimensional simple Lie algebra over $F$ admits a nontrivial $\Z$-grading, and for every filtered Cartan-type simple Lie algebra we exhibit explicit closed-form primitive integer weights defining a closed one-dimensional torus $\Gm \hookrightarrow \Aut(L)^\circ$ across all classification families and all Skryabin normal forms, including deformed first-kind Hamiltonian algebras $H(2r;\underline{n};\omega)^{(2)}$. We also determine the exact linear algebraic group isomorphism type (not merely up to isogeny) of the connected reductive quotient $\Aut(L)^\circ / R_u(\Aut(L)^\circ)$, the exact maximal toral rank, and the exact solvability criterion for every first-kind Hamiltonian simple Lie algebra; the unipotent radicals and finite component groups of $\Aut(L)$ remain open in general. The connected reductive quotient exhibits a sharp trichotomy controlled by balanced periodic summands and a central $\mu_2$-coupling generalizing $\GSp_{2m}$, and the diagonal stabilizer torus in Skryabin normal coordinates is always a maximal torus of $\Aut(L)^\circ$. To establish this algebraic-group isomorphism, we upgrade Skryabin's pointwise Moser conjugacy to a regular parametric lift avoiding $p$-th roots, whose failure to be a homomorphism lies strictly in the unipotent radical.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 17B50, 17B40, 17B70, 20G15.\\
+\noindent\textbf{Keywords:} modular Lie algebras, simple Lie algebras, Premet--Strade Problem~4, $\Z$-gradings, Hamiltonian Lie algebras, divided-power differential forms, connected reductive quotient, Moser lift.
+
+\section{Introduction and Main Results}
+
+\begin{figure}[p]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    prior/.style={fill=green!16!teal!12, draw=green!45!black, line width=0.9pt, rounded corners=2pt},
+    newres/.style={fill=teal!52!green!66, draw=green!20!black, line width=1.25pt, rounded corners=2pt, postaction={pattern=north east lines, pattern color=green!15!black!42}},
+    openbar/.style={fill=gray!10, draw=gray!65, dashed, line width=0.9pt, rounded corners=2pt},
+    pill/.style={fill=white, fill opacity=0.93, text opacity=1, inner sep=3.5pt, rounded corners=2pt}
+]
+
+\node[anchor=west, font=\bfseries\large] at (0.0, 21.40)
+  {(A) Premet--Strade (2006) Problem~4 Grading \& Non-Unipotence Question \normalfont\normalsize (All simple Lie algebras, $p > 3$)};
+
+\node[anchor=center, font=\bfseries\normalsize, text=black!85] at (8.15, 20.48) {BEFORE \normalfont\small (2006--2026)};
+\node[anchor=center, font=\bfseries\normalsize, text=green!25!black] at (18.90, 20.48) {AFTER \normalfont\small (This paper: Theorem~\ref{thm:main1})};
+\draw[->, line width=1.8pt, black!75] (12.25, 20.48) -- (13.15, 20.48);
+
+\node[anchor=east, font=\small\bfseries, align=right] at (4.05, 19.25) {Classical \&\\Melikian ($p=5$)};
+\filldraw[prior] (4.30, 18.62) rectangle (12.00, 19.88);
+\node[font=\small, text=green!28!black] at (8.15, 19.25) {Proved: natively $\Z$-graded};
+\filldraw[prior] (13.40, 18.62) rectangle (24.40, 19.88);
+\node[font=\small, text=green!28!black] at (18.90, 19.25) {Proved: natively $\Z$-graded (unchanged)};
+
+\node[anchor=east, font=\small\bfseries, align=right] at (4.05, 17.65) {Witt, Contact, Special,\\2nd-Kind Hamiltonian};
+\filldraw[prior] (4.30, 17.02) rectangle (12.00, 18.28);
+\node[font=\small, text=green!28!black] at (8.15, 17.65) {Known normal orbits (diagonal tori)};
+\filldraw[prior] (13.40, 17.02) rectangle (24.40, 18.28);
+\node[font=\small, text=green!28!black] at (18.90, 17.65) {Explicit primitive closed tori $\Gm \hookrightarrow \Aut(L)^\circ$};
+
+\node[anchor=east, font=\small\bfseries, align=right] at (4.05, 15.65) {1st-Kind Hamiltonian\\$\bh_1(2r;\underline{n})$ ($\det A \neq 0$)};
+\filldraw[prior] (4.30, 14.68) rectangle (6.60, 16.62);
+\node[font=\scriptsize\bfseries, text=green!28!black, align=center] at (5.45, 15.65) {$B=0$ graded;\\[1pt]$m=2$ CM '05};
+\filldraw[openbar] (6.60, 14.68) rectangle (12.00, 16.62);
+\node[font=\small\bfseries, text=gray!70!black, align=center] at (9.30, 15.94) {?\; OPEN ($2r \ge 4$, $B \neq 0$)};
+\node[font=\scriptsize, text=gray!65!black, align=center] at (9.30, 15.22) {Types~I, II ($s \ge 1$), III (incl.\ $\det B \neq 0$)};
+
+\filldraw[newres] (13.40, 14.68) rectangle (24.40, 16.62);
+\node[pill, font=\small\bfseries, text=black, align=center] at (18.90, 15.65)
+  {PROVED FOR ALL $2r \ge 2$ \& ALL TYPES~I, II, III\\[2pt]\normalfont\footnotesize Explicit closed-form primitive weights $\Rightarrow \Gm \hookrightarrow \Aut(L)^\circ$};
+
+\draw[black!30, line width=1.0pt] (0.0, 13.78) -- (24.40, 13.78);
+
+\node[anchor=west, font=\bfseries\large] at (0.0, 12.96)
+  {(B) Connected Reductive Quotient \& Toral Rank for 1st-Kind Hamiltonian Algebras \normalfont\normalsize (Theorem~\ref{thm:main2})};
+
+\node[anchor=center, font=\bfseries\normalsize, text=black!85] at (8.15, 12.04) {BEFORE \normalfont\small (2006--2026)};
+\node[anchor=center, font=\bfseries\normalsize, text=green!25!black] at (18.90, 12.04) {AFTER \normalfont\small (This paper: Exact quotient \& rank)};
+\draw[->, line width=1.8pt, black!75] (12.25, 12.04) -- (13.15, 12.04);
+
+\node[anchor=east, font=\small\bfseries, align=right] at (4.05, 10.55) {Balanced periodic\\block present ($q_2 \ge 1$)};
+\filldraw[openbar] (4.30, 9.72) rectangle (12.00, 11.38);
+\node[font=\small\bfseries, text=gray!70!black] at (8.15, 10.55) {?\; Quotient \& toral rank open};
+\filldraw[newres] (13.40, 9.72) rectangle (24.40, 11.38);
+\node[pill, font=\footnotesize\bfseries, text=black, align=center] at (18.90, 10.55)
+  {Conformal scaling rigidly killed: $\Aut(L)^\circ/R_u \cong \prod \GL \times \prod \Sp$\\[2pt]\normalfont\footnotesize Exact rank $= q_1 + q_2$; diagonal torus is maximal};
+
+\node[anchor=east, font=\small\bfseries, align=right] at (4.05, 8.55) {$q_2 = 0$; self-dual\\Type~I \& $L_{\mathrm{III}}$ odd};
+\filldraw[prior] (4.30, 7.72) rectangle (6.60, 9.38);
+\node[font=\scriptsize\bfseries, text=green!28!black, align=center] at (5.45, 8.55) {Equal-height\\[-1pt]$B=0$ graded\\[-1pt]\normalfont ($\GSp_{2r}$)};
+\filldraw[openbar] (6.60, 7.72) rectangle (12.00, 9.38);
+\node[font=\small\bfseries, text=gray!70!black] at (9.30, 8.55) {?\; Deformed ($B \neq 0$) open};
+\filldraw[newres] (13.40, 7.72) rectangle (24.40, 9.38);
+\node[pill, font=\footnotesize\bfseries, text=black, align=center] at (18.90, 8.55)
+  {$\mu_2$-coupled quotient: $(\Gm \times \prod \Sp)/\mu_2^{\diag} \times \prod \GL$ ($\GSp$-type)\\[2pt]\normalfont\footnotesize Exact rank $= q_1 + 1$; diagonal torus is maximal};
+
+\node[anchor=east, font=\small\bfseries, align=right] at (4.05, 6.55) {$q_2 = 0$; $L_{\mathrm{III}}$ even\\or no self-dual Type~I};
+\filldraw[openbar] (4.30, 5.72) rectangle (12.00, 7.38);
+\node[font=\small\bfseries, text=gray!70!black] at (8.15, 6.55) {?\; Quotient \& toral rank open};
+\filldraw[newres] (13.40, 5.72) rectangle (24.40, 7.38);
+\node[pill, font=\footnotesize\bfseries, text=black, align=center] at (18.90, 6.55)
+  {Exact direct product: $\Gm \times \prod \Sp \times \prod \GL$\\[2pt]\normalfont\footnotesize Exact rank $= q_1 + 1$; pure Type~III $\Rightarrow$ solvable of rank~$1$};
+
+\node[anchor=east, font=\small\bfseries, align=right] at (4.05, 4.70) {Unipotent radical $R_u$\\\& finite group $\pi_0$};
+\filldraw[openbar] (4.30, 4.05) rectangle (12.00, 5.35);
+\node[font=\small, text=gray!65!black] at (8.15, 4.70) {?\; Open in general};
+\filldraw[openbar] (13.40, 4.05) rectangle (24.40, 5.35);
+\node[font=\small, text=gray!65!black] at (18.90, 4.70) {?\; Still open in general (full $\Aut(L)$ problem)};
+
+\filldraw[prior] (3.60, 2.75) rectangle (4.45, 3.25);
+\node[anchor=west, font=\small] at (4.62, 3.00) {Already proved prior to this paper};
+\filldraw[newres] (11.50, 2.75) rectangle (12.35, 3.25);
+\node[anchor=west, font=\small\bfseries] at (12.52, 3.00) {New exact theorems proved here};
+\filldraw[openbar] (19.60, 2.75) rectangle (20.45, 3.25);
+\node[anchor=west, font=\small] at (20.62, 3.00) {Open problem (?)};
+
+\end{tikzpicture}}
+\caption{\textbf{Before and After summary of Premet--Strade (2006) Problem~4.}
+\emph{Panel~(A):} The twenty-year-old grading and non-unipotence question is completely settled in the affirmative across all six classification families in characteristic $p > 3$, closing all deformed first-kind Hamiltonian forms ($B \neq 0$) beyond the undeformed graded ($B = 0$) and two-variable Caranti--Mattarei (2005) (CM~'05) cases.
+\emph{Panel~(B):} For every first-kind Hamiltonian simple Lie algebra (with Skryabin Type~I and Type~II counts $q_1, q_2$ and minimal Type~III conformal least common multiple $L_{\mathrm{III}}$), Theorem~\ref{thm:main2} determines the exact algebraic-group isomorphism type of $\Aut(L)^\circ / R_u(\Aut(L)^\circ)$, exact maximal toral rank, and solvability across all three regimes (extending the classical equal-height graded $B = 0$ benchmark $\GSp_{2r}$), while the unipotent radical $R_u$ and component group $\pi_0$ remain open in general.}
+\label{fig:before-after}
+\end{figure}
+
+The classification of finite-dimensional simple Lie algebras over an algebraically closed field $F$ of characteristic $p > 3$, completed by Alexander Premet and Helmut Strade~\cite{PremetStrade2006,PremetStrade2008,Strade2004,Strade2009,Strade2013} building on Kostrikin--Shafarevich, Kac~\cite{Kac1974}, Wilson~\cite{Wilson1976}, and Block--Wilson, stands as the modular counterpart to the Killing--Cartan classification in characteristic zero. Every such algebra is classical, a Melikian algebra (for $p = 5$), or a filtered Lie algebra of Cartan type $W$, $S$, $H$, or~$K$. Filtered Cartan-type algebras arise as deformations determined by differential forms over truncated divided-power algebras $\cO(m;\underline{n})$ (with orbit spaces denoted $\bs(m;\underline{n})$, $\bh_1(2r;\underline{n})$, $\bh_2(2r;\underline{n})$, and $\bk(2r+1;\underline{n})$), which in general destroy the standard $\Z$-grading of the associated graded algebra.
+
+In the open-problem list closing their 2006 classification survey~\cite[Section~6; arXiv pp.~26--27]{PremetStrade2006}, Premet and Strade formulated the post-classification program for automorphism groups:
+\begin{quote}
+\textbf{Problem~4}~\cite{PremetStrade2006}. \emph{Determine the automorphism groups of all finite dimensional simple Lie algebras over algebraically closed fields of characteristic $p > 3$. In particular, is it true that any finite dimensional simple Lie algebra $L$ admits a $\Z$-grading $L = \bigoplus_{i \in \Z} L_i$ with $L_0 \neq L$? Equivalently, is it true that the connected component of the algebraic group $\Aut\, L$ is not unipotent?}
+\end{quote}
+The overarching opening sentence of Problem~4 asks for the full automorphism groups $\Aut(L)$, whose unipotent radicals $R_u(\Aut(L)^\circ)$ and finite component groups $\pi_0(\Aut(L))$ remain open in general. Its concrete yes/no grading and non-unipotence question has stood open for twenty years. While classical, Melikian, and graded Witt algebras are natively $\Z$-graded, abelian group gradings of restricted and graded Cartan-type algebras were classified by Bahturin and Kochetov~\cite{BahturinKochetov2011} (see also~\cite{ElduqueKochetov2013}), and Contact, Special, and second-kind Hamiltonian algebras have small lists of normal orbits~\cite{Tyurin1978,Wilson1980,Skryabin1991,Skryabin1986}. By contrast, deformed \emph{first-kind Hamiltonian} simple Lie algebras $L = H(2r;\underline{n};\omega)^{(2)}$---where $\omega \in \bh_1(2r;\underline{n})$ is a closed divided-power $2$-form with nondegenerate constant-term matrix $A$ ($\det A \neq 0$) and nonzero de~Rham cohomology matrix $B$, especially the purely periodic case $\det B \neq 0$ singled out by Premet and Strade~\cite[Section~6]{PremetStrade2006}---formed the principal open case. Previously, only the undeformed graded case ($B = 0$) and the two-variable deformed family $m = 2$ (treated by Caranti and Mattarei~\cite[Sections~3 and~5]{CarantiMattarei2005} via $\Z^2 / \langle(p^{n_1}-1, p^{n_2}-1)\rangle$) had been resolved; general deformed forms in $2r \ge 4$ variables with arbitrary mixed heights, multi-block Jordan layers, and unbalanced periodic cycles remained open.
+
+In this paper, we settle Premet and Strade's grading and non-unipotence question completely in the affirmative, and we determine the exact connected reductive quotient, maximal toral rank, and solvability criterion for every first-kind Hamiltonian simple Lie algebra. Figure~\ref{fig:before-after} summarizes the prior state of knowledge against our results, and Table~\ref{tab:families} records the explicit primitive tori across every classification family.
+
+\subsection*{Statement of Main Results}
+
+Throughout this paper, $F$ denotes an algebraically closed field of characteristic $p > 3$ (except in Section~\ref{sec:moser} and Appendix~\ref{app:dp}, where $p > 2$ suffices), and all algebraic groups are reduced linear algebraic groups over~$F$. For a Lie algebra $M$, $M^{(\infty)}$ denotes the terminal term of its derived series (so $W^{(\infty)} = W$, $S^{(\infty)} = S^{(1)}$, $K^{(\infty)} = K^{(1)}$, and $H^{(\infty)} = H^{(2)}$), and $G(m;\underline{m})$ denotes the connected linear algebraic group of admissible continuous divided-power automorphisms stabilizing $\cO(m;\underline{m})$ (Section~\ref{sec:non-h1}).
+
+\begin{theorem}[Main Theorem~1: Affirmative Resolution of the Premet--Strade Grading Problem]\label{thm:main1}
+Every finite-dimensional simple Lie algebra $L$ over an algebraically closed field $F$ of characteristic $p > 3$ admits a nontrivial $\Z$-grading $L = \bigoplus_{i \in \Z} L_i$ with $L_0 \neq L$. Equivalently, the identity component $\Aut(L)^\circ$ of its automorphism group contains a nontrivial one-dimensional algebraic torus $\Gm$, and hence is never unipotent.
+
+Moreover, for every filtered Cartan-type simple Lie algebra $L \cong X(m;\underline{m};\omega')^{(\infty)}$ in its normal-shape presentation (where $X \in \{W, S, H, K\}$ and the height tuple $\underline{m} \in \N^m$ is a permutation of $\underline{n}$), there exists an explicit, closed-form, primitive integer weight vector $w' \in \Z^m$ ($\gcd(w') = 1$) defining a closed immersion $\tau' : \Gm \hookrightarrow G(m;\underline{m})$ whose conjugation action transports to a closed immersion $\Gm \hookrightarrow \Aut(L)^\circ$ inducing the grading.
+\end{theorem}
+
+Theorem~\ref{thm:main1} does not require Kac--Skryabin surjectivity; its complete proof finishes in Section~\ref{sec:h1-tori}. Combining Kac--Skryabin's isomorphism theorem with our parametric upgrade of Moser conjugacy yields the exact connected reductive quotient of $\Aut(L)^\circ$ for every first-kind Hamiltonian simple Lie algebra.
+
+Recall from Skryabin's normal-form theorem~\cite{Skryabin1991,Skryabin1986} that every first-kind Hamiltonian form $\omega \in \bh_1(2r;\underline{n})$ is equivalent (via a divided-power isomorphism $\cO(2r;\underline{n}) \xrightarrow{\sim} \cO(2r;\underline{m})$ for a permutation $\underline{m}$ of $\underline{n}$) to a disjoint direct sum $\omega' = \omega^{(1)} + \cdots + \omega^{(q)}$ of indecomposable summands of three types (detailed in Section~\ref{sec:h1-tori}):
+\begin{itemize}
+\item $q_1 = q_1^{\sd} + q_1^{\nsd}$ \emph{Type~I} (finite chain, $\det B_\nu = 0$) summands, grouped into self-dual classes $i \in \mathcal{I}_{\sd}$ of multiplicities $m_i$ ($\sum_i m_i = q_1^{\sd}$) and non-self-dual classes $j \in \mathcal{I}_{\nsd}$ of multiplicities $m'_j$ ($\sum_j m'_j = q_1^{\nsd}$);
+\item $q_2$ \emph{Type~II} (balanced periodic, $K_\nu = L_\nu$, $\det B_\nu \neq 0$) summands, grouped into self-dual classes $(C,\lambda,s)$ of Lagrangian Jordan multiplicities $a_{C,\lambda,s}$ and non-self-dual classes $(C,\lambda,s)$ of Jordan multiplicities $b_{C,\lambda,s}$ ($\sum a_{C,\lambda,s} + \sum b_{C,\lambda,s} = q_2$);
+\item $q_3$ \emph{Type~III} (unbalanced periodic, $K_\nu \neq L_\nu$, $\det B_\nu \neq 0$, forced Jordan size $s = 1$) summands, each carrying a minimal positive integer conformal weight $c_\nu \in \Z_{>0}$ defined explicitly in Theorem~\ref{thm:h1-weights}, with global least common multiple $L_{\mathrm{III}} := \lcm_{\nu=1}^{q_3} c_\nu$ (setting $L_{\mathrm{III}} := 1$ if $q_3 = 0$).
+\end{itemize}
+Define the strict connected reductive model group
+\[
+L_{\strict} \;:=\;
+\prod_{j \in \mathcal{I}_{\nsd}} \GL_{m'_j}(F)
+\;\times\; \prod_{i \in \mathcal{I}_{\sd}} \Sp_{2m_i}(F)
+\;\times\; \prod_{C \in \mathrm{II}_{\nsd},\, \lambda, s} \GL_{b_{C,\lambda,s}}(F)
+\;\times\; \prod_{C \in \mathrm{II}_{\sd},\, \lambda, s} \Sp_{2a_{C,\lambda,s}}(F).
+\]
+
+\begin{theorem}[Main Theorem~2: Exact Connected Reductive Quotient, Maximal Toral Rank, and Solvability]\label{thm:main2}
+Let $p > 3$ and let $L = H(2r;\underline{n};\omega)^{(2)}$ with $\omega \in \bh_1(2r;\underline{n})$ having Skryabin summand counts $(q_1 = q_1^{\sd} + q_1^{\nsd},\, q_2,\, q_3)$ ($q_1 + q_2 + q_3 \ge 1$) and minimal Type~III conformal least common multiple $L_{\mathrm{III}}$.
+\begin{enumerate}
+\item \emph{Exact isomorphism type (not merely up to isogeny):} As linear algebraic groups over~$F$,
+\begin{align*}
+&\Aut(L)^\circ / R_u\bigl(\Aut(L)^\circ\bigr) \;\cong\; \\
+&\quad\begin{cases}
+L_{\strict}, & \text{if } q_2 \ge 1, \\[4pt]
+\bigl(\Gm \times \prod_{i \in \mathcal{I}_{\sd}} \Sp_{2m_i}(F)\bigr)/\mu_2^{\diag} \times \prod_{j \in \mathcal{I}_{\nsd}} \GL_{m'_j}(F), & \text{if } q_2 = 0,\; q_1^{\sd} \ge 1,\; L_{\mathrm{III}} \text{ odd}, \\[6pt]
+\Gm \times \prod_{i \in \mathcal{I}_{\sd}} \Sp_{2m_i}(F) \times \prod_{j \in \mathcal{I}_{\nsd}} \GL_{m'_j}(F), & \text{if } q_2 = 0 \text{ and } (q_1^{\sd} = 0 \text{ or } L_{\mathrm{III}} \text{ even}),
+\end{cases}
+\end{align*}
+where $\mu_2^{\diag} = \langle(-1, (-I_{2m_i})_i)\rangle$ generalizes $\GSp_{2m}(F) = (\Gm \times \Sp_{2m}(F))/\mu_2$.
+\item \emph{Exact maximal toral rank and maximality of the diagonal torus:}
+\[
+\rk\bigl(\Aut(L)^\circ\bigr) \;=\;
+\begin{cases}
+q_1 + q_2, & \text{if } q_2 \ge 1, \\
+q_1 + 1, & \text{if } q_2 = 0,
+\end{cases}
+\]
+which is always at least~$1$. In particular, the diagonal stabilizer torus $T_{\diag}(\omega')$ in Skryabin normal coordinates always has dimension $\rk(\Aut(L)^\circ)$, and hence is a maximal torus of $\Aut(L)^\circ$.
+\item \emph{Exact solvability and minimal-rank criteria:} $\Aut(L)^\circ$ is solvable if and only if $\omega$ has no self-dual Type~I or self-dual Type~II summands ($m_i = 0$, $a_{C,\lambda,s} = 0$) and every non-self-dual Type~I and Type~II Jordan class has multiplicity at most~$1$ ($m'_j \le 1$, $b_{C,\lambda,s} \le 1$). Furthermore, $\rk(\Aut(L)^\circ) = 1$ if and only if $q_1 = 0$ and $q_2 \in \{0, 1\}$; in particular, every purely Type~III form ($q_1 = q_2 = 0$, $q_3 \ge 1$) has a solvable connected automorphism group of exact toral rank~$1$.
+\end{enumerate}
+\end{theorem}
+
+Already at $p = 5$, the parity dichotomy in Theorem~\ref{thm:main2}(1) is genuinely sharp (not merely an isogeny artifact): adjoining a single Type~III block of heights $(2,1)$ ($L_{\mathrm{III}} = 5$, odd) to $m_1$ copies of the length-$1$ self-dual Type~I block yields $\Aut(L)^\circ / R_u \cong \GSp_{2m_1}(F)$, whereas replacing $(2,1)$ by heights $(3,1)$ ($L_{\mathrm{III}} = 30$, even) splits the central $\mu_2$-coupling into the exact direct product $\Gm \times \Sp_{2m_1}(F)$ (Table~\ref{tab:regimes}).
+
+The algebraic-geometric engine behind Theorem~\ref{thm:main2} is a parametric upgrade of Skryabin's pointwise Moser conjugacy~\cite[Proposition~2.7]{Skryabin1986}. Letting $\widetilde{\Pi} : G(2r;\underline{n}) \to \GL_{2r}(F) \times \GL_{2r}(F)$ record the action on constant terms and first de~Rham cohomology $H^1_{\dR}(\cO(2r;\underline{n}))$, and letting $H_{A,B} \le \im(\widetilde{\Pi})$ be the conformal stabilizer of the matrices $(A,B)$ of $\omega$, literal linear symplectic maps in $H_{A,B}^\circ$ do \emph{not} preserve the divided-power form $\omega$ directly (producing nonzero divided-power cross-terms already on two equal-height Type~II blocks; Example~\ref{ex:moser-cocycle}).
+
+\begin{theorem}[Parametric Regular Moser Lift and Separable Reductive-Quotient Isomorphism]\label{thm:moser-intro}
+Let $p > 2$, $\omega \in \bh_1(2r;\underline{n})$ with matrices $(A,B)$, and let $X$ be any algebraic variety over~$F$. Given a regular morphism $\psi_0 : X \to G(2r;\underline{n})$ and a regular nowhere-vanishing scalar $\lambda : X \to \Gm$ preserving $(A,B)$ up to $\lambda(x)$, there exists a regular morphism $\phi : X \to \ker(\widetilde{\Pi})$ (using zero $p$-th roots) such that $\sigma(x) := \phi(x) \circ \psi_0(x)$ defines a regular morphism $\sigma : X \to \Stab_{G(2r;\underline{n})}(F^\times \omega)$ with $\sigma(x)(\omega) = \lambda(x)\omega$ and $\widetilde{\Pi} \circ \sigma = \widetilde{\Pi} \circ \psi_0$.
+
+For $p > 3$, whenever $S \le H_{A,B}^\circ$ is a height-block-diagonal connected reductive subgroup mapping bijectively onto $H_{A,B}^\circ / R_u(H_{A,B}^\circ)$ with derived group a product of $\SL_k$ and $\Sp_{2k}$ factors, the discrepancy $\sigma(s_1)\sigma(s_2)\sigma(s_1 s_2)^{-1}$ lies in the unipotent kernel $\ker(\widetilde{\Pi}) \le R_u$, so $\sigma$ descends modulo $R_u$ to a two-sided regular inverse proving an exact separable algebraic-group isomorphism
+\[
+\overline{\widetilde{\Pi}} \;:\; \Aut\bigl(H(2r;\underline{n};\omega)^{(2)}\bigr)^\circ / R_u \;\xrightarrow{\;\sim\;}\; H_{A,B}^\circ / R_u \;\cong\; S.
+\]
+\end{theorem}
+
+\subsection*{Structural Mechanism and Organization}
+
+Two structural rigidities established in Skryabin's normal-form classification~\cite[Theorems~7.2 and~7.3]{Skryabin1986}---not spelled out in the survey summary~\cite{PremetStrade2006}---govern the resolution of the purely periodic ($\det B \neq 0$) obstruction:
+\begin{enumerate}
+\item Every \emph{balanced} Type~II periodic block satisfies the exact height-balance identity $K_\nu = L_\nu$ with group-uniform heights across all $s$ Jordan layers. Consequently, a single closed-form strictly symplectic ($c = 0$) diagonal torus leaves every diagonal, superdiagonal, and Jordan-coupling term simultaneously invariant, independent of the Jordan size $s \ge 1$.
+\item Every \emph{unbalanced} Type~III periodic block ($K_\nu \neq L_\nu$) collapses via Lang--Jacobson semilinear diagonalization to $s = 1$. Although $K_\nu \neq L_\nu$ forbids any $c = 0$ torus on that block, the weight equations telescope around the cycle with nonzero denominator $D_\nu = p^{K_\nu} - p^{L_\nu}$, yielding a minimal positive integer conformal weight $c_\nu \mid |D_\nu|$ (which can be odd even though $|D_\nu|$ is even) and an exact integer conformal torus of weight $c = \lcm_\nu c_\nu$ whenever $q_1 = q_2 = 0$.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:non-h1} establishes the algebraic-group equivalence, faithfulness, separability, and resolution of all non-$\bh_1$ simple Lie algebras. Section~\ref{sec:h1-tori} constructs explicit closed-form tori for all first-kind Hamiltonian normal forms and completes the proof of Theorem~\ref{thm:main1}. Section~\ref{sec:moser} proves the Parametric Regular Moser Lift and separable reductive-quotient isomorphism (Theorem~\ref{thm:moser-intro}). Section~\ref{sec:reductive} introduces Skryabin's category $\cA$ self-containedly and proves Theorem~\ref{thm:main2}. Section~\ref{sec:examples} illustrates the theorems on concrete showcases, exact $\Z$-grading spectra, and an explicit failure of linear lifts. Section~\ref{sec:discussion} discusses structural consequences and open problems. Routine transitivity checks, divided-power coordinate proofs, and explicit section coordinates are collected in Appendices~\ref{app:transitivity}--\ref{app:section}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.20}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llll@{}}
+\toprule
+Simple Lie algebra family ($p > 3$) & Normal form / presentation & Explicit primitive weights $w'$ & Prior vs.\ this paper \\
+\midrule
+Classical ($\fg_F$, $\psl(mp)$) & Chevalley basis & Height grading $\deg(e_\alpha) = \htroot(\alpha)$ & Prior (natively graded) \\
+Melikian $\mathcal{M}(m,n)$ ($p=5$) & Native depth-$3$ / $(1,2)$ & Native grading ($L_{-3}, L_{-2}, L_{-1} \neq 0$) & Prior (natively graded) \\
+Witt $W(m;\underline{n})$ & Standard graded $W(m;\underline{n})$ & $(1,\dots,1)$ & Prior (natively graded) \\
+Contact $K(2r+1;\underline{n};\omega)^{(1)}$ & $f\omega_{K,\bI}$ (Skryabin Thm.~5.2) & $w_{i_0}=2$, $w_{i_k}=w_{i'_k}=1$ ($c=2$) & Known orbits / explicit \\
+Special $S(m;\underline{n};\omega)^{(1)}$ & Tyurin--Wilson 3 orbits & $(1,\dots,1)$; $(p^{n_2}{-}1, 1{-}p^{n_1}, 0,\dots)/\gcd$; $(0,1,-1,0,\dots)$ & Known orbits / explicit \\
+Hamiltonian $\bh_2(2r;\underline{n})$ & $\omega_{H,i,\bI}$ (Skryabin Thm.~5.1) & $w_i=0, w_{j_0}=1$; $(1,0)$ on other pairs ($c=1$) & Known orbits / explicit \\
+\textbf{Hamiltonian $\bh_1(2r;\underline{n})$} & \textbf{Skryabin Types I, II, III} & \textbf{Thm.~\ref{thm:h1-weights}: Subcases 3A ($c=0$) \& 3B ($c>0$)} & \textbf{$B=0$ prior; deformed ($2r\ge 4$): OPEN $\to$ PROVED} \\
+\bottomrule
+\end{tabular}}
+\caption{Exhaustive classification-wide resolution of Premet--Strade (2006) Problem~4 in characteristic $p > 3$. Every family carries an explicit nontrivial $\Z$-grading and closed one-dimensional torus $\Gm \hookrightarrow \Aut(L)^\circ$.}
+\label{tab:families}
+\end{table}
+
+\section{Algebraic-Group Equivalence, Faithfulness, and Non-\texorpdfstring{$\bh_1$}{h1} Families}\label{sec:non-h1}
+
+We begin by verifying the equivalence stated inside Premet and Strade's Problem~4.
+
+\begin{proposition}[Equivalence of Grading and Non-Unipotence]\label{prop:equiv}
+Let $L$ be any finite-dimensional Lie algebra over an algebraically closed field $F$, and set $G := \Aut(L)^\circ \le \GL(L)$. The following are equivalent:
+\begin{enumerate}
+\item $L$ admits a nontrivial $\Z$-grading $L = \bigoplus_{i \in \Z} L_i$ ($[L_i, L_j] \subseteq L_{i+j}$ and $L_0 \neq L$).
+\item $G = \Aut(L)^\circ$ contains a nontrivial one-dimensional algebraic torus $\Gm$.
+\item $G = \Aut(L)^\circ$ is not unipotent.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1) \Rightarrow (2)$: Define $\sigma : \Gm \to \GL(L)$ by $\sigma(t)|_{L_i} = t^i \id_{L_i}$. Since $[L_i, L_j] \subseteq L_{i+j}$ and $\Gm$ is connected, $\sigma(\Gm) \subseteq G$. Because $L_i \neq 0$ for some $i \neq 0$ and $F^\times$ is infinite, $t \mapsto t^i$ is non-constant, so $\sigma(\Gm) \cong \Gm$ is a nontrivial one-dimensional torus in $G$.
+
+$(2) \Rightarrow (3)$: A nontrivial torus contains non-identity semisimple elements, so $G$ is not unipotent.
+
+$(3) \Rightarrow (2)$: Let $B = T \ltimes B_u$ be a Borel subgroup of the connected linear algebraic group $G$, with maximal torus $T$ and unipotent radical $B_u$. Every element of $G$ is conjugate into $B$~\cite{Borel1991,Humphreys1975}. If $T = \{1\}$, then every element of $G$ is unipotent, so $G$ is unipotent by Kolchin's theorem. Contrapositively, $\dim T \ge 1$, so $T$ contains a closed copy of $\Gm$.
+
+$(2) \Rightarrow (1)$: Any rational action $\sigma : \Gm \hookrightarrow G \le \GL(L)$ is diagonalizable, decomposing $L = \bigoplus_{i \in \Z} L_i$ into weight spaces $L_i = \{v \in L : \sigma(t)v = t^i v\;\forall t \in F^\times\}$. Since $\sigma(t) \in \Aut(L)$, $[L_i, L_j] \subseteq L_{i+j}$; since $\sigma$ is nontrivial, $L_0 \neq L$.
+\end{proof}
+
+\subsection*{Divided-Power Conventions and Diagonal Tori}
+
+Let $\cO((m))$ be the completed divided-power algebra in variables $x_1, \dots, x_m$ over $F$ with topological basis $\{x^{(\alpha)} = x_1^{(\alpha_1)}\cdots x_m^{(\alpha_m)} : \alpha \in \Z_{\ge 0}^m\}$, filtration ideals $\fm^{(k)}((m)) = \prod_{|\alpha| \ge k} F x^{(\alpha)}$ ($|\alpha| = \sum_i \alpha_i$), divided-power exponential $\exp(x_i) := \sum_{k=0}^{\infty} x_i^{(k)} \in \cO((m))$, and special derivations $W((m)) = \bigoplus_{i=1}^m \cO((m))\partial_i$, where $\partial_j(x^{(\alpha)}) = x^{(\alpha - \varepsilon_j)}$ (and $0$ if $\alpha_j = 0$). For any height tuple $\underline{n} = (n_1, \dots, n_m) \in \N^m$ (not necessarily sorted), define
+\[
+\cO(m;\underline{n}) := \spn_F\{x^{(\alpha)} : 0 \le \alpha_i < p^{n_i}\;\forall i\}, \qquad
+\fm^{(k)} := \fm^{(k)}((m)) \cap \cO(m;\underline{n}), \qquad
+\fm := \fm^{(1)},
+\]
+let $W(m;\underline{n}) = \bigoplus_{i=1}^m \cO(m;\underline{n})\partial_i$ with standard filtration $W(m;\underline{n})_{(k)} = \bigoplus_{i=1}^m \fm^{(k+1)}\partial_i$ ($k \ge -1$), and let $\Aut_c(\cO((m)))$ denote the group of continuous divided-power automorphisms of $\cO((m))$. Set
+\[
+G(m;\underline{n}) := \bigl\{\psi \in \Aut_c(\cO((m))) : \psi(\cO(m;\underline{n})) = \cO(m;\underline{n})\bigr\},
+\]
+the connected linear algebraic group of admissible divided-power automorphisms stabilizing $\cO(m;\underline{n})$. Following~\cite{PremetStrade2006,Skryabin1986}, we write $\bs(m;\underline{n})$, $\bh_1(2r;\underline{n})$, $\bh_2(2r;\underline{n})$, and $\bk(2r+1;\underline{n})$ for the sets of admissible volume forms, first-kind (closed) Hamiltonian $2$-forms, second-kind (exponentially twisted) Hamiltonian $2$-forms, and contact $1$-forms defining filtered Cartan-type algebras $X(m;\underline{n};\omega)$ ($X \in \{S, H, K\}$). For any matrix $M = (M_{ij})$ over~$F$ and $k \ge 0$, $M^{(p^k)} := (M_{ij}^{p^k})$ denotes the entrywise $p^k$-th Frobenius twist.
+
+\begin{lemma}[Transitivity and Faithfulness of Diagonal Tori]\label{lem:faithful}
+Let $p > 3$, $m \ge 1$, $\underline{n} \in \N^m$, and let $L = X(m;\underline{n};\omega)^{(\infty)} \subseteq W(m;\underline{n})$ be a simple filtered Cartan-type Lie algebra ($X \in \{W, S, H, K\}$). Suppose $w = (w_1, \dots, w_m) \in \Z^m \setminus \{0\}$ defines $\tau : \Gm \to G(m;\underline{n})$ by $\tau_t(x^{(\alpha)}) = t^{\sum_{i=1}^m w_i \alpha_i} x^{(\alpha)}$ such that:
+\begin{itemize}
+\item for $X \in \{S, H\}$, $\tau_t(\omega) = t^c \omega$ for some $c \in \Z$ and all $t \in F^\times$;
+\item for $X = K$, $\tau_t(\omega) = f_t \omega$ for some $f_t \in \cO(m;\underline{n})^*$ and all $t \in F^\times$;
+\item for $X = W$, no form condition.
+\end{itemize}
+Then $\sigma_t(D) := \tau_t \circ D \circ \tau_t^{-1}$ restricts to a nontrivial morphism of algebraic groups $\sigma : \Gm \to \Aut(L)^\circ$, and hence $L$ admits a nontrivial $\Z$-grading. Moreover, if $g := \gcd(w_1,\dots,w_m) = 1$, then both $\tau : \Gm \hookrightarrow G(m;\underline{n})$ and $\sigma : \Gm \hookrightarrow \Aut(L)^\circ$ are closed immersions.
+\end{lemma}
+
+\begin{proof}
+By the divided-power identities $(\lambda u)^{(r)} = \lambda^r u^{(r)}$, $\tau_t$ is a continuous divided-power automorphism scaling each $x^{(\alpha)}$ individually, hence lies in $G(m;\underline{n})$ for every sorted or unsorted $\underline{n}$. Since $\sigma_t(D)(\omega) = \tau_t(D(\tau_t^{-1}\omega))$, $\sigma_t$ preserves $X(m;\underline{n};\omega)$ and its characteristic derived ideal $L$. On $W(m;\underline{n})$, $\sigma_t(x^{(\alpha)}\partial_j) = t^{\sum w_i\alpha_i - w_j} x^{(\alpha)}\partial_j$ is Laurent-polynomial, so $\sigma : \Gm \to \Aut(L)^\circ$ is a morphism of algebraic groups.
+
+Every simple Cartan-type algebra $L$ above is \emph{transitive}, meaning $L + W(m;\underline{n})_{(0)} = W(m;\underline{n})$; we collect the self-contained family-by-family verification in Appendix~\ref{app:transitivity}. Choosing any index $i$ with $w_i \neq 0$ and picking $D_i \in L$ with $D_i(x_i) = 1 + g_i$ ($g_i \in \fm$), the equality $\sigma_t(D_i) = D_i$ forces $1 + \tau_t(g_i) = \tau_t(D_i(x_i)) = D_i(\tau_t(x_i)) = t^{w_i}(1 + g_i)$, which reduces modulo $\fm$ to $t^{w_i} = 1$. Since $w_i \neq 0$, $\sigma$ is nontrivial. If $\gcd(w_1,\dots,w_m) = 1$, then $t \mapsto (t^{w_1},\dots,t^{w_m})$ is injective on $F^\times$ and $p \nmid w_i$ for some~$i$; hence $\sigma_t = \id_L$ forces $t = 1$, while $E = d\tau(1) = \sum_j w_j x_j\partial_j \in W_{(0)}$ satisfies $[E, D_i](x_i) \equiv -w_i \not\equiv 0 \pmod{\fm}$, proving $d\sigma(1) \neq 0$. Thus $\tau$ and $\sigma$ are closed immersions.
+\end{proof}
+
+For Main Theorem~2 (Sections~\ref{sec:moser}--\ref{sec:reductive}), we also need separability of the conjugation identification between the conformal form stabilizer and $\Aut(L)$.
+
+\begin{proposition}[Separable Automorphism Isomorphism for First-Kind Hamiltonian Algebras]\label{prop:sep-aut}
+Let $p > 3$, $\omega \in \bh_1(2r;\underline{n})$, and $L := H(2r;\underline{n};\omega)^{(2)}$. The conjugation morphism
+\[
+\Psi : \Stab_{G(2r;\underline{n})}(F^\times \omega) \longrightarrow \Aut(L), \qquad \Psi(\psi)(D) := \psi \circ D \circ \psi^{-1},
+\]
+is a separable isomorphism of linear algebraic groups (bijective on $F$-points with injective differential $d\Psi$).
+\end{proposition}
+
+\begin{proof}
+By the Kac--Skryabin Isomorphism Theorem~\cite[Theorem~6]{PremetStrade2006} (see also~\cite{Kac1974,Skryabin1991}, valid without exception for $p > 3$), $\Psi$ is surjective on $F$-points. We establish both $\ker(\Psi) = \{\id\}$ and $\ker(d\Psi) = \{0\}$ directly from transitivity of $L$: for each $j \in \{1,\dots,2r\}$, pick $D_j \in L$ with $D_j(x_i) = \delta_{ij} + h_{ji}$ ($h_{ji} \in \fm$).
+
+\emph{Group injectivity.} Suppose $\psi \in \ker(\Psi)$. We show $\psi(x_i) - x_i \in \fm^{(k)}$ for all $i$ by induction on $k \ge 1$. The base $k = 1$ holds because $\psi(x_i) \in \fm$. Assuming $\psi(x_r) - x_r \in \fm^{(k)}$ for all $r$, expanding $\psi(x^{(\alpha)}) - x^{(\alpha)} = \prod_r (x_r + (\psi(x_r)-x_r))^{(\alpha_r)} - x^{(\alpha)} \in \fm^{(|\alpha|+k-1)} \subseteq \fm^{(k)}$ for $|\alpha| \ge 1$ shows $\psi(h) - h \in \fm^{(k)}$ for all $h \in \fm$. Thus for all $i,j$,
+\[
+D_j(\psi(x_i) - x_i) = \psi(D_j(x_i)) - D_j(x_i) = \psi(h_{ji}) - h_{ji} \in \fm^{(k)}.
+\]
+Since $D_j - \partial_j \in W(2r;\underline{n})_{(0)}$ preserves $\fm^{(k)}$, we obtain $\partial_j(\psi(x_i) - x_i) \in \fm^{(k)}$ for all~$j$. Writing $\psi(x_i) - x_i = f_k \bmod \fm^{(k+1)}$ with $f_k \in \cO(2r;\underline{n})$ homogeneous of degree $k \ge 1$, the divided-power differentiation rule $\partial_j(x^{(\alpha)}) = x^{(\alpha-\varepsilon_j)}$ (whose coefficient is $1$, never $0 \bmod p$) forces $f_k = 0$, completing the induction. Since $\cO(2r;\underline{n})$ is finite-dimensional, $\psi = \id$.
+
+\emph{Differential injectivity.} Every $E \in \Lie(G(2r;\underline{n}))$ is a special derivation in $W(2r;\underline{n})_{(0)}$, so $E(x_i) \in \fm$. If $[E, D] = 0$ for all $D \in L$, the identical induction ($E(x_r) \in \fm^{(k)} \Rightarrow E(\fm) \subseteq \fm^{(k)} \Rightarrow D_j(E(x_i)) = E(h_{ji}) \in \fm^{(k)} \Rightarrow \partial_j(E(x_i)) \in \fm^{(k)} \Rightarrow E(x_i) \in \fm^{(k+1)}$) forces $E = 0$.
+
+By~\cite[AG.18.2]{Borel1991} and~\cite[Section~4.6]{Humphreys1975}, a bijective morphism of reduced linear algebraic groups with injective differential is separable and hence an isomorphism of algebraic groups.
+\end{proof}
+
+\subsection*{Exhaustive Resolution of All Non-\texorpdfstring{$\bh_1$}{h1} Simple Lie Algebras}
+
+\begin{theorem}[All Non-$\bh_1$ Classification Families]\label{thm:non-h1}
+Let $p > 3$ and let $L$ be a finite-dimensional simple Lie algebra over $F$ that is not of first-kind Hamiltonian type $\bh_1$. Then $L$ admits a nontrivial $\Z$-grading and a closed immersion $\Gm \hookrightarrow \Aut(L)^\circ$.
+\end{theorem}
+
+\begin{proof}
+By the Premet--Strade Classification Theorem~\cite[Theorem~7]{PremetStrade2006}, $L$ belongs to one of the following six classes:
+\begin{enumerate}
+\item \emph{Classical simple Lie algebras}~\cite[Section~3.1]{PremetStrade2006}: Either $\fg_F = \fg_\Z \otimes_\Z F$ (of types $B_\ell$, $C_\ell$, $D_\ell$, $G_2$, $F_4$, $E_6$, $E_7$, $E_8$, or $A_\ell$ with $p \nmid (\ell+1)$) or $\psl(mp) = \fsl(mp)/FI_{mp}$ ($m \ge 1$). The Chevalley-basis height grading ($\deg h_i = 0$, $\deg e_\alpha = \htroot(\alpha)$) reduces modulo $p$ to a $\Z$-grading of $\fg_F$; for $A_{mp-1}$, the center $FI_{mp}$ lies purely in degree~$0$, so $\psl(mp)$ inherits the grading. In every case $e_{\alpha_1} \in L_1 \setminus \{0\}$, so $L_0 \neq L$.
+\item \emph{Melikian algebras $\mathcal{M}(m,n)$} ($p = 5$ only, $m, n \in \N$;~\cite[Section~3.4]{PremetStrade2006}): Natively defined as $\Z$-graded simple Lie algebras of dimension $5^{m+n+1}$ admitting both their canonical depth-$3$ grading ($\dim L_{-3}=2, \dim L_{-2}=1, \dim L_{-1}=2$) and their $(1,2)$ grading ($\dim L_{-2}=1, \dim L_{-1}=4$), so $L_0 \neq L$.
+\item \emph{Witt type $W(m;\underline{n})$} ($m \ge 1$): Every filtered Witt algebra is isomorphic to the graded algebra $W(m;\underline{n})$; primitive weights $w = (1,\dots,1)$ give $W(m;\underline{n})_{-1} = \bigoplus_{i=1}^m F\partial_i \neq 0$.
+\item \emph{Contact type $K(2r+1;\underline{n};\omega)^{(1)}$} ($m = 2r+1 \ge 3$;~\cite[Theorem~5.2]{Skryabin1986}): Every $\omega \in \bk(m;\underline{n})$ is $G(m;\underline{n})$-conjugate to $f\omega_{K,\bI}$ with $f \in \cO(m;\underline{n})^*$ and $\omega_{K,\bI} = dx_{i_0} + \sum_{k=1}^r x_{i_k} dx_{i'_k}$ for a partition $\bI = \{i_0\} \sqcup \{i_1,i'_1\} \sqcup \cdots \sqcup \{i_r,i'_r\}$. Primitive weights $w_{i_0} = 2$ and $w_{i_k} = w_{i'_k} = 1$ give $\tau_t(\omega_{K,\bI}) = t^2 \omega_{K,\bI}$; Lemma~\ref{lem:faithful} yields $\Gm \hookrightarrow \Aut(L)^\circ$.
+\item \emph{Special type $S(m;\underline{n};\omega)^{(1)}$} ($m \ge 3$; Tyurin--Wilson Orbit Theorem~\cite{Tyurin1978,Wilson1980,PremetStrade2006}): Every $\omega \in \bs(m;\underline{n})$ is $G(m;\underline{n})$-conjugate to a nonzero scalar multiple of one of three normal forms (with $\delta_{\underline{n}} := (p^{n_1}-1,\dots,p^{n_m}-1)$ and divided-power top monomial $x^{(\delta_{\underline{n}})}$):
+\begin{itemize}
+\item $\omega_S = dx_1 \wedge \cdots \wedge dx_m$: primitive weights $w = (1,\dots,1)$ give $\tau_t(\omega_S) = t^m \omega_S$;
+\item $(1 - x^{(\delta_{\underline{n}})})\omega_S$: take $w_1 = p^{n_2}-1 > 0$, $w_2 = -(p^{n_1}-1) < 0$, $w_3 = \cdots = w_m = 0$, and divide $(w; c = w_1+w_2)$ by $g = \gcd(p^{n_2}-1, p^{n_1}-1)$ to obtain primitive weights $w'$ satisfying $\sum_j (p^{n_j}-1)w'_j = 0$ and $\tau'_t(\omega) = t^{c/g}\omega$;
+\item $(\exp x_i)\omega_S$: since $m \ge 3$, pick distinct $j, k \in \{1,\dots,m\} \setminus \{i\}$ and set primitive weights $w_i = 0$, $w_j = 1$, $w_k = -1$, $w_\ell = 0$ ($\ell \notin \{i,j,k\}$); then $\tau_t(\exp x_i) = \exp x_i$ in $\cO((m))$ and $\tau_t(\omega_S) = \omega_S$, so $\tau_t(\omega) = \omega$ ($c = 0$).
+\end{itemize}
+In each orbit, Lemma~\ref{lem:faithful} yields $\Gm \hookrightarrow \Aut(L)^\circ$.
+\item \emph{Hamiltonian type of the second kind $\bh_2(2r;\underline{n})$} ($m = 2r \ge 2$;~\cite[Theorem~5.1]{Skryabin1986}): Every $\omega \in \bh_2(2r;\underline{n})$ is $G(2r;\underline{n})$-conjugate to $\omega_{H,i,\bI} = d(\exp(x_i)\sum_{k=1}^r x_{i_k} dx_{i'_k})$ for a pair-partition $\bI = \{i_1,i'_1\} \sqcup \cdots \sqcup \{i_r,i'_r\}$ and an index $i \in \{1,\dots,2r\}$. Let $\{i, j_0\}$ be the pair of $\bI$ containing $i$; set $w_i = 0$, $w_{j_0} = 1$, and for each remaining pair $\{i_k, i'_k\}$ set $w_{i_k} = 1$, $w_{i'_k} = 0$. Then $\gcd(w) = 1$, $\tau_t(\exp x_i) = \exp x_i$, and every $x_{i_k} dx_{i'_k}$ has weight~$1$, so $\tau_t(\omega_{H,i,\bI}) = t\,\omega_{H,i,\bI}$. Lemma~\ref{lem:faithful} gives $\Gm \hookrightarrow \Aut(L)^\circ$.
+\end{enumerate}
+Proposition~\ref{prop:equiv} concludes the proof.
+\end{proof}
+
+Theorem~\ref{thm:non-h1} reduces Theorem~\ref{thm:main1} entirely to first-kind Hamiltonian forms $\omega \in \bh_1(2r;\underline{n})$.
+
+\section{Explicit Diagonal Tori for All First-Kind Hamiltonian Forms}\label{sec:h1-tori}
+
+Over an algebraically closed field $F$ of characteristic $p > 2$, Skryabin's normal-form theorem~\cite{Skryabin1991} (and~\cite[Theorems~7.2 and~7.3, equations~(6.53)--(6.56)]{Skryabin1986}) proves that every $\omega \in \bh_1(2r;\underline{n})$ is carried by a divided-power isomorphism $\cO(2r;\underline{n}) \xrightarrow{\sim} \cO(2r;\underline{m})$ (for a permutation $\underline{m}$ of $\underline{n}$, not necessarily sorted) to a direct sum of indecomposable first-kind symplectic forms in \emph{disjoint} variable blocks,
+\[
+\omega' \;=\; \omega^{(1)} + \cdots + \omega^{(q)},
+\]
+unique up to permutation and equivalence of summands. Writing $e_z := z^{(p^{m(z)}-1)} dz$ for the canonical de~Rham cohomology generator of a variable $z$ of height $m(z)$, every indecomposable summand $\omega^{(\nu)}$ has constant-term matrix~\cite[eq.~(6.53)]{Skryabin1986} and cohomology matrix in one of three normal shapes (illustrated in Figure~\ref{fig:quiver-cycles}):
+
+\begin{enumerate}
+\item \textbf{Type~I (Finite sequence pair;~\cite[eq.~(6.54)]{Skryabin1986}):}
+Variables $x_1,\dots,x_n, y_1,\dots,y_n$ ($n \ge 1$) of heights $m(x_j) = k_j \ge 1$, $m(y_j) = \ell_j \ge 1$, and
+\begin{equation}\label{eq:type1}
+\omega^{(\nu)} \;=\; \sum_{j=1}^n dx_j \wedge dy_j \;+\; \sum_{j=1}^{n-1} e_{x_j} \wedge e_{y_{j+1}}.
+\end{equation}
+Notice that $\det B_\nu = 0$ on every Type~I block ($n = 1$ gives the standard graded form $dx_1\wedge dy_1$ with $B_\nu = 0$). A Type~I summand is \emph{self-dual} (quiver type~\cite[(6.48)]{Skryabin1986}) if $k_\alpha = \ell_{n+1-\alpha}$ for all $1 \le \alpha \le n$, and \emph{non-self-dual} (quiver type~\cite[(6.49)]{Skryabin1986}) otherwise.
+
+\item \textbf{Type~II (Balanced periodic pair;~\cite[eq.~(6.55)]{Skryabin1986}):}
+Periodic height sequences $\bar{k}, \bar{\ell}$ of least common period $t \ge 1$ satisfying the \emph{exact height-balance identity}
+\begin{equation}\label{eq:height-balance}
+K_\nu \;:=\; \sum_{\alpha=1}^t k_\alpha \;=\; \sum_{\alpha=1}^t \ell_\alpha \;=:\; L_\nu,
+\end{equation}
+a Jordan size $s \ge 1$, and $\lambda \in F^\times$, with $2ts$ variables $x_{\alpha,\beta}, y_{\alpha,\beta}$ ($1 \le \alpha \le t$, $1 \le \beta \le s$) of \emph{group-uniform heights} $m(x_{\alpha,\beta}) = k_\alpha$, $m(y_{\alpha,\beta}) = \ell_\alpha$ for all $\beta \in \{1,\dots,s\}$, and
+\begin{equation}\label{eq:type2}
+\omega^{(\nu)} \;=\; \sum_{\alpha=1}^t \sum_{\beta=1}^s dx_{\alpha,\beta} \wedge dy_{\alpha,\beta}
+\;+\; \sum_{\alpha=1}^{t-1}\sum_{\beta=1}^s e_{x_{\alpha,\beta}} \wedge e_{y_{\alpha+1,\beta}}
+\;+\; \lambda \sum_{\beta=1}^s e_{x_{t,\beta}} \wedge e_{y_{1,\beta}}
+\;+\; \sum_{\beta=1}^{s-1} e_{x_{t,\beta}} \wedge e_{y_{1,\beta+1}}.
+\end{equation}
+A Type~II summand is \emph{self-dual} (quiver type~\cite[(6.50)]{Skryabin1986}) if there is a cyclic reflection $\tau(\alpha) \equiv r_0 + 1 - \alpha \pmod{t}$ with $k_\alpha = \ell_{\tau(\alpha)}$ for all $\alpha$, and \emph{non-self-dual} (balanced quiver type~\cite[(6.51)]{Skryabin1986}) otherwise.
+
+\item \textbf{Type~III (Unbalanced periodic pair;~\cite[eq.~(6.56), unbalanced~(6.51)]{Skryabin1986}):}
+Periodic height sequences $\bar{k}, \bar{\ell}$ of least common period $t \ge 1$ satisfying $K_\nu := \sum_{\alpha=1}^t k_\alpha \neq \sum_{\alpha=1}^t \ell_\alpha =: L_\nu$, where Lang--Jacobson diagonalization of bijective $p^{K_\nu - L_\nu}$-semilinear endomorphisms forces $s = 1$, with $2t$ variables $x_1,\dots,x_t, y_1,\dots,y_t$ of heights $m(x_\alpha) = k_\alpha$, $m(y_\alpha) = \ell_\alpha$, and ($y_{t+1} := y_1$, $\ell_{t+1} := \ell_1$)
+\begin{equation}\label{eq:type3}
+\omega^{(\nu)} \;=\; \sum_{\alpha=1}^t dx_\alpha \wedge dy_\alpha \;+\; \sum_{\alpha=1}^t e_{x_\alpha} \wedge e_{y_{\alpha+1}}.
+\end{equation}
+\end{enumerate}
+
+Under a diagonal action $\tau_t(z) = t^{w(z)} z$, the divided-power rule yields $\tau_t(e_z) = t^{(p^{m(z)}-1)w(z) + w(z)} e_z = t^{p^{m(z)} w(z)} e_z$, so $dx \wedge dy$ has weight $w(x) + w(y)$ while $e_z \wedge e_{z'}$ has weight $p^{m(z)} w(z) + p^{m(z')} w(z')$.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    xnode/.style={circle, draw=blue!65!black, fill=blue!10, minimum size=23pt, inner sep=1pt, font=\footnotesize\bfseries},
+    ynode/.style={circle, draw=teal!65!black, fill=teal!12, minimum size=23pt, inner sep=1pt, font=\footnotesize\bfseries},
+    aedge/.style={draw=black!85, line width=1.2pt},
+    bedge/.style={draw=orange!80!black, dashed, line width=1.15pt, ->},
+    jedge/.style={draw=purple!75!black, dotted, line width=1.3pt, ->},
+    panel/.style={draw=black!28, rounded corners=3pt, fill=gray!3}
+]
+
+\draw[panel] (0.0, -2.15) rectangle (5.80, 4.15);
+\node[anchor=north, font=\footnotesize\bfseries] at (2.90, 4.02) {(a) Type~I: Finite chain ($n = 3$)};
+\node[xnode] (x1) at (1.05, 2.55) {$x_1$};
+\node[ynode] (y1) at (1.05, 0.85) {$y_1$};
+\node[xnode] (x2) at (2.90, 2.55) {$x_2$};
+\node[ynode] (y2) at (2.90, 0.85) {$y_2$};
+\node[xnode] (x3) at (4.75, 2.55) {$x_3$};
+\node[ynode] (y3) at (4.75, 0.85) {$y_3$};
+\draw[aedge] (x1) -- (y1);
+\draw[aedge] (x2) -- (y2);
+\draw[aedge] (x3) -- (y3);
+\draw[bedge] (x1) -- node[above, sloped, font=\scriptsize, pos=0.50] {$e_{x_1}\!\wedge\!e_{y_2}$} (y2);
+\draw[bedge] (x2) -- node[above, sloped, font=\scriptsize, pos=0.50] {$e_{x_2}\!\wedge\!e_{y_3}$} (y3);
+\node[font=\footnotesize, text=green!28!black, align=center] at (2.90, -1.15)
+  {Open ends $\Rightarrow$ exact $c = 0$ torus:\\[1pt]$w(x_\alpha) = +u_\alpha,\; w(y_\alpha) = -u_\alpha$};
+
+\draw[panel] (6.15, -2.15) rectangle (13.65, 4.15);
+\node[anchor=north, font=\footnotesize\bfseries] at (9.90, 4.02) {(b) Type~II: Balanced ($K = L$, $s$ layers)};
+\node[xnode] (bx11) at (7.15, 2.45) {$x_{1,1}$};
+\node[ynode] (by11) at (7.15, 0.85) {$y_{1,1}$};
+\node[xnode] (bx21) at (9.20, 2.45) {$x_{2,1}$};
+\node[ynode] (by21) at (9.20, 0.85) {$y_{2,1}$};
+\node[xnode] (bx12) at (11.25, 2.45) {$x_{1,2}$};
+\node[ynode] (by12) at (11.25, 0.85) {$y_{1,2}$};
+\draw[aedge] (bx11) -- (by11);
+\draw[aedge] (bx21) -- (by21);
+\draw[aedge] (bx12) -- (by12);
+\draw[bedge] (bx11) -- (by21);
+\draw[bedge] (bx21.west) to[out=165, in=70] node[above, font=\scriptsize, pos=0.45] {$\lambda$} (by11.north east);
+\draw[jedge] (bx21) -- node[above, sloped, font=\scriptsize, text=purple!75!black, pos=0.52] {Jordan} (by12);
+\node[font=\footnotesize, text=black!65] at (12.68, 1.65) {$\cdots\;(\beta \le s)$};
+\node[font=\footnotesize, text=green!28!black, align=center] at (9.90, -1.15)
+  {Height balance $p^K = p^L$ \& uniform $k_\alpha,\ell_\alpha$:\\[1pt]exact $c = 0$ torus independent of $\beta \in \{1,\dots,s\}$};
+
+\draw[panel] (14.00, -2.15) rectangle (20.90, 4.15);
+\node[anchor=north, font=\footnotesize\bfseries] at (17.45, 4.02) {(c) Type~III: Unbalanced ($K \neq L$, $s = 1$)};
+\node[xnode] (cx1) at (15.25, 2.65) {$x_1$};
+\node[ynode] (cy1) at (15.25, 1.15) {$y_1$};
+\node[xnode] (cx2) at (17.35, 2.65) {$x_2$};
+\node[ynode] (cy2) at (17.35, 1.15) {$y_2$};
+\node[xnode] (cx3) at (19.45, 2.65) {$x_3$};
+\node[ynode] (cy3) at (19.45, 1.15) {$y_3$};
+\draw[aedge] (cx1) -- (cy1);
+\draw[aedge] (cx2) -- (cy2);
+\draw[aedge] (cx3) -- (cy3);
+\draw[bedge] (cx1) -- (cy2);
+\draw[bedge] (cx2) -- (cy3);
+\draw[bedge] (cx3.east) .. controls (20.45, 1.25) and (19.90, -0.38) .. (17.35, -0.38) .. controls (16.05, -0.38) and (15.40, 0.05) .. (cy1.south);
+\node[font=\scriptsize, text=orange!75!black, fill=white, inner sep=1.5pt, rounded corners=1pt] at (17.35, -0.38) {$e_{x_3}\!\wedge\!e_{y_1}$};
+\node[font=\footnotesize, text=teal!40!black, align=center] at (17.45, -1.42)
+  {$p^K \neq p^L$ kills $c = 0$, but telescopes to\\[1pt]conformal weight $c = |p^K - p^L| > 0$};
+
+\draw[aedge] (0.55, -2.75) -- (1.35, -2.75);
+\node[anchor=west, font=\footnotesize] at (1.45, -2.75) {Constant term $dx \wedge dy$ ($A$-pairing)};
+\draw[bedge] (7.50, -2.75) -- (8.30, -2.75);
+\node[anchor=west, font=\footnotesize] at (8.40, -2.75) {Cohomology $e_x \wedge e_y$ ($B$-pairing, weights $p^{k_\alpha}, p^{\ell_\alpha}$)};
+\draw[jedge] (16.45, -2.75) -- (17.25, -2.75);
+\node[anchor=west, font=\footnotesize] at (17.35, -2.75) {Jordan coupling};
+\end{tikzpicture}}
+\caption{\textbf{Skryabin quiver cycles and height-balance geometry (Proof Architecture Diagram).}
+Each indecomposable first-kind Hamiltonian summand pairs variables via constant terms $dx \wedge dy$ (solid) and de~Rham cohomology terms $e_x \wedge e_y$ (dashed). In Types~I and~II, open ends or exact height balance $K = L$ yield a strictly symplectic ($c = 0$) torus independent of the Jordan size~$s$; in Type~III, $K \neq L$ kills $c = 0$ but telescopes cleanly to a nonzero conformal weight $c = |p^K - p^L|$.}
+\label{fig:quiver-cycles}
+\end{figure}
+
+\begin{theorem}[Explicit Closed-Form Diagonal Torus for Every $\omega' \in \bh_1(2r;\underline{m})$]\label{thm:h1-weights}
+Let $\omega' = \omega^{(1)} + \cdots + \omega^{(q)} \in \bh_1(2r;\underline{m})$ be in Skryabin normal shape ($q \ge 1$). Then there exist an explicit nonzero integer weight vector $w \in \Z^{2r} \setminus \{0\}$ and an integer $c \in \Z$ such that $\tau_t(\omega') = t^c \omega'$ for all $t \in F^\times$, given explicitly in two exhaustive subcases:
+
+\medskip
+\noindent\textbf{Subcase~3A (At least one summand $\omega^{(\nu)}$ is of Type~I or Type~II).}
+Set $c := 0$, assign weight~$0$ to all variables outside block~$\nu$, and on block~$\nu$ (length/period $t \ge 1$, Jordan size $s \ge 1$, heights $k_1,\dots,k_t;\,\ell_1,\dots,\ell_t$) set, independent of $\beta \in \{1,\dots,s\}$,
+\begin{equation}\label{eq:weights-3A}
+w(x_{\alpha,\beta}) \;:=\; u_\alpha \;:=\; p^{\sum_{j=1}^{\alpha-1} k_j + \sum_{j=\alpha+1}^t \ell_j} \in \Z_{>0}, \qquad
+w(y_{\alpha,\beta}) \;:=\; -u_\alpha \qquad (1 \le \alpha \le t,\; 1 \le \beta \le s).
+\end{equation}
+
+\medskip
+\noindent\textbf{Subcase~3B (Every summand $\omega^{(1)},\dots,\omega^{(q)}$ is of Type~III).}
+For each Type~III block $\nu \in \{1,\dots,q\}$, set $D_\nu := p^{K_\nu} - p^{L_\nu} \in \Z \setminus \{0\}$, and for any integer multiple $c$ of $|D_\nu|$ (with $\tilde{c}_\nu := c / D_\nu \in \Z \setminus \{0\}$) define the exact integer weights (indices modulo $t_\nu$ in $\{1,\dots,t_\nu\}$)
+\begin{equation}\label{eq:weights-3B}
+\begin{aligned}
+u_\beta^{(\nu)}(c) \;&:=\; \tilde{c}_\nu \sum_{j=0}^{t_\nu - 1} p^{\sum_{r=1}^j \ell_{\beta+r}^{(\nu)} + \sum_{r=j+1}^{t_\nu - 1} k_{\beta+r}^{(\nu)}} \bigl(1 - p^{\ell_{\beta+j+1}^{(\nu)}}\bigr) \in \Z, \\
+v_\beta^{(\nu)}(c) \;&:=\; c - u_\beta^{(\nu)}(c) \in \Z.
+\end{aligned}
+\end{equation}
+Evaluating~\eqref{eq:weights-3B} at $c = |D_\nu|$ defines each Type~III block's \emph{minimal positive integer conformal weight}
+\begin{equation}\label{eq:c-nu}
+c_\nu \;:=\; \frac{|D_\nu|}{\gcd_{1 \le \beta \le t_\nu}\bigl(u_\beta^{(\nu)}(|D_\nu|),\, v_\beta^{(\nu)}(|D_\nu|)\bigr)} \;\in\; \Z_{>0},
+\end{equation}
+so that an integer conformal weight $c \in \Z$ yields integral weights on block~$\nu$ if and only if $c_\nu \mid c$ (note that although $|D_\nu|$ is always even for odd $p$, dividing by $\gcd$ can yield an odd $c_\nu$, as in Example~\ref{ex:type3} where $|D_1| = 20$ and $c_1 = 5$). Setting $c := \lcm_{\nu=1}^q |D_\nu|$ and $w(x_\beta^{(\nu)}) := u_\beta^{(\nu)}(c)$, $w(y_\beta^{(\nu)}) := v_\beta^{(\nu)}(c)$ yields $\tau_t(\omega') = t^c \omega'$ (and dividing $(w; c)$ by $g := \gcd(w)$ reduces $c$ to $c' = \lcm_{\nu=1}^q c_\nu = L_{\mathrm{III}}$).
+
+In both subcases, dividing $(w; c)$ by $g := \gcd(w)$ (which automatically divides $c$) produces primitive integer weights $(w'; c')$ defining a closed immersion $\tau' : \Gm \hookrightarrow G(2r;\underline{m})$ with $\tau'_t(\omega') = t^{c'}\omega'$.
+\end{theorem}
+
+\begin{proof}
+\emph{Subcase~3A.} On all blocks $\mu \neq \nu$, weights are~$0$, so $\tau_t(\omega^{(\mu)}) = \omega^{(\mu)}$. On block~$\nu$:
+\begin{enumerate}
+\item Every constant term $dx_{\alpha,\beta} \wedge dy_{\alpha,\beta}$ has weight $u_\alpha + (-u_\alpha) = 0$.
+\item For $1 \le \alpha \le t - 1$, every $e_{x_{\alpha,\beta}} \wedge e_{y_{\alpha+1,\beta}}$ has weight
+\[
+p^{k_\alpha} u_\alpha - p^{\ell_{\alpha+1}} u_{\alpha+1} \;=\; p^{\sum_{j=1}^\alpha k_j + \sum_{j=\alpha+1}^t \ell_j} - p^{\sum_{j=1}^\alpha k_j + \sum_{j=\alpha+1}^t \ell_j} \;=\; 0.
+\]
+\item In Type~II, for \emph{every} pair $(\beta, \gamma) \in \{1,\dots,s\}^2$ (covering both the diagonal $\lambda$-terms and all $s - 1$ superdiagonal Jordan terms), $e_{x_{t,\beta}} \wedge e_{y_{1,\gamma}}$ has weight
+\[
+p^{k_t} u_t - p^{\ell_1} u_1 \;=\; p^{\sum_{j=1}^t k_j} - p^{\sum_{j=1}^t \ell_j} \;=\; p^{K_\nu} - p^{L_\nu} \;=\; 0
+\]
+by~\eqref{eq:height-balance}.
+\end{enumerate}
+Thus $\tau_t(\omega') = \omega'$ and $w \neq 0$ (since $u_1 \ge 1$). Dividing by $g = \gcd(w) = \min_\alpha u_\alpha$ preserves $c = 0$ and yields primitive weights $w'$ with $\min_\alpha u'_\alpha = 1$.
+
+\emph{Subcase~3B.} Every exponent in~\eqref{eq:weights-3B} is a sum of positive integers, hence non-negative, so $u_\beta^{(\nu)}(c)$ and $v_\beta^{(\nu)}(c)$ are integers with no denominators. Every constant term $dx_\beta^{(\nu)} \wedge dy_\beta^{(\nu)}$ has weight $u_\beta^{(\nu)}(c) + v_\beta^{(\nu)}(c) = c$. Fixing $\nu$ (dropping superscripts and the argument $c$) and any $\beta \in \{1,\dots,t\}$, we compute $p^{k_\beta} u_\beta - p^{\ell_{\beta+1}} u_{\beta+1}$:
+\begin{itemize}
+\item The $j = 0$ term of $p^{k_\beta} u_\beta$ equals $\tilde{c}\, p^K (1 - p^{\ell_{\beta+1}})$.
+\item For each $1 \le j \le t - 1$, setting $j' = j - 1 \in \{0,\dots,t-2\}$ gives the exact exponent match
+\[
+k_\beta + \sum_{r=1}^{j'+1} \ell_{\beta+r} + \sum_{r=j'+2}^{t-1} k_{\beta+r} \;=\; \ell_{\beta+1} + \sum_{r=1}^{j'} \ell_{(\beta+1)+r} + \sum_{r=j'+1}^{t-1} k_{(\beta+1)+r},
+\]
+so all $t - 1$ middle terms cancel identically against the $j' \in \{0,\dots,t-2\}$ terms of $-p^{\ell_{\beta+1}} u_{\beta+1}$.
+\item The sole remaining term is the $j' = t - 1$ term of $-p^{\ell_{\beta+1}} u_{\beta+1}$, namely $-\tilde{c}\, p^L (1 - p^{\ell_{\beta+1}})$.
+\end{itemize}
+Consequently,
+\[
+p^{k_\beta} u_\beta - p^{\ell_{\beta+1}} u_{\beta+1} \;=\; \tilde{c}\,(p^K - p^L)\bigl(1 - p^{\ell_{\beta+1}}\bigr) \;=\; c\bigl(1 - p^{\ell_{\beta+1}}\bigr),
+\]
+whence $e_{x_\beta} \wedge e_{y_{\beta+1}}$ has weight $p^{k_\beta} u_\beta + p^{\ell_{\beta+1}}(c - u_{\beta+1}) = p^{\ell_{\beta+1}} c + c(1 - p^{\ell_{\beta+1}}) = c$. Because the homogeneous system ($c = 0$) on a Type~III block forces $p^{K_\nu} u_\beta = p^{L_\nu} u_\beta \implies u_\beta = 0$, the rational solution $(u_\beta^{(\nu)}(c), v_\beta^{(\nu)}(c))$ is unique for any $c \in \Q$, is linear in $c$, and is integral on block~$\nu$ if and only if $c_\nu \mid c$, where $c_\nu$ is given by~\eqref{eq:c-nu}. Therefore $\tau_t(\omega^{(\nu)}) = t^c \omega^{(\nu)}$ for every $\nu$, so $\tau_t(\omega') = t^c \omega'$. Moreover $w \neq 0$ because $u_1^{(1)} + v_1^{(1)} = c > 0$, and $g = \gcd(w)$ divides $c = u_1^{(1)} + v_1^{(1)}$, so $(w'; c') := (w/g; c/g)$ is primitive with $c' = \lcm_{\nu=1}^q c_\nu = L_{\mathrm{III}}$.
+\end{proof}
+
+\begin{remark}[Two-variable precedent]\label{rem:caranti-mattarei}
+In the two-variable case $m = 2$, $\omega_2 = (1 + x_1^{(p^{n_1}-1)} x_2^{(p^{n_2}-1)})\, dx_1 \wedge dx_2$, Caranti and Mattarei~\cite[Sections~3 and~5]{CarantiMattarei2005} introduced the natural grading of $H(2;(n_1,n_2);\omega_2)$ by the abelian group $A = \Z^2 / \langle(p^{n_1}-1, p^{n_2}-1)\rangle$ and analyzed its finite cyclic specializations. Its torsion-free quotient $A/\tors(A) \cong \Z$ agrees up to sign with Subcase~3A weights $(1,-1)$ when $n_1 = n_2$ and with Subcase~3B weights $(1 - p^{n_2},\, p^{n_1} - 1)/\gcd$ when $n_1 \neq n_2$. Theorem~\ref{thm:h1-weights} extends this phenomenon to arbitrary dimension $m = 2r \ge 2$ and every Skryabin normal form across all finite chains, balanced periodic blocks of arbitrary Jordan size $s \ge 1$, and multi-block unbalanced periodic cycles.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main1} (Main Theorem~1)]
+Combine Theorem~\ref{thm:non-h1} (all non-$\bh_1$ simple Lie algebras) with Theorem~\ref{thm:h1-weights} (all $\omega \in \bh_1(2r;\underline{n})$), Lemma~\ref{lem:faithful} (transporting the closed immersion $\Gm \hookrightarrow \Aut(L)^\circ$ from the normal-shape presentation back to $L$), and Proposition~\ref{prop:equiv}.
+\end{proof}
+
+\section{The Parametric Regular Moser Lift and Reductive-Quotient Bridge}\label{sec:moser}
+
+We now build the algebraic-geometric engine required for Theorem~\ref{thm:main2}. The pointwise cohomological orbit criterion for $\bh_1(2r;\underline{n})$ and the image description of $G(2r;\underline{n})$ on $(\fm/\fm^{(2)}) \times H^1_{\dR}$ are due to Skryabin~\cite{Skryabin1991} and~\cite[Propositions~1.6, 1.9, 1.11, 1.12, 2.7, Corollary~2.8, and eqs.~(2.5)--(2.7)]{Skryabin1986}. Here we upgrade Skryabin's pointwise Moser conjugacy to a \emph{Parametric Regular Moser Lift} (Theorem~\ref{thm:moser-lift}) producing a regular morphism of algebraic varieties with zero $p$-th roots, and use it to prove an exact separable isomorphism of connected reductive algebraic groups (Theorem~\ref{thm:reductive-bridge}; see Figure~\ref{fig:moser-diagram} for the proof architecture). Self-contained coordinate proofs of the divided-power lemmas used below are provided in Appendix~\ref{app:dp}.
+
+In this section $p > 2$ (until Corollary~\ref{cor:conformal-seq}, where $p > 3$) and $\underline{n} = (n_1,\dots,n_m)$ is ordered with $n_1 \ge n_2 \ge \cdots \ge n_m \ge 1$, grouped into $q_{\mathrm{str}}$ equal-height strata of sizes $d_1,\dots,d_{q_{\mathrm{str}}}$ ($\sum_{a=1}^{q_{\mathrm{str}}} d_a = m$) with strictly decreasing heights $h_1 > h_2 > \cdots > h_{q_{\mathrm{str}}} \ge 1$. Let $\Omega^\bullet(\cO(m;\underline{n})) = \bigwedge^\bullet_{\cO(m;\underline{n})} (\bigoplus_{i=1}^m \cO(m;\underline{n})\,dx_i)$ be the special divided-power de~Rham complex with $d(f) = \sum_i \partial_i(f)\,dx_i$. By Krylyuk and Skryabin~\cite[Proposition~1.9]{Skryabin1986} (proved in Appendix~\ref{app:dp}, Lemma~\ref{fact:kunneth}), $H^\bullet_{\dR}(\cO(m;\underline{n})) \cong \bigwedge^\bullet H^1_{\dR}(\cO(m;\underline{n}))$ where $H^1_{\dR} = \bigoplus_{i=1}^m F e_i$ with $e_i = [x_i^{(p^{n_i}-1)} dx_i] = [d(x_i^{(p^{n_i})})]$.
+
+\begin{proposition}[Action on $H^1_{\dR}$ and Exact Image of $\widetilde{\Pi}$; cf.\ Skryabin~\cite{Skryabin1986}, eqs.~(2.6)--(2.7)]\label{prop:pi-tilde}
+For $\psi \in G(m;\underline{n})$ with $\psi(x_i) = \sum_{\alpha \neq 0} \lambda_{i,\alpha} x^{(\alpha)}$, let $M_\psi := (\lambda_{i,\varepsilon_j})$ and let $U_\psi := (U_{ij})$ be defined by $\psi_*(e_i) = \sum_{j=1}^m U_{ij} e_j$.
+\begin{enumerate}
+\item $U_{ij} = 0$ whenever $n_j < n_i$, and $U_{ij} = (\lambda_{i, p^{n_j-n_i}\varepsilon_j})^{p^{n_i}}$ whenever $n_j \ge n_i$; in particular $U_{aa} = M_{aa}^{(p^{h_a})}$ on each equal-height stratum~$a$, while strictly lower-triangular entries ($n_j > n_i$) are independent of $M_\psi$.
+\item Define the algebraic-group homomorphism $\widetilde{\Pi} : G(m;\underline{n}) \to \GL_m(F) \times \GL_m(F)$ by $\widetilde{\Pi}(\psi) := (\widetilde{M}_\psi, \widetilde{U}_\psi) := (M_\psi^T, U_\psi^T)$, and let $P_{\underline{n}}^{\up} = L_{\underline{n}} \ltimes R_u(P_{\underline{n}}^{\up}) \le \GL_m(F)$ be the parabolic of block upper-triangular matrices for block sizes $(d_1,\dots,d_{q_{\mathrm{str}}})$, with height-block-diagonal Levi $L_{\underline{n}} = \{\widetilde{M} : \widetilde{M}_{ji} = 0 \text{ whenever } n_j \neq n_i\}$. Then
+\[
+\im(\widetilde{\Pi}) \;=\; P_{\underline{n}}^{\up} \times_{\Fr_{\underline{n}}} P_{\underline{n}}^{\up} \;:=\; \Bigl\{(\widetilde{M}, \widetilde{U}) \in P_{\underline{n}}^{\up} \times P_{\underline{n}}^{\up} \;:\; \widetilde{U}_{aa} = \widetilde{M}_{aa}^{(p^{h_a})}\;\forall a = 1,\dots,q_{\mathrm{str}}\Bigr\}.
+\]
+\item If $\omega \in \bh_1(m;\underline{n})$ has constant-term skew-symmetric matrix $A$ ($\omega \equiv \sum_{i<j} A_{ij}\,dx_i\wedge dx_j \pmod{\fm\Omega^2}$) and cohomology matrix $B$ ($[\omega] = \sum_{i<j} B_{ij}\, e_i\wedge e_j$), then $\psi(\omega)$ has constant-term matrix $\widetilde{M}_\psi A \widetilde{M}_\psi^T$ and cohomology matrix $\widetilde{U}_\psi B \widetilde{U}_\psi^T$ (a left group action).
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{prop:pi-tilde} is proved self-containedly in Appendix~\ref{app:dp}, together with the polynomial coordinate structure of $G(m;\underline{n})$ (Lemma~\ref{lem:poly-coords}), the linear power-killing projection $P_{k+1} : \Omega^1_{k+1} \to \Omega^1_{k+1,\np}$ eliminating power monomials $x_j^{(p^t)} dx_i$ ($t \ge 1$) while preserving $d_{k+1} \circ P_{k+1} = d_{k+1}$ (Lemma~\ref{lem:power-kill}), and the ideal-closure property guaranteeing $f^{(r)} \in \cO(m;\underline{n})$ for all $r \ge 0$ when $f$ contains no power monomials (Lemma~\ref{lem:ideal-closure}).
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    box/.style={draw=black!75, rounded corners=3pt, fill=white, inner sep=7pt, align=center},
+    gbox/.style={draw=teal!60!black, rounded corners=3pt, fill=teal!8, inner sep=7pt, align=center, line width=1.1pt},
+    ubox/.style={draw=orange!75!black, rounded corners=3pt, fill=orange!8, inner sep=6.5pt, align=center, line width=1pt},
+    arr/.style={->, line width=1.15pt, black!80}
+]
+
+\node[anchor=west, font=\small\bfseries, text=black!75] at (-0.2, 9.25)
+  {Proof Architecture Diagram (Theorems~\ref{thm:moser-lift} and~\ref{thm:reductive-bridge})};
+
+\node[gbox] (S) at (3.00, 4.70) {$S \le (L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}) \cap H_{A,B}^\circ$\\[2pt]\footnotesize Height-block-diagonal reductive Levi};
+\node[box] (G) at (12.60, 7.90) {$G(2r;\underline{m})$\\[2pt]\footnotesize $\psi_0(s)(\omega') \neq \lambda(s)\omega'$ (exact cross-terms)};
+\node[gbox] (Stab) at (12.60, 4.70) {$G_{\mathrm{aut}} = \Stab_{G(2r;\underline{m})}(F^\times \omega')^\circ$\\[2pt]\footnotesize $\sigma(s) = \phi_{N_{\max}}(s)\circ\cdots\circ\phi_1(s)\circ\psi_0(s)$};
+\node[box] (Gred) at (12.60, 1.50) {$G_{\mathrm{aut}}^{\red} = \Aut(L)^\circ / R_u(\Aut(L)^\circ)$};
+\node[gbox] (Hred) at (22.00, 1.50) {$H_{A,B}^{\red} = H_{A,B}^\circ / R_u(H_{A,B}^\circ)$};
+
+\node[ubox] (tower) at (22.00, 5.95) {\textbf{Regular Moser Step $k = 1 \to N_{\max}$}\\[2pt]\footnotesize Fixed right inverse $s_{k+1}$ + power-killer $P_{k+1}$\\[1pt]\footnotesize Zero $p$-th roots $\Rightarrow \phi_k(s) \in \ker(\widetilde{\Pi})$ regular};
+
+\draw[arr, dashed] (S.north) |- node[above, pos=0.73, font=\footnotesize] {linear lift $\psi_0$ (regular)} (G.west);
+\draw[arr, teal!60!black, line width=1.35pt] (S.east) -- node[above, font=\footnotesize\bfseries, text=teal!50!black] {Parametric Moser} node[below, font=\footnotesize\bfseries, text=teal!50!black] {Lift $\sigma$ (regular)} (Stab.west);
+\draw[arr] (G.south) -- node[right, font=\footnotesize] {$\phi(s) \in \ker(\widetilde{\Pi})$} (Stab.north);
+\draw[arr, orange!75!black, dashed] (tower.west) -- ++(-0.75, 0) |- (Stab.east);
+\draw[arr] (Stab.south) -- node[right, font=\footnotesize] {$\pi_{\red}$ (kills $\ker\widetilde{\Pi} \le R_u$)} (Gred.north);
+\draw[arr, teal!60!black, line width=1.35pt] (S.south) |- node[above, pos=0.75, font=\footnotesize\bfseries, text=teal!50!black] {$\bar{\sigma} = \pi_{\red}\circ\sigma$ (homomorphism)} (Gred.west);
+\draw[arr, line width=1.25pt] ([yshift=4pt]Gred.east) -- node[above, font=\footnotesize\bfseries] {$\overline{\widetilde{\Pi}}$ (bijective)} ([yshift=4pt]Hred.west);
+\draw[arr, teal!60!black, line width=1.25pt] ([yshift=-4pt]Hred.west) -- node[below, font=\footnotesize, text=teal!45!black] {inverse $\rho = \bar{\sigma}\circ(q_H|_S)^{-1}$} ([yshift=-4pt]Gred.east);
+\draw[arr, teal!60!black, line width=1.25pt] (2.20, 3.88) -- (2.20, 0.05) -- (22.00, 0.05) -- (Hred.south);
+\node[font=\footnotesize\bfseries, text=teal!45!black, fill=white, inner sep=2.5pt] at (12.60, 0.05) {separable isomorphism $q_H|_S : S \xrightarrow{\;\sim\;} H_{A,B}^{\red}$ (Theorem~\ref{thm:reductive-bridge}(1))};
+
+\end{tikzpicture}}
+\caption{\textbf{The Parametric Regular Moser Lift and separable reductive-quotient bridge (in Skryabin normal coordinates with permuted height tuple $\underline{m}$).}
+Linear symplectic lifts $\psi_0 : S \to G(2r;\underline{m})$ fail to preserve $\omega'$ directly because divided powers create exact cross-terms. Fixed linear right inverses $s_{k+1}$ and power-killing projections $P_{k+1}$ lift $\psi_0$ without $p$-th roots to a regular variety morphism $\sigma : S \to G_{\mathrm{aut}}$ whose failure to be a homomorphism lies strictly in the unipotent kernel $\ker(\widetilde{\Pi}) \le R_u$, descending to the two-sided regular inverse $\rho$ of $\overline{\widetilde{\Pi}}$.}
+\label{fig:moser-diagram}
+\end{figure}
+
+\begin{theorem}[Pointwise and Parametric Regular Moser Lift in $\bh_1(2r;\underline{n})$, $p > 2$]\label{thm:moser-lift}
+Let $p > 2$, $m = 2r \ge 2$, and let $\omega \in \bh_1(m;\underline{n})$ have constant-term matrix $A \in \GL_m(F) \cap \Alt_m(F)$ and cohomology matrix~$B$.
+\begin{enumerate}
+\item[(A)] \emph{Pointwise conjugacy (Skryabin~\cite[Proposition~2.7]{Skryabin1986}):} If $\omega' \in \bh_1(m;\underline{n})$ satisfies $\omega \equiv \omega' \pmod{\fm\Omega^2}$ and $[\omega] = [\omega']$ in $H^2_{\dR}(\cO(m;\underline{n}))$, then there exists a unipotent automorphism $\phi \in \ker(\widetilde{\Pi}) \subset G(m;\underline{n})$ such that $\phi(\omega) = \omega'$.
+\item[(B)] \emph{Parametric Regular Moser Lift:} Let $X$ be any algebraic variety over~$F$, and let $\psi_0 : X \to G(m;\underline{n})$ and $\lambda : X \to \Gm$ be regular morphisms such that $\widetilde{M}_{\psi_0(x)} A \widetilde{M}_{\psi_0(x)}^T = \lambda(x) A$ and $\widetilde{U}_{\psi_0(x)} B \widetilde{U}_{\psi_0(x)}^T = \lambda(x) B$ for all $x \in X$. Then there exists a regular morphism of algebraic varieties $\phi : X \to \ker(\widetilde{\Pi}) \subset G(m;\underline{n})$ such that $\sigma(x) := \phi(x) \circ \psi_0(x)$ defines a regular morphism $\sigma : X \to \Stab_{G(m;\underline{n})}(F^\times \omega)$ satisfying:
+\begin{enumerate}
+\item $\sigma(x)(\omega) = \lambda(x)\omega$ for all $x \in X$;
+\item $\widetilde{\Pi}(\sigma(x)) = \widetilde{\Pi}(\psi_0(x))$ for all $x \in X$;
+\item whenever $\psi_0(x_0) = \id$ and $\lambda(x_0) = 1$, we have $\phi(x_0) = \id$ and $\sigma(x_0) = \id$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove (B) directly; specializing to $X = \{\mathrm{pt}\}$, $\psi_0 = \id$, $\lambda = 1$ with target $\omega'$ yields~(A). Write $\Omega^q(\cO(m;\underline{n})) = \bigoplus_{j=0}^{N_{\max}} \Omega^q_j$ by divided-power degree ($N_{\max} = \sum_{i=1}^m (p^{n_i}-1)$), so $d : \Omega^q_j \to \Omega^{q+1}_{j-1}$ is strictly homogeneous of degree~$-1$. Fix once and for all (independent of $x \in X$), for each $k \in \{1,\dots,N_{\max}\}$:
+\begin{itemize}
+\item an $F$-linear right inverse $s_{k+1} : B^2_k \to \Omega^1_{k+1}(\cO(m;\underline{n}))$ to $d_{k+1} : \Omega^1_{k+1} \twoheadrightarrow B^2_k := \im(d_{k+1}) \subseteq \Omega^2_k$;
+\item the fixed $F$-linear power-killing projection $P_{k+1} : \Omega^1_{k+1} \to \Omega^1_{k+1,\np}$ of Lemma~\ref{lem:power-kill} ($d_{k+1}\circ P_{k+1} = d_{k+1}$).
+\end{itemize}
+
+Set $\omega'(x) := \lambda(x)\omega$ and $\omega^{(1)}(x) := \psi_0(x)(\omega)$, both regular by Lemma~\ref{lem:poly-coords}(1). By hypothesis and Proposition~\ref{prop:pi-tilde}(3), $\omega'(x) - \omega^{(1)}(x) \in \fm^{(1)}\Omega^2$ and $[\omega'(x) - \omega^{(1)}(x)] = 0$ in $H^2_{\dR}$. Induct on $k = 1, \dots, N_{\max}$ to construct regular morphisms $\phi_k : X \to \ker(\widetilde{\Pi})$ and $\omega^{(k+1)}(x) := \phi_k(x)(\omega^{(k)}(x))$ satisfying $\omega'(x) - \omega^{(k)}(x) \in \fm^{(k)}\Omega^2$, $[\omega'(x) - \omega^{(k)}(x)] = 0$, and $(\omega^{(k)}(x_0) = \omega'(x_0) \Rightarrow \phi_k(x_0) = \id)$:
+\begin{enumerate}
+\item Let $\alpha_k(x) \in \Omega^2_k$ be the degree-$k$ homogeneous component of $\omega'(x) - \omega^{(k)}(x)$. Because $d$ is strictly homogeneous of degree~$-1$ and $[\omega'(x) - \omega^{(k)}(x)] = 0$, $\alpha_k(x) \in B^2_k$ for all $x \in X$, and $\alpha_k : X \to B^2_k$ is regular.
+\item Set $\eta'_{k+1}(x) := P_{k+1}(s_{k+1}(\alpha_k(x))) = \sum_{j=1}^m g_j(x)\,dx_j \in \Omega^1_{k+1,\np}$. Since $P_{k+1} \circ s_{k+1}$ is a fixed $F$-linear map, each $g_j : X \to \cO(m;\underline{n})_{k+1}$ is regular, has no power monomials, and satisfies $d_{k+1}(\eta'_{k+1}(x)) = \alpha_k(x)$.
+\item Since the constant-term matrix of $\omega^{(k)}(x)$ is $\lambda(x)A$ ($\lambda(x) \in \Gm$), define
+\[
+\bigl(f_1(x),\dots,f_m(x)\bigr)^T \;:=\; -\lambda(x)^{-1} A^{-1}\bigl(g_1(x),\dots,g_m(x)\bigr)^T,
+\]
+so $\sum_{i=1}^m (\lambda(x) A_{ij}) f_i(x) = g_j(x)$ because $A^T = -A$. Each $f_i : X \to \cO(m;\underline{n})_{k+1}$ is regular (polynomial in $g_j(x)$ and $\lambda(x)^{-1}$, zero $p$-th roots), homogeneous of degree $k + 1 \ge 2$, and contains no power monomials.
+\item Define $\phi_k(x) \in \Aut_c(\cO((m)))$ by $\phi_k(x)(x_i) := x_i + f_i(x)$. By Lemma~\ref{lem:ideal-closure}, $f_i(x)^{(r)} \in \cO(m;\underline{n})$ for all $r \ge 0$, so $(x_i + f_i(x))^{(r)} \in \cO(m;\underline{n})$ for $r < p^{n_i}$ ($\phi_k(x) \in G(m;\underline{n})$) and $(x_i + f_i(x))^{(p^{n_i})} \equiv x_i^{(p^{n_i})} \pmod{\cO(m;\underline{n})}$ ($\widetilde{U}_{\phi_k(x)} = I$). Since $f_i(x) \in \fm^{(2)}$, $\widetilde{M}_{\phi_k(x)} = I$, so $\phi_k : X \to \ker(\widetilde{\Pi})$ is regular.
+\item Setting $\omega^{(k+1)}(x) := \phi_k(x)(\omega^{(k)}(x))$ (regular by Lemma~\ref{lem:poly-coords}(1)), we have $[\omega^{(k+1)}(x)] = [\omega'(x)]$, and on the constant part $\omega_0(x) = \lambda(x)\sum_{i<j} A_{ij}\,dx_i\wedge dx_j$:
+\begin{align*}
+\phi_k(x)(\omega_0(x)) &\;=\; \omega_0(x) + d\!\left(\sum_{i,j=1}^m \lambda(x) A_{ij} f_i(x)\,dx_j\right) + \lambda(x)\sum_{i<j} A_{ij}\, df_i(x)\wedge df_j \\
+&\;\equiv\; \omega_0(x) + d\eta'_{k+1}(x) \pmod{\fm^{(2k)}\Omega^2}.
+\end{align*}
+Because $k \ge 1 \implies 2k \ge k+1$ and $\phi_k(x)(\omega^{(k)}(x) - \omega_0(x)) - (\omega^{(k)}(x) - \omega_0(x)) \in \fm^{(k+1)}\Omega^2$, we obtain $\omega'(x) - \omega^{(k+1)}(x) \in \fm^{(k+1)}\Omega^2$. Whenever $\omega^{(k)}(x_0) = \omega'(x_0)$, $\alpha_k(x_0) = 0 \implies f_i(x_0) = 0 \implies \phi_k(x_0) = \id$.
+\end{enumerate}
+
+Since $\fm^{(N_{\max}+1)}\Omega^2 = 0$, the composition $\phi(x) := \phi_{N_{\max}}(x) \circ \cdots \circ \phi_1(x) \in \ker(\widetilde{\Pi})$ and $\sigma(x) := \phi(x) \circ \psi_0(x)$ are regular morphisms satisfying~(a)--(c). Finally, $\ker(\widetilde{\Pi}) \le \ker(\psi \mapsto \widetilde{M}_\psi)$ acts trivially on $\gr_{\fm}(\cO(m;\underline{n}))$ and is therefore unipotent.
+\end{proof}
+
+Define the conformal stabilizer algebraic group of the pair $(A,B)$ by
+\[
+H_{A,B} \;:=\; \Bigl\{(\widetilde{M}, \widetilde{U}) \in P_{\underline{n}}^{\up} \times_{\Fr_{\underline{n}}} P_{\underline{n}}^{\up} \;:\; \exists\,\lambda \in F^\times,\; \widetilde{M} A \widetilde{M}^T = \lambda A,\; \widetilde{U} B \widetilde{U}^T = \lambda B\Bigr\}.
+\]
+Since $A \neq 0$, $\lambda = \chi(\widetilde{M}, \widetilde{U}) \in F^\times$ is uniquely determined, yielding a rational character $\chi : H_{A,B} \to \Gm$. For an unsorted permutation $\underline{m}$ of $\underline{n}$ (used in Theorem~\ref{thm:reductive-bridge} and Section~\ref{sec:reductive}), $P_{\underline{m}}^{\up}$ denotes the conjugate parabolic $\{\widetilde{M} \in \GL_{2r}(F) : \widetilde{M}_{ji} = 0 \text{ whenever } m_j < m_i\}$ with height-block-diagonal Levi $L_{\underline{m}} = \{\widetilde{M} : \widetilde{M}_{ji} = 0 \text{ whenever } m_j \neq m_i\}$, and $H_{A,B}$ is defined identically inside $P_{\underline{m}}^{\up} \times_{\Fr_{\underline{m}}} P_{\underline{m}}^{\up}$.
+
+\begin{corollary}[Exact Conformal Sequence]\label{cor:conformal-seq}
+Let $p > 3$ and $\omega \in \bh_1(2r;\underline{n})$ with matrices $(A,B)$.
+\begin{enumerate}
+\item $\widetilde{\Pi}$ restricts to a surjective homomorphism of algebraic groups with unipotent kernel $U_{\Moser} := \Stab_{G(2r;\underline{n})}(\omega) \cap \ker(\widetilde{\Pi})$:
+\[
+1 \longrightarrow U_{\Moser} \longrightarrow \Stab_{G(2r;\underline{n})}(F^\times \omega) \xrightarrow{\;\;\widetilde{\Pi}\;\;} H_{A,B} \longrightarrow 1.
+\]
+\item Combined with Proposition~\ref{prop:sep-aut}, $\widetilde{\Pi}$ induces a bijective morphism of connected reductive algebraic groups $\overline{\widetilde{\Pi}} : \Aut(H(2r;\underline{n};\omega)^{(2)})^\circ / R_u \to H_{A,B}^\circ / R_u$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Given $(\widetilde{M}, \widetilde{U}) \in H_{A,B}$ with $\lambda = \chi(\widetilde{M},\widetilde{U})$, Proposition~\ref{prop:pi-tilde}(2) yields $\psi_1 \in G(2r;\underline{n})$ with $\widetilde{\Pi}(\psi_1) = (\widetilde{M},\widetilde{U})$, so $\psi_1(\omega)$ and $\lambda\omega$ share constant term $\lambda A$ and cohomology class $\lambda B$. Theorem~\ref{thm:moser-lift}(A) supplies $\phi \in \ker(\widetilde{\Pi})$ with $\phi(\psi_1(\omega)) = \lambda\omega$; then $\psi := \phi \circ \psi_1 \in \Stab_{G(2r;\underline{n})}(F^\times\omega)$ has $\widetilde{\Pi}(\psi) = (\widetilde{M},\widetilde{U})$. Its kernel $U_{\Moser} \le \ker(\widetilde{\Pi})$ is unipotent (fixing $A$ forces $\lambda = 1$). Passing to identity components and reductive quotients yields~(2).
+\end{proof}
+
+\begin{theorem}[Exact Separable Isomorphism of Connected Reductive Quotients]\label{thm:reductive-bridge}
+In Skryabin normal coordinates $\omega' \in \bh_1(2r;\underline{m})$, set $G_{\mathrm{aut}} := \Stab_{G(2r;\underline{m})}(F^\times\omega')^\circ \cong \Aut(L)^\circ$, $G_{\mathrm{aut}}^{\red} := G_{\mathrm{aut}} / R_u(G_{\mathrm{aut}})$, and $H_{A,B}^{\red} := H_{A,B}^\circ / R_u(H_{A,B}^\circ)$, with canonical quotients $\pi_{\red} : G_{\mathrm{aut}} \twoheadrightarrow G_{\mathrm{aut}}^{\red}$ and $q_H : H_{A,B}^\circ \twoheadrightarrow H_{A,B}^{\red}$. Suppose $S \le (L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}) \cap H_{A,B}^\circ$ is a closed connected reductive height-block-diagonal subgroup whose derived group $[S,S]$ is a product of $\SL_k(F)$ and $\Sp_{2k}(F)$ factors and such that $q_H|_S : S \to H_{A,B}^{\red}$ is bijective on $F$-points. Then:
+\begin{enumerate}
+\item $q_H|_S : S \xrightarrow{\;\sim\;} H_{A,B}^{\red}$ is an isomorphism of linear algebraic groups;
+\item $\overline{\widetilde{\Pi}} : G_{\mathrm{aut}}^{\red} \xrightarrow{\;\sim\;} H_{A,B}^{\red} \cong S$ is an exact isomorphism of linear algebraic groups, with explicit regular two-sided inverse $\rho := \bar{\sigma} \circ (q_H|_S)^{-1}$, where $\sigma : S \to G_{\mathrm{aut}}$ is the Parametric Regular Moser Lift (Theorem~\ref{thm:moser-lift}(B)) of $\psi_0 : S \hookrightarrow G(2r;\underline{m})$ and $\bar{\sigma} := \pi_{\red} \circ \sigma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1) Separability of $q_H|_S$.} Set $\fk := \ker(d(q_H|_S)) = \Lie(S) \cap \Lie(R_u(H_{A,B}^\circ))$. Since $R_u(H_{A,B}^\circ) \trianglelefteq H_{A,B}^\circ$ is normal and unipotent, $\fk$ is an $\Ad(S)$-invariant ideal of $\Lie(S)$ whose elements act nilpotently on $F^{2r} \oplus F^{2r}$. Fixing a maximal torus $T_S \le S$, the root-space decomposition of the connected reductive group $S$ splits $\fk = (\fk \cap \Lie(T_S)) \oplus \bigoplus_{\alpha \in \Phi(S, T_S)} (\fk \cap \Lie(U_\alpha))$. Every element of $\Lie(T_S)$ acts semisimply on $F^{2r} \oplus F^{2r}$, forcing $\fk \cap \Lie(T_S) = \{0\}$. For every root $\alpha \in \Phi(S, T_S)$, the root $\SL_2$-triple $(e_\alpha, h_\alpha, e_{-\alpha})$ in $\Lie(S)$ satisfies $h_\alpha = [e_\alpha, e_{-\alpha}] \in \Lie(T_S) \setminus \{0\}$ (as $p > 2$ and every simple factor of $[S,S]$ is $\SL_k$ or $\Sp_{2k}$); hence $e_\alpha \in \fk \implies h_\alpha \in \fk \cap \Lie(T_S) = \{0\}$, a contradiction. Thus $\fk = \{0\}$, and by~\cite[AG.18.2]{Borel1991} and~\cite[Section~4.6]{Humphreys1975}, $q_H|_S : S \xrightarrow{\sim} H_{A,B}^{\red}$ is an isomorphism of algebraic groups.
+
+\emph{(2) Parametric Regular Moser Lift and two-sided inverse.} By Lemma~\ref{lem:poly-coords}(2), $s = (\widetilde{M}, \Fr_{\underline{m}}(\widetilde{M})) \in S$ defines a regular linear substitution morphism $\psi_0 : S \to G(2r;\underline{m})$ with $\psi_0(1) = \id$ and $\widetilde{\Pi}(\psi_0(s)) = s$. Applying Theorem~\ref{thm:moser-lift}(B) to $(X = S, \psi_0, \lambda = \chi|_S)$ produces a regular morphism $\sigma : S \to \Stab_{G(2r;\underline{m})}(F^\times\omega')$ with $\sigma(1) = \id$ and $\widetilde{\Pi}(\sigma(s)) = s$; connectedness of $S$ puts $\sigma(S) \subseteq G_{\mathrm{aut}}$. Define the regular morphism of varieties $\bar{\sigma} := \pi_{\red} \circ \sigma : S \to G_{\mathrm{aut}}^{\red}$. For all $s_1, s_2 \in S$,
+\[
+\widetilde{\Pi}\bigl(\sigma(s_1)\sigma(s_2)\sigma(s_1 s_2)^{-1}\bigr) \;=\; s_1 s_2 (s_1 s_2)^{-1} \;=\; 1,
+\]
+so $\sigma(s_1)\sigma(s_2)\sigma(s_1 s_2)^{-1}$ lies in $\ker(\widetilde{\Pi}) \cap G_{\mathrm{aut}} \le R_u(G_{\mathrm{aut}}) = \ker(\pi_{\red})$, proving $\bar{\sigma}(s_1 s_2) = \bar{\sigma}(s_1)\bar{\sigma}(s_2)$. Hence $\bar{\sigma}$ is a homomorphism of algebraic groups, and $\rho := \bar{\sigma} \circ (q_H|_S)^{-1} : H_{A,B}^{\red} \to G_{\mathrm{aut}}^{\red}$ satisfies $\overline{\widetilde{\Pi}} \circ \rho = \id_{H_{A,B}^{\red}}$. Since $\overline{\widetilde{\Pi}}$ is bijective on $F$-points (Corollary~\ref{cor:conformal-seq}(2)), $\rho \circ \overline{\widetilde{\Pi}} = \id_{G_{\mathrm{aut}}^{\red}}$ on $F$-points and hence as morphisms of reduced algebraic groups.
+\end{proof}
+
+\section{Exact Connected Reductive Quotient, Toral Rank, and Solvability}\label{sec:reductive}
+
+Fix $p > 3$ and $\omega \in \bh_1(2r;\underline{n})$, and let $L := H(2r;\underline{n};\omega)^{(2)}$. Carrying $L$ via a divided-power isomorphism to Skryabin normal coordinates $\cO(2r;\underline{m})$ with $\omega' = \sum_C \omega'_C$, we first summarize the exact data of Skryabin's category $\cA$~\cite[Sections~6--7]{Skryabin1986} needed for the proof of Theorem~\ref{thm:main2}.
+
+\subsection*{Skryabin's Category $\cA$, Quiver Data, and Dual-to-Coordinate Identification}
+
+Let $V := (\fm/\fm^{(2)})^*$ and $W := H^1_{\dR}(\cO(2r;\underline{m}))^*$ be the $2r$-dimensional dual spaces to the linear variables and first de~Rham cohomology classes, equipped with the dual bases $\{x_i^*\}$ and $\{e_i^*\}$.
+\begin{itemize}
+\item \emph{Height flags and Frobenius transfers:} For each height level $k \ge 0$, let $\cG_k \subseteq V$ (resp.\ $\cH_k \subseteq W$) be the subspace annihilating all variables $x_i$ (resp.\ classes $e_i$) of height $m_i > k$ (equivalently, $\cG_k = \spn_F\{x_i^* : m_i \le k\}$ and $\cH_k = \spn_F\{e_i^* : m_i \le k\}$), yielding increasing flags $0 = \cG_0 \subseteq \cG_1 \subseteq \cdots \subseteq V$ and $0 = \cH_0 \subseteq \cH_1 \subseteq \cdots \subseteq W$ with associated graded quotients $\Phi_k \cG := \cG_{k+1} / \cG_k$ and $\Phi_k \cH := \cH_{k+1} / \cH_k$ (indexed by variables of exact height $k+1$). The coordinate pairing $x_i^* \mapsto e_i^*$ on variables of height $k+1$ induces a canonical $p^{k+1}$-semilinear isomorphism $\nu^k : \Phi_k \cG \xrightarrow{\sim} \Phi_k \cH$ (matching the diagonal Frobenius relation $\widetilde{U}_{aa} = \widetilde{M}_{aa}^{(p^{h_a})}$ of Proposition~\ref{prop:pi-tilde}(1)).
+\item \emph{Bilinear forms and conformal automorphisms:} The constant term and cohomology class of $\omega'$ define alternating bilinear forms $b$ on $V$ (nondegenerate, represented by $A$) and $c$ on $W$ (represented by $B$). The tuple $A_{\omega'} := (V, \cG, b, W, \cH, c, (\nu^k))$ is the object of Skryabin's category $\cA$ attached to $\omega'$. Its \emph{conformal automorphism group} $\Aut_{\cA}^{\conf}(A_{\omega'})$ consists of triples $(P, U, C) \in \GL(V) \times \GL(W) \times F^\times$ preserving $\cG$ and $\cH$, intertwining every $\nu^k$ on associated graded quotients, and satisfying $P^T A P = C A$ and $U^T B U = C B$; the \emph{strict automorphism group} $\Aut_{\cA}(A_{\omega'})$ is the subgroup with $C = 1$.
+\item \emph{Dual-to-coordinate inverse-transpose isomorphism:} Because $V$ and $W$ are dual to $\fm/\fm^{(2)}$ and $H^1_{\dR}$, the coordinate-congruence group $H_{A,B}$ (acting via $\widetilde{M} A \widetilde{M}^T = \lambda A$, $\widetilde{U} B \widetilde{U}^T = \lambda B$) is isomorphic as a linear algebraic group to $\Aut_{\cA}^{\conf}(A_{\omega'})$ via
+\begin{equation}\label{eq:delta-iso}
+\Delta : \Aut_{\cA}^{\conf}(A_{\omega'}) \xrightarrow{\sim} H_{A,B},\quad
+(P, U, C) \mapsto (\widetilde{M}, \widetilde{U}) := (P^{-T}, U^{-T}),\quad
+\lambda = \chi(\widetilde{M}, \widetilde{U}) = C^{-1},
+\end{equation}
+since $P^T A P = C A \iff P^{-T} A P^{-1} = C^{-1} A$ and identically for~$B$. Note that $\Delta$ commutes with entrywise Frobenius ($(P^{-T})^{(p^k)} = (P^{(p^k)})^{-T}$), preserves the height-block-diagonal subgroup $L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}$, and identifies $\Aut_{\cA}(A_{\omega'})$ with $\ker(\chi)$.
+\item \emph{Canonical filtration and associated graded quiver representation:} In~\cite[Section~6]{Skryabin1986}, Skryabin constructs a canonical distributive lattice of subspaces of $V$ and $W$ using only the height flags $\cG, \cH$, orthogonal complements with respect to $b$ and $c$, and transfers via $\nu^k$. Because scaling $(b, c) \mapsto (Cb, Cc)$ ($C \in F^\times$) leaves every orthogonal complement invariant, every conformal automorphism $(\varphi, \psi, C) \in \Aut_{\cA}^{\conf}(A_{\omega'})$ preserves this entire canonical filtration. Its associated graded object is a representation $R(A_{\omega'}) = \bigoplus_{C} R_C$ of Skryabin's quiver $\fQ$ with finite-dimensional vertex spaces $V_P$ (of uniform height $\alpha(P) \ge 1$) and $W_{\rho P}$ ($P \in \fQ$): here $\rho$ matches each $V$-vertex $P$ to its Frobenius-transferred $W$-vertex $\rho P$ via a $p^{\alpha(P)}$-semilinear isomorphism $\nu_P : V_P \xrightarrow{\sim} W_{\rho P}$, while the involution $\tau$ pairs $V_P$ with $V_{\tau P}$ via a nondegenerate bilinear pairing $b_P$ (induced by~$b$) and pairs $W_{\rho P}$ with $W_{\tau\rho P}$ via a nondegenerate bilinear pairing $c_{\rho P}$ (induced by~$c$, whenever the $c$-edge is present). On each vertex space, $(\varphi, \psi, C)$ induces linear isomorphisms $\varphi_P \in \GL(V_P)$ and $\psi_{\rho P} \in \GL(W_{\rho P})$ satisfying
+\begin{equation}\label{eq:quiver-conf}
+b_P(\varphi_P u, \varphi_{\tau P} v) = C\, b_P(u, v),\quad
+c_{\rho P}(\psi_{\rho P} w, \psi_{\tau\rho P} w') = C\, c_{\rho P}(w, w'),\quad
+\psi_{\rho P} \circ \nu_P = \nu_P \circ \varphi_P.
+\end{equation}
+In normal shape $\omega' = \sum_C \omega'_C$, the connected $\tau$-orbits $C$ of $\fQ$ decompose into the five component classes of Section~\ref{sec:h1-tori}: finite non-self-dual and self-dual Type~I chains (Skryabin~\cite[(6.49) and~(6.48)]{Skryabin1986}), periodic non-self-dual and self-dual balanced Type~II cycles (Skryabin~\cite[balanced~(6.51) and~(6.50)]{Skryabin1986}), and periodic unbalanced Type~III cycles (Skryabin~\cite[unbalanced~(6.51)]{Skryabin1986}). Along each periodic cycle $P_1, \dots, P_t$ of heights $k_i = \alpha(P_i)$ and $\ell_i = \alpha(\tau P_i)$, composing the alternating dual pairings $b_{P_i}^{-1}$ and $c_{\rho P_i}$ with $\nu_{P_i}$ around one full period defines a $p^{K-L}$-semilinear monodromy automorphism $h_{P_1}$ of $V_{P_1}$ (which is $F$-linear precisely in Type~II, where $K = L$).
+\end{itemize}
+
+\begin{lemma}[Universal Conformal Rigidity Whenever $q_2 \ge 1$]\label{lem:conformal-rigidity}
+If $\omega$ has at least one Type~II balanced periodic summand ($q_2 \ge 1$), then $\chi(H_{A,B}) \le \Gm$ is finite, and hence $\chi \equiv 1$ on $H_{A,B}^\circ$ (i.e., $H_{A,B}^\circ = \ker(\chi)^\circ = \Delta(\Aut_{\cA}(A_{\omega'})^\circ)$).
+\end{lemma}
+
+\begin{proof}
+Let $C_0$ be a Type~II component appearing in $A_{\omega'}$ (self-dual or non-self-dual), with periodic cycle $P_1,\dots,P_t$ of heights $k_i = \alpha(P_i)$, $\ell_i = \alpha(\tau P_i)$ satisfying $\sum_{i=1}^t k_i = \sum_{i=1}^t \ell_i$ (automatic in the self-dual case because $\tau$ permutes $\{P_1,\dots,P_t\}$), and common vertex dimension $d_0 := \dim_F V_{P_i} = \dim_F V_{\tau P_i} \ge 1$. For any $(\varphi, \psi, C) \in \Aut_{\cA}^{\conf}(A_{\omega'})$, set $d_i := \det(\varphi_{P_i}) \in F^\times$ and $d'_i := \det(\varphi_{\tau P_i}) \in F^\times$. Since $\nu_P$ is $p^{\alpha(P)}$-semilinear, $\det(\psi_{\rho P_i}) = d_i^{p^{k_i}}$ and $\det(\psi_{\rho(\tau P_{i+1})}) = (d'_{i+1})^{p^{\ell_{i+1}}}$ (indices modulo~$t$, using $\tau\rho P_i = \rho(\tau P_{i+1})$). Taking determinants of~\eqref{eq:quiver-conf} yields
+\[
+d_i d'_i = C^{d_0}, \qquad d_i^{p^{k_i}} (d'_{i+1})^{p^{\ell_{i+1}}} = C^{d_0} \qquad (i = 1,\dots,t \pmod{t}).
+\]
+Eliminating $d'_{i+1} = C^{d_0} d_{i+1}^{-1}$ gives $d_i^{p^{k_i}} d_{i+1}^{-p^{\ell_{i+1}}} = C^{d_0(1 - p^{\ell_{i+1}})}$. Raising the $i$-th equation to the positive integer $E_i := p^{\sum_{j=i+1}^t k_j + \sum_{j=2}^i \ell_j}$ and multiplying over $i = 1,\dots,t$: because $\sum_{j=1}^t k_j = \sum_{j=1}^t \ell_j$, the exponent of every $d_i$ vanishes identically ($p^{k_1} E_1 - p^{\ell_1} E_t = p^{\sum k_j} - p^{\sum \ell_j} = 0$, and $p^{k_i} E_i - p^{\ell_i} E_{i-1} = 0$ for $2 \le i \le t$), leaving
+\[
+1 \;=\; C^{-d_0 N}, \qquad N := \sum_{i=1}^t E_i \bigl(p^{\ell_{i+1}} - 1\bigr) \in \Z_{>0}.
+\]
+Hence $C \in \mu_{d_0 N}(F)$ is finite, forcing $C = 1$ identically on the connected component $H_{A,B}^\circ$.
+\end{proof}
+
+For any Type~I component (length $t = n$) or balanced Type~II component (period $t$, $K = L$) with heights $(k_\alpha, \ell_\alpha)_{1 \le \alpha \le t}$, define its \emph{cumulative Frobenius transport exponents}
+\begin{equation}\label{eq:frob-exp}
+e_\alpha \;:=\; \sum_{r=1}^{\alpha-1} k_r - \sum_{r=2}^\alpha \ell_r \in \Z \quad (1 \le \alpha \le t), \qquad
+e_{\min} := \min_{1 \le \alpha \le t} e_\alpha = e_{\alpha_0}, \qquad
+f_\alpha := e_\alpha - e_{\min} \in \Z_{\ge 0}.
+\end{equation}
+By construction, $f_{\alpha_0} = 0$ at the minimum-exponent vertex $\alpha_0 = \alpha_0(C)$, $k_\alpha + f_\alpha = \ell_{\alpha+1} + f_{\alpha+1}$ for $1 \le \alpha \le t - 1$, and $k_t + f_t = \ell_1 + f_1$ in Type~II (since $K = L$). Moreover, on any self-dual component (Type~I with $\tau(\alpha) = n + 1 - \alpha$, or Type~II with $\tau(\alpha) \equiv r_0 + 1 - \alpha \pmod{t}$ and $k_\alpha = \ell_{\tau(\alpha)}$), the difference $e_{\tau(\alpha)} - e_\alpha$ is independent of $\alpha$ and negates under $\tau$, forcing $f_{\tau(\alpha)} = f_\alpha$ for all~$\alpha$. Anchoring Frobenius transport at $\alpha_0(C)$ avoids inverse Frobenius maps and produces a regular height-block-diagonal section.
+
+\begin{proposition}[Exact Strict Connected Reductive Quotient and Split-Flagged Section]\label{prop:strict-section}
+With $L_{\strict}$ defined as in Theorem~\ref{thm:main2} (of maximal toral rank $q_1 + q_2$):
+\begin{enumerate}
+\item There exists an explicit closed algebraic-group embedding $\iota : L_{\strict} \hookrightarrow (L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}) \cap \ker(\chi)^\circ \le H_{A,B}^\circ$ into the height-block-diagonal strict stabilizer of $(A,B)$, such that on every non-self-dual Type~I class~$j$ the central cocharacter $w(\iota_j)$ of $Z(\GL_{m'_j}(F))$ acts with weight $+p^{f_\alpha}$ on $\mathbf{x}_\alpha$ and $-p^{f_\alpha}$ on $\mathbf{y}_\alpha$ (in particular, weight $+1$ at $\alpha_0(j)$), and on every self-dual Type~I class~$i$ an element $g \in \Sp_{2m_i}(F)$ acts as $g^{(p^{f_\alpha})}$ on the uniform-height block $\mathbf{z}_\alpha = (\mathbf{x}_\alpha, \mathbf{y}_{n_i+1-\alpha})^T$ (in particular, as $g$ at $\alpha_0(i)$).
+\item The quotient projection induces an exact separable isomorphism of linear algebraic groups
+\[
+\ker(\chi)^\circ / R_u\bigl(\ker(\chi)^\circ\bigr) \;\cong\; \iota(L_{\strict}) \;\cong\; L_{\strict}.
+\]
+\end{enumerate}
+\end{proposition}
+
+The full proof of Proposition~\ref{prop:strict-section}---comprising the component-by-component quiver analysis, the backward polynomial normalization for self-dual Type~II Jordan blocks, the explicit coordinate formulas for $\iota$, and the regular left inverse $\Theta_{\min}$ with unipotent kernel---is given in Appendix~\ref{app:section}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main2} (Main Theorem~2)]
+\emph{Case $q_2 \ge 1$.} By Lemma~\ref{lem:conformal-rigidity}, $H_{A,B}^\circ = \ker(\chi)^\circ$. By Proposition~\ref{prop:strict-section}, $S := \iota(L_{\strict}) \le (L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}) \cap H_{A,B}^\circ$ maps bijectively onto $H_{A,B}^{\red} \cong L_{\strict}$, with derived group a product of $\SL_k$ and $\Sp_{2k}$ factors. Theorem~\ref{thm:reductive-bridge} immediately yields the exact algebraic-group isomorphism $\Aut(L)^\circ / R_u \xrightarrow{\sim} H_{A,B}^{\red} \cong L_{\strict}$ of maximal toral rank $q_1 + q_2$.
+
+\medskip
+\emph{Case $q_2 = 0$.} Consider the lattice of central diagonal cocharacters in Skryabin normal coordinates $\omega'$:
+\[
+\Lambda_{\cent} \;:=\; \Bigl\{(w; c) \in \Z^{2r} \times \Z \;:\; \tau_w(\omega') = t^c \omega',\; w \text{ is constant on each } V_{P_\alpha} \text{ of every Type~I class}\Bigr\}.
+\]
+Every $(w; c) \in \Lambda_{\cent}$ defines a diagonal torus $\tau_w : \Gm \to (L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}) \cap H_{A,B}^\circ$ commuting identically with $\iota(L_{\strict})$.
+
+\emph{Step~1: Kernel at $c = 0$.} Setting $c = 0$ kills every Type~III block ($D_\nu u_\beta = 0$) and every self-dual Type~I block ($u_\alpha = -u_{n+1-\alpha}$ and $u_\alpha = p^{f_\alpha} u_{\alpha_0} = -p^{f_{n+1-\alpha}} u_{\alpha_0} = -p^{f_\alpha} u_{\alpha_0} \implies u_{\alpha_0} = 0$), and leaves on each non-self-dual Type~I class~$j \in \mathcal{I}_{\nsd}$ a single free integer $u_{\alpha_0} \in \Z$ with $u_\alpha = p^{f_\alpha} u_{\alpha_0}$, $v_\alpha = -p^{f_\alpha} u_{\alpha_0}$, matching the central cocharacter $w(\iota_j)$ of $Z(\GL_{m'_j}(F))$ in Proposition~\ref{prop:strict-section}(1). Thus $\Lambda_{\cent} \cap \{c = 0\} = \bigoplus_{j \in \mathcal{I}_{\nsd}} \Z\, w(\iota_j)$.
+
+\emph{Step~2: Minimal positive conformal weight $c_{\min}$.} We determine the divisibility condition on $c \in \Z_{>0}$ for the weight equations to admit an integer solution on each block:
+\begin{itemize}
+\item On each Type~III block~$\nu$, by Theorem~\ref{thm:h1-weights} (eq.~\eqref{eq:c-nu}) the unique rational solution is integral if and only if $c_\nu \mid c$; thus all Type~III blocks are integral iff $L_{\mathrm{III}} \mid c$.
+\item On each non-self-dual Type~I class~$j \in \mathcal{I}_{\nsd}$, the weight recurrence $p^{k_\alpha} u_\alpha - p^{\ell_{\alpha+1}} u_{\alpha+1} = c(1 - p^{\ell_{\alpha+1}})$ has a rational solution obtained by setting $u_1 = c$ and propagating across $1 \le \alpha \le n_j - 1$, dividing solely by powers of~$p$. Hence the integers $c \in \Z$ admitting an integral solution form a nonzero ideal of $\Z$ containing a power of~$p$, and therefore equal $p^{a_j}\Z$ for a unique integer $a_j \ge 0$.
+\item On each self-dual Type~I class~$i \in \mathcal{I}_{\sd}$ ($k_\alpha = \ell_{n_i+1-\alpha}$), the symmetric ansatz $u_\alpha = \frac{c}{2} + \delta_\alpha$ ($\delta_{n_i+1-\alpha} = -\delta_\alpha$, so $v_{n_i+1-\alpha} = u_\alpha$) solves $p^{k_\alpha}\delta_\alpha - p^{\ell_{\alpha+1}}\delta_{\alpha+1} = \frac{c}{2}(2 - p^{k_\alpha} - p^{\ell_{\alpha+1}})$ from the midpoint $\delta_\mu = 0$ (if $n_i = 2\mu - 1$ is odd) or $\delta_\mu = \frac{c}{2}(p^{-k_\mu} - 1)$ (if $n_i = 2\mu$ is even, where $k_\mu = \ell_{\mu+1}$). Since $2 - p^{k_\alpha} - p^{\ell_{\alpha+1}}$ is even and $p$ is odd, integrality holds iff $2 p^{b_i} \mid c$ for a unique integer $b_i \ge 0$.
+\end{itemize}
+Therefore $\chi(\Lambda_{\cent}) = c_{\min}\Z$, where
+\begin{equation}\label{eq:cmin}
+c_{\min} \;=\; \lcm\!\Bigl(\{L_{\mathrm{III}}\} \cup \{p^{a_j} : j \in \mathcal{I}_{\nsd}\} \cup \{2p^{b_i} : i \in \mathcal{I}_{\sd}\}\Bigr) \;=\;
+\begin{cases}
+2 p^\kappa L_{\mathrm{III}}, & \text{if } q_1^{\sd} \ge 1 \text{ and } L_{\mathrm{III}} \text{ is odd}, \\
+p^\kappa L_{\mathrm{III}}, & \text{otherwise},
+\end{cases}
+\end{equation}
+for a uniquely determined integer $\kappa \ge 0$. Choose $(w_0; c_{\min}) \in \Lambda_{\cent}$; adding $0$ or $1$ copy of $w(\iota_j)$ (which has weight $+1$ at $\alpha_0(j)$) normalizes $u_0^{(j)}(\alpha_0(j))$ to be \emph{even} for every $j \in \mathcal{I}_{\nsd}$. Automatically $\gcd(w_0) = 1$ (any prime dividing $w_0$ divides $c_{\min} = u_1 + v_1$, contradicting minimality of $c_{\min}$), so $Z_0 := \tau_{w_0}(\Gm) \le (L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}) \cap H_{A,B}^\circ$ is a one-dimensional central torus.
+
+\emph{Step~3: Reductive Levi subgroup $S := Z_0 \cdot \iota(L_{\strict})$, separability, and exact kernel~$K$.}
+Consider the multiplication homomorphism
+\[
+m : \Gm \times L_{\strict} \twoheadrightarrow S := Z_0 \cdot \iota(L_{\strict}), \qquad (t, g) \longmapsto \tau_{w_0}(t)\cdot \iota(g).
+\]
+Because $\chi(\tau_{w_0}(t)) = t^{c_{\min}}$ ($c_{\min} > 0$), $\chi : H_{A,B}^\circ \twoheadrightarrow \Gm$ is surjective, so $\ker(\chi)^\circ \trianglelefteq H_{A,B}^\circ$ has codimension~$1$ in $H_{A,B}^\circ$. Since $Z_0 \not\subseteq \ker(\chi)$, dimension equality gives $H_{A,B}^\circ = Z_0 \cdot \ker(\chi)^\circ$. As $R_u(\ker(\chi)^\circ)$ is characteristic in $\ker(\chi)^\circ \trianglelefteq H_{A,B}^\circ$, it lies in $R_u(H_{A,B}^\circ)$, and Proposition~\ref{prop:strict-section} gives $\ker(\chi)^\circ = \iota(L_{\strict})\cdot R_u(\ker(\chi)^\circ)$, whence $H_{A,B}^\circ = S \cdot R_u(H_{A,B}^\circ)$ and $q_H|_S : S \twoheadrightarrow H_{A,B}^{\red}$ is surjective on $F$-points. Moreover, $S \cap R_u(H_{A,B}^\circ)$ is a normal unipotent subgroup of the connected reductive group~$S$; its identity component lies in $R_u(S) = \{1\}$, so it is finite, hence central in~$S$, and since every element of $Z(S)$ is semisimple, $S \cap R_u(H_{A,B}^\circ) = \{1\}$. Thus $q_H|_S : S \to H_{A,B}^{\red}$ is bijective on $F$-points, and $[S,S] = \iota([L_{\strict}, L_{\strict}]) \cong \prod_j \SL_{m'_j}(F) \times \prod_i \Sp_{2m_i}(F)$. Theorem~\ref{thm:reductive-bridge} yields the exact isomorphism $\Aut(L)^\circ / R_u \xrightarrow{\sim} H_{A,B}^{\red} \cong S$.
+
+To prove $m$ is separable ($\ker(dm) = \{0\}$, valid even when $p \mid m'_j$), let $(\dot{t}, (X_j)_j, (Y_i)_i) \in \ker(dm) \subseteq F \oplus \bigoplus_j \fgl_{m'_j}(F) \oplus \bigoplus_i \fsp_{2m_i}(F)$. Evaluating $dm$ in $\Lie(L_{\underline{m}})$ at each minimum-exponent vertex $\alpha_0$ ($f_{\alpha_0} = 0$, $d\varphi_{\alpha_0} = \id$): on every self-dual Type~I class~$i$, $u_0^{(i)}(\alpha_0)\dot{t}\,I_{2m_i} + Y_i = 0$ with $Y_i \in \fsp_{2m_i}(F)$ forces $Y_i = 0$ (since $I_{2m_i} \notin \fsp_{2m_i}(F)$ for $p > 2$); on every non-self-dual Type~I class~$j$, $u_0^{(j)}(\alpha_0)\dot{t}\,I_{m'_j} + X_j = 0$ forces $X_j = \dot{z}_j I_{m'_j}$ for a scalar $\dot{z}_j \in F$. Across all $2r$ coordinates, this reads $\dot{t}\,\bar{w}_0 + \sum_j \dot{z}_j\,\overline{w(\iota_j)} = 0$ in $F^{2r}$. If $(\dot{t}, (\dot{z}_j)_j) \neq 0$, then since the columns $\bar{w}_0, \overline{w(\iota_j)}$ have entries in $\F_p$, matrix-rank invariance under $\F_p \subset F$ provides a nonzero kernel vector $(\dot{t}_0, (\dot{z}_{0,j})_j) \in \F_p \oplus \F_p^{\mathcal{I}_{\nsd}}$. Lifting $\dot{t}_0$ to $a \in \{0,\dots,p-1\}$ and $\dot{z}_{0,j}$ to $b_j \in \Z$ (not all divisible by~$p$) yields $w^* := \frac{1}{p}(a w_0 + \sum_j b_j w(\iota_j)) \in \Lambda_{\cent}$ with $\chi(w^*) = \frac{a}{p} c_{\min} \in [0, c_{\min})$. Minimality of $c_{\min}$ forces $a = 0$, and then $\sum_j b_j w(\iota_j) \equiv 0 \pmod{p}$ on disjoint blocks with $f_{\alpha_0(j)} = 0$ forces $p \mid b_j$ for all~$j$, a contradiction. Thus $\ker(dm) = \{0\}$, and $S \cong (\Gm \times L_{\strict})/K$ as algebraic groups with reduced kernel $K = \ker(m)$.
+
+Finally, we compute $K = \ker(m)$ explicitly. A pair $(t, g) \in \Gm \times L_{\strict}$ satisfies $\tau_{w_0}(t) = \iota(g^{-1})$ iff $g^{-1} = ((\zeta_j I_{m'_j})_j, (\varepsilon_i I_{2m_i})_i)$ ($\zeta_j \in F^\times$, $\varepsilon_i \in \{\pm 1\}$) and:
+\begin{enumerate}
+\item[(i)] $t^{c_{\min}} = 1$ (applying $\chi$);
+\item[(ii)] on each non-self-dual Type~I class~$j$, $\zeta_j = t^{u_0^{(j)}(\alpha_0)}$ (propagating to all $\alpha$ since $t^{c_{\min}} = 1$ and Frobenius is injective on $F^\times$);
+\item[(iii)] on each self-dual Type~I class~$i$, at the midpoint~$\mu$ ($2u_\mu = c_{\min}$ if $n_i = 2\mu - 1$, $2p^{k_\mu}u_\mu = c_{\min}$ if $n_i = 2\mu$), $t^{c_{\min}} = 1 \implies t^{2u_\mu} = 1$, so $\varepsilon_i = t^{u_\mu} \in \{\pm 1\}$ (propagating automatically as $p$ is odd);
+\item[(iv)] on each Type~III block~$\nu$, $t^{w_0(z)} = 1$ for all $z$ in block~$\nu$, which holds iff $t^{c_{\min}/c_\nu} = 1$ (since primitive weights on block~$\nu$ have $\gcd = 1$ and conformal weight $c_\nu$).
+\end{enumerate}
+Combining (i) and (iv), $t$ is governed by $t^{d_{\mathrm{III}}} = 1$, where
+\[
+d_{\mathrm{III}} \;=\; \gcd\!\Bigl(\{c_{\min}\} \cup \Bigl\{\frac{c_{\min}}{c_\nu} : 1 \le \nu \le q_3\Bigr\}\Bigr) \;=\; \frac{c_{\min}}{L_{\mathrm{III}}} \;=\;
+\begin{cases}
+2 p^\kappa, & \text{if } q_1^{\sd} \ge 1 \text{ and } L_{\mathrm{III}} \text{ is odd}, \\
+p^\kappa, & \text{otherwise}.
+\end{cases}
+\]
+In characteristic~$p$, $\{t \in F^\times : t^{d_{\mathrm{III}}} = 1\}$ equals $\mu_2(F) = \{\pm 1\}$ in the first case and $\{1\}$ in the second. In the first case at $t = -1$, since $c_{\min}/2 = p^\kappa L_{\mathrm{III}}$ is odd, every self-dual Type~I class has $u_\mu$ odd ($\varepsilon_i = -1$), while our parity normalization $u_0^{(j)}(\alpha_0)$ even gives $\zeta_j = +1$ for all $j \in \mathcal{I}_{\nsd}$, yielding $K = \mu_2^{\diag} = \langle(-1, (I_{m'_j})_j, (-I_{2m_i})_i)\rangle$. This proves part~(1).
+
+\medskip
+\emph{Parts~(2) and~(3).} From~(1), $\rk(\Aut(L)^\circ)$ equals $\rk(L_{\strict}) = q_1 + q_2$ when $q_2 \ge 1$, and $\rk(L_{\strict}) + 1 = q_1 + 1$ when $q_2 = 0$. Computing $\dim T_{\diag}(\omega')$ directly from the linear weight equations gives $q_1 + q_2$ when $q_2 \ge 1$ ($c = 0$ forced) and $q_1 + 1$ when $q_2 = 0$ ($c$ free, each Type~I block contributing one homogeneous degree of freedom, each Type~III block uniquely fixed by~$c$). Thus $\dim T_{\diag}(\omega') = \rk(\Aut(L)^\circ)$, proving maximality of $T_{\diag}(\omega')$. Finally, a connected linear algebraic group is solvable iff its reductive quotient is a torus; inspecting the factors in~(1) ($\Sp_{2m}$ non-solvable for $m \ge 1$; $\GL_m$ solvable iff $m \le 1$) establishes~(3).
+\end{proof}
+
+\section{Concrete Showcases, Grading Spectra, and Linear-Lift Obstruction}\label{sec:examples}
+
+We illustrate Theorems~\ref{thm:main1}, \ref{thm:main2}, and~\ref{thm:moser-lift} on three explicit examples over $F = \overline{\F}_5$, exhibiting the exact $\Z$-grading spectra (Figure~\ref{fig:spectra}) and the failure of naive linear symplectic lifts (Example~\ref{ex:moser-cocycle}). Table~\ref{tab:regimes} summarizes representative multi-block regimes of Theorem~\ref{thm:main2}.
+
+\begin{example}[Pure Type~III Showcase: $m = 2$, $\underline{n} = (2,1)$, $p = 5$]\label{ex:type3}
+Let $\omega = (1 + x_1^{(24)} x_2^{(4)})\, dx_1 \wedge dx_2 \in \bh_1(2;(2,1))$ over $F = \overline{\F}_5$ ($\det B \neq 0$, $q_1 = q_2 = 0$, $q_3 = 1$). Theorem~\ref{thm:h1-weights} (Subcase~3B) gives $D_1 = 5^2 - 5 = 20$, $u_1(20) = -4$, $v_1(20) = 24$; dividing by $\gcd(-4, 24) = 4$ yields $c_1 = L_{\mathrm{III}} = 5$ (odd) and the primitive weights $(w_1, w_2; c') = (-1, 6; 5)$ (indeed $-1 + 6 = 5$ and $25(-1) + 5(6) = 5$, matching the torsion-free quotient of the Caranti--Mattarei grading~\cite{CarantiMattarei2005}). By Theorem~\ref{thm:main2}, $\Aut(L)^\circ$ is solvable of exact toral rank~$1$ with $\Aut(L)^\circ / R_u \cong \Gm$. The simple algebra $L = H(2;(2,1);\omega)^{(2)}$ has dimension $p^{2+1} - 1 = 124$, spanned by the Hamiltonian derivations $D_\omega(x_1^{(a)} x_2^{(b)})$ for $(a,b) \in \{0,\dots,24\}\times\{0,\dots,4\} \setminus \{(0,0)\}$ of exact $\Z$-degree
+\[
+\deg\bigl(D_\omega(x_1^{(a)} x_2^{(b)})\bigr) \;=\; a w_1 + b w_2 - c' \;=\; 6b - a - 5 \in [-29, +19].
+\]
+Thus $L$ splits into $49$ nonzero $\Z$-homogeneous components, with $\dim L_0 = 4$ (corresponding to $(a,b) \in \{(1,1), (7,2), (13,3), (19,4)\}$) and a flat central plateau $\dim L_d = 4$ on $[-11, +1]$ (Figure~\ref{fig:spectra}(A)).
+\end{example}
+
+\begin{example}[Self-Dual Type~II Showcase: $m = 2$, $\underline{n} = (1,1)$, $p = 5$]\label{ex:type2}
+For $\omega = (1 + 2 x_1^{(4)} x_2^{(4)})\, dx_1 \wedge dx_2 \in \bh_1(2;(1,1))$ ($q_2 = 1$, self-dual Type~II), Theorem~\ref{thm:h1-weights} (Subcase~3A) gives $(w_1, w_2; c) = (1, -1; 0)$ and Theorem~\ref{thm:main2} yields $\Aut(L)^\circ / R_u \cong \Sp_2(F) = \SL_2(F)$ of toral rank~$1$. The $24$-dimensional simple algebra $L = H(2;(1,1);\omega)^{(2)}$ splits symmetrically across $9$ nonzero homogeneous degrees $a - b \in [-4, +4]$ with $\dim L_{\pm 4} = 1$, $\dim L_{\pm 3} = 2$, $\dim L_{\pm 2} = 3$, $\dim L_{\pm 1} = 4$, and $\dim L_0 = 4$ (Figure~\ref{fig:spectra}(B)).
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.56\textwidth,
+    height=4.8cm,
+    ybar,
+    bar shift=0pt,
+    bar width=2.3pt,
+    xmin=-31, xmax=21,
+    ymin=0, ymax=5.2,
+    xtick={-29,-20,-10,0,10,19},
+    ytick={0,1,2,3,4},
+    xlabel={$\Z$-grading degree $d$},
+    ylabel={$\dim_F L_d$},
+    title={\footnotesize\bfseries (A) Pure Type~III: $H(2;(2,1);\omega)^{(2)}$ ($\dim L = 124$)},
+    title style={yshift=-2pt},
+    grid=major,
+    grid style={gray!20},
+    every axis label/.style={font=\footnotesize},
+    tick label style={font=\scriptsize},
+    name=ax1
+]
+\addplot[fill=teal!22!green!26, draw=teal!45!black, line width=0.35pt] coordinates {
+  (-29,1) (-28,1) (-27,1) (-26,1) (-25,1) (-24,1)
+  (-23,2) (-22,2) (-21,2) (-20,2) (-19,2) (-18,2)
+  (-17,3) (-16,3) (-15,3) (-14,3) (-13,3) (-12,3)
+  (-11,4) (-10,4) (-9,4) (-8,4) (-7,4) (-6,4) (-5,4) (-4,4) (-3,4) (-2,4) (-1,4) (1,4)
+  (2,3) (3,3) (4,3) (5,3) (6,3) (7,3)
+  (8,2) (9,2) (10,2) (11,2) (12,2) (13,2)
+  (14,1) (15,1) (16,1) (17,1) (18,1) (19,1)
+};
+\addplot[fill=orange!65!red!85!black, draw=black, line width=0.8pt] coordinates {(0,4)};
+\node[font=\scriptsize, text=black!80, anchor=west] at (axis cs:-29.5,4.62) {$w = (-1,6;\, c'=5)$};
+\node[font=\scriptsize\bfseries, text=orange!45!red!80!black, anchor=west] at (axis cs:2.4,4.62) {$\dim L_0 = 4 \neq 124$};
+\draw[->, orange!45!red!80!black, line width=0.7pt] (axis cs:2.2,4.55) -- (axis cs:0.45,4.08);
+\end{axis}
+
+\begin{axis}[
+    at={($(ax1.south east)+(1.45cm,0cm)$)},
+    width=0.33\textwidth,
+    height=4.8cm,
+    ybar,
+    bar shift=0pt,
+    bar width=7.2pt,
+    xmin=-4.8, xmax=4.8,
+    ymin=0, ymax=5.2,
+    xtick={-4,-2,0,2,4},
+    ytick={0,1,2,3,4},
+    xlabel={$\Z$-grading degree $d$},
+    title={\footnotesize\bfseries (B) Type~II: $H(2;(1,1);\omega)^{(2)}$ ($\dim L = 24$)},
+    title style={yshift=-2pt},
+    grid=major,
+    grid style={gray!20},
+    every axis label/.style={font=\footnotesize},
+    tick label style={font=\scriptsize}
+]
+\addplot[fill=blue!20!teal!28, draw=blue!40!black, line width=0.4pt] coordinates {
+  (-4,1) (-3,2) (-2,3) (-1,4) (1,4) (2,3) (3,2) (4,1)
+};
+\addplot[fill=orange!65!red!85!black, draw=black, line width=0.8pt] coordinates {(0,4)};
+\node[font=\scriptsize\bfseries, text=orange!45!red!80!black, anchor=south] at (axis cs:0,4.45) {$\dim L_0 = 4$};
+\draw[->, orange!45!red!80!black, line width=0.7pt] (axis cs:0,4.50) -- (axis cs:0,4.08);
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Exact $\Z$-grading dimension spectra of Examples~\ref{ex:type3} and~\ref{ex:type2} over $F = \overline{\F}_5$.}
+\emph{Panel~(A):} Pure Type~III form $\omega = (1 + x_1^{(24)}x_2^{(4)})dx_1\wedge dx_2$ ($\det B \neq 0$) splits $L$ ($\dim L = 124$) across $49$ nonzero degrees in $[-29,+19]$ with $\dim L_0 = 4$ (highlighted in dark orange) and $\Aut(L)^\circ / R_u \cong \Gm$.
+\emph{Panel~(B):} Self-dual Type~II form $\omega = (1 + 2x_1^{(4)}x_2^{(4)})dx_1\wedge dx_2$ ($\dim L = 24$) splits symmetrically across $[-4,+4]$ with $\Aut(L)^\circ / R_u \cong \SL_2(F)$.}
+\label{fig:spectra}
+\end{figure}
+
+\begin{example}[Non-Vanishing Divided-Power Cross-Terms and Necessity of the Moser Lift]\label{ex:moser-cocycle}
+Consider two identical equal-height Type~II blocks on $\cO(4;(1,1,1,1))$ over $F = \overline{\F}_5$:
+\[
+\omega \;=\; dx_1 \wedge dy_1 + dx_2 \wedge dy_2 + e_{x_1} \wedge e_{y_1} + e_{x_2} \wedge e_{y_2},
+\]
+for which Theorem~\ref{thm:main2} gives $\Aut(L)^\circ / R_u \cong \Sp_4(F)$. Under the linear symplectic transvection $\psi_0(g) : x_1 \mapsto x_1 + x_2,\; y_2 \mapsto y_2 - y_1$ (fixing $x_2, y_1$), the pair $(A,B)$ is preserved identically, yet in $\cO(4;(1,1,1,1))$ the divided power expands by the exact identity
+\[
+(x_1 + x_2)^{(4)}\, d(x_1 + x_2) \;=\; e_{x_1} + e_{x_2} \;+\; d\!\left(\sum_{a=1}^{4} x_1^{(a)} x_2^{(5-a)}\right),
+\]
+so $\psi_0(g)(\omega) - \omega$ is a nonzero exact $2$-form (with $16$ nonzero divided-power cross-terms). Consequently, $\psi_0(\Sp_4(F)) \not\subset \Stab_{G(4;\underline{1})}(F^\times \omega)$: linear Levi maps fail to preserve $\omega$ directly, forcing nontrivial unipotent Moser corrections $\phi(g) \in \ker(\widetilde{\Pi}) \setminus \{\id\}$. Theorem~\ref{thm:moser-lift}(B) produces a regular variety lift $\sigma : \Sp_4(F) \to \Stab_{G(4;\underline{1})}(\omega)$ whose discrepancy $\sigma(g_1)\sigma(g_2)\sigma(g_1 g_2)^{-1}$ lies in $\ker(\widetilde{\Pi}) \le R_u$ and vanishes identically modulo $R_u$ in Theorem~\ref{thm:reductive-bridge}.
+\end{example}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.20}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccc@{}}
+\toprule
+First-kind Hamiltonian regime ($p = 5$ illustrations) & $c_{\min}$ / $L_{\mathrm{III}}$ & Kernel $K$ & $\Aut(L)^\circ / R_u$ & Rank / Solvable? \\
+\midrule
+Pure Type~III: $\underline{n} = (2,1)$ (Ex.~\ref{ex:type3}) & $c_{\min} = L_{\mathrm{III}} = 5$ & $\{1\}$ & $\Gm$ & $1$ / Yes \\
+Pure Type~I non-sd: $k=(2,1),\,\ell=(1,3)$ ($m'=1$) & $c_{\min} = 25$, $L_{\mathrm{III}} = 1$ & $\{1\}$ & $\Gm \times \GL_1$ & $2$ / Yes \\
+Pure Type~I sd: $n = 1$ ($B=0$, equal-height graded, $m_1$ copies) & $c_{\min} = 2$, $L_{\mathrm{III}} = 1$ & $\mu_2^{\diag}$ & $\GSp_{2m_1}$ & $m_1+1$ / No \\
+Type~I sd ($n=1$) $+$ Type~III $(2,1)$ & $c_{\min} = 10$, $L_{\mathrm{III}} = 5$ (odd) & $\mu_2^{\diag}$ & $\GSp_{2m_1}$ & $m_1+1$ / No \\
+Type~I sd ($n=1$) $+$ Type~III $(3,1)$ & $c_{\min} = 30$, $L_{\mathrm{III}} = 30$ (even) & $\{1\}$ & $\Gm \times \Sp_{2m_1}$ & $m_1+1$ / No \\
+Any form with $q_2 \ge 1$ (e.g., Ex.~\ref{ex:moser-cocycle}) & $C = 1$ rigidly killed & --- & $L_{\strict}$ ($\Sp_4$ in Ex.~\ref{ex:moser-cocycle}) & $q_1 + q_2$ / iff no $\Sp$, mult.\ $\le 1$ \\
+\bottomrule
+\end{tabular}}
+\caption{Representative regimes of Main Theorem~2 (Theorem~\ref{thm:main2}), illustrating the classical graded benchmark (Row~3), the sharp conformal-rigidity boundary ($q_2 \ge 1$), and the central $\mu_2^{\diag}$-parity dichotomy ($q_2 = 0$, $L_{\mathrm{III}}$ odd vs.\ even).}
+\label{tab:regimes}
+\end{table}
+
+\section{Discussion}\label{sec:discussion}
+
+The affirmative resolution of Premet and Strade's grading and non-unipotence question (Theorem~\ref{thm:main1}) shows that no filtered deformation of a simple Lie algebra in characteristic $p > 3$ can eliminate all $\Z$-gradings: even the most rigid first-kind Hamiltonian deformations---purely Type~III forms with $\det B \neq 0$, where every strictly symplectic torus vanishes---retain a one-dimensional conformal torus of exact rank~$1$. At the reductive level, Theorem~\ref{thm:main2} reveals a clean algebraic-group trichotomy: balanced periodic blocks enforce rigid conformal triviality ($C = 1$), while in their absence the central extension splits or couples through $\mu_2^{\diag}$ according to the parity of $L_{\mathrm{III}}$ and the presence of self-dual Type~I blocks.
+
+Three natural open directions remain for future work on Premet and Strade's Problem~4:
+\begin{enumerate}
+\item \emph{Levi splitting in characteristic $p > 3$:} Unlike characteristic zero (where Mostow's theorem guarantees Levi complements), connected linear algebraic groups in positive characteristic can fail to admit a closed reductive Levi subgroup~\cite{McNinch2010,Stewart2013}. In several first-kind Hamiltonian regimes, $\Aut(L)^\circ \twoheadrightarrow \Aut(L)^\circ / R_u$ splits automatically: whenever $\Aut(L)^\circ$ is solvable (Theorem~\ref{thm:main2}(3)), Borel's theorem makes our diagonal torus $T_{\diag}(\omega')$ a Levi complement; every undeformed graded form ($B = 0$) splits linearly via the height-block-diagonal reductive subgroup $S \le L_{\underline{m}} \cap \GSp_{2r}(F)$ of Theorem~\ref{thm:main2} (which equals $\GSp_{2r}(F)$ in the equal-height/restricted case); and even on the single-block Type~II form $\omega = (1 + \lambda x_1^{(p-1)} x_2^{(p-1)})dx_1\wedge dx_2$ of Example~\ref{ex:type2}, $x_1^{(p-1)}x_2^{(p-1)}$ is the top-degree monomial of $\cO(2;(1,1))$ and is fixed identically by linear $\SL_2(F)$. By contrast, on multi-block equal-height Type~II forms such as Example~\ref{ex:moser-cocycle} ($\Sp_4(F)$ on $\cO(4;\underline{1})$), linear symplectic maps fail to preserve $\omega$ and require nontrivial unipotent Moser corrections. Determining whether $\Aut(H(2r;\underline{n};\omega)^{(2)})^\circ$ always admits a closed reductive Levi complement in such multi-block cases---or whether non-abelian $H^2$ obstructions prevent Levi splitting in characteristic $p > 3$---remains open.
+\item \emph{Component groups $\pi_0$ and unipotent radicals $R_u$:} Determining the full automorphism group $\Aut(L)$ for $L = H(2r;\underline{n};\omega)^{(2)}$ requires identifying (i) the finite component group $\pi_0(\Aut(L))$---which incorporates the finite Frobenius-fixed groups $\GL_{c_C}(\F_{p^{|K-L|}})$ on Type~III blocks, a finite subgroup of the conformal $d_0 N$-th roots of unity constrained by Lemma~\ref{lem:conformal-rigidity}, and discrete summand symmetries---and (ii) the dimension and nilpotency class of $R_u(\Aut(L)^\circ)$ in terms of the Skryabin invariants (for recent progress on derived lengths of unipotent radicals in the height-one graded setting, see~\cite{Ma2026}).
+\item \emph{Small characteristics $p = 2, 3$:} While the divided-power coordinate machinery and Parametric Regular Moser Lift of Section~\ref{sec:moser} already hold for all odd primes $p > 2$, extending Theorems~\ref{thm:main1} and~\ref{thm:main2} to $p = 2, 3$ faces both the wild classification landscape in small characteristic and the failure of Kac--Skryabin surjectivity (at $p = 2, 3$) as well as the quadratic divided-power condition $u^{(2)} \in \cO(2r;\underline{n})$ used in transitivity (at $p = 2$).
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\appendix
+
+\section{Transitivity Verification for Lemma~\ref{lem:faithful}}\label{app:transitivity}
+
+We verify $L + W(m;\underline{n})_{(0)} = W(m;\underline{n})$ for every Cartan-type family $L = X(m;\underline{n};\omega)^{(\infty)}$ ($p > 3$) used in Lemma~\ref{lem:faithful} and Proposition~\ref{prop:sep-aut}:
+\begin{itemize}
+\item \emph{Witt ($X = W$):} Immediate, since $\partial_i \in W(m;\underline{n})$ for all $i = 1,\dots,m$.
+\item \emph{Contact ($X = K$, $m = 2r+1 \ge 3$):} For $\omega_{K,\bI} = dx_{i_0} + \sum_{k=1}^r x_{i_k} dx_{i'_k}$, the derived algebra $K(m;\underline{n};\omega)^{(1)}$ has codimension at most~$1$ in $K(m;\underline{n};\omega)$ (missing at most the top positive-degree element $D_K(x^{(\delta_{\underline{n}})})$), so it contains the entire negative part $K_{-2} \oplus K_{-1}$ projecting onto $W(m;\underline{n}) / W(m;\underline{n})_{(0)}$.
+\item \emph{Special ($X = S$, $m \ge 3$):}
+  \begin{itemize}
+  \item For $\omega_S$: $x_k\partial_j, \partial_k \in S$ ($k \neq j$) give $[x_k\partial_j, \partial_k] = -\partial_j \in S^{(1)}$.
+  \item For $(1 - x^{(\delta_{\underline{n}})})\omega_S$: $x_k\partial_j(x^{(\delta_{\underline{n}})}) = x_k x^{(\delta_{\underline{n}}-\varepsilon_j)} = p^{n_k} x^{(\delta_{\underline{n}}+\varepsilon_k-\varepsilon_j)} = 0$ in $\cO((m))$, so $x_k\partial_j \in S$. Likewise $D_k := (1 + x^{(\delta_{\underline{n}})})\partial_k$ satisfies $x^{(\delta_{\underline{n}})} x^{(\delta_{\underline{n}}-\varepsilon_k)} = 0$ in $\cO((m))$ (for any $j \neq k$, $\binom{2(p^{n_j}-1)}{p^{n_j}-1} \equiv 0 \pmod{p}$ by Lucas's theorem), whence $\divg(D_k)(1 - x^{(\delta_{\underline{n}})}) + D_k(1 - x^{(\delta_{\underline{n}})}) = -2 x^{(\delta_{\underline{n}})} x^{(\delta_{\underline{n}}-\varepsilon_k)} = 0$, so $D_k \in S$ and $[x_k\partial_j, D_k] = -(1 + x^{(\delta_{\underline{n}})})\partial_j \in S^{(1)}$ has leading term $-\partial_j \pmod{W_{(0)}}$.
+  \item For $(\exp x_i)\omega_S$: if $j \neq i$, choose $k \notin \{i,j\}$ so $x_k\partial_j, \partial_k \in S$ and $[x_k\partial_j, \partial_k] = -\partial_j \in S^{(1)}$; if $j = i$, choose distinct $k, \ell \notin \{i\}$ so $x_k\partial_i - x_k x_\ell\partial_\ell, \partial_k \in S$ and their bracket $-(\partial_i - x_\ell\partial_\ell) \in S^{(1)}$ has leading term $-\partial_i \pmod{W_{(0)}}$.
+  \end{itemize}
+\item \emph{Hamiltonian ($X = H$, $m = 2r \ge 2$, $\omega \in \bh_1 \cup \bh_2$):}
+Write $\omega = \omega_A + \omega_{\ge 1} \in \bh_1(2r;\underline{n})$ with $\omega_A = \sum_{j=1}^r du_j \wedge dv_j$ for a linear Darboux basis $\{u_1,\dots,u_r,v_1,\dots,v_r\}$ of $\spn_F\{x_1,\dots,x_{2r}\}$ (since $p > 3$, $2 < p \le p^{n_k}$, so every linear combination $u = \sum c_k x_k$ satisfies $u^{(2)} = \sum c_k^2 x_k^{(2)} + \sum_{k<\ell} c_k c_\ell x_k x_\ell \in \cO(2r;\underline{n})$ unconditionally even for general non-Darboux constant terms $A$ and mixed heights $\underline{n}$), or $\omega = \omega_{H,i,\bI} = d(\exp(x_i)\theta) = \exp(x_i)\tilde{\omega} \in \bh_2(2r;\underline{n})$ with $\theta = \sum_{j=1}^r u_j dv_j$ and $\tilde{\omega} := d\theta + dx_i \wedge \theta \equiv \omega_A \pmod{\fm\Omega^2}$. For $f \in \cO(2r;\underline{n})$, define $D_\omega(f) \in W(2r;\underline{n})$ by $\iota_{D_\omega(f)}(\omega) = df$ (for $\omega \in \bh_1$) and $\iota_{D_\omega(f)}(\tilde{\omega}) = df + f\,dx_i$ (for $\omega \in \bh_2$). In the $\bh_2$ case, multiplying by $\exp(x_i)$ yields $\iota_{D_\omega(f)}(\omega) = d(\exp(x_i)f)$; hence in both cases Cartan's formula gives $\mathcal{L}_{D_\omega(f)}(\omega) = d(\iota_{D_\omega(f)}\omega) = 0$, so $D_\omega(f) \in H(2r;\underline{n};\omega)$. Moreover, $D_\omega(f) \equiv D_{\omega_A}(f) = \sum_{j=1}^r ((\partial_{v_j} f)\partial_{u_j} - (\partial_{u_j} f)\partial_{v_j})$ modulo $W_{(0)}$ for $f \in \fm$ and modulo $W_{(1)}$ for $f \in \fm^{(2)}$. For each $j \in \{1,\dots,r\}$ (using $u_j^{(2)}, v_j^{(2)} \in \cO(2r;\underline{n})$ and $[W_{(1)}, W_{(-1)}] + [W_{(0)}, W_{(0)}] \subseteq W_{(0)}$):
+\begin{align*}
+A_j &:= [D_\omega(u_j^{(2)}), D_\omega(v_j^{(2)})] \in H^{(1)}, & A_j &\equiv v_j\partial_{v_j} - u_j\partial_{u_j} \pmod{W_{(1)}}, \\
+B_{j,1} &:= [D_\omega(u_j^{(2)}), D_\omega(v_j)] \in H^{(1)}, & B_{j,1} &\equiv \partial_{v_j} \pmod{W_{(0)}}, \\
+B_{j,2} &:= [D_\omega(v_j^{(2)}), D_\omega(u_j)] \in H^{(1)}, & B_{j,2} &\equiv \partial_{u_j} \pmod{W_{(0)}}.
+\end{align*}
+Brackets in $H^{(2)} = [H^{(1)}, H^{(1)}]$ yield $[A_j, B_{j,1}] \equiv -\partial_{v_j} \pmod{W_{(0)}}$ and $[A_j, B_{j,2}] \equiv +\partial_{u_j} \pmod{W_{(0)}}$, spanning $W(2r;\underline{n})/W(2r;\underline{n})_{(0)}$ and establishing transitivity of $H(2r;\underline{n};\omega)^{(2)}$ for all $\omega \in \bh_1 \cup \bh_2$.
+\end{itemize}
+
+\section{Self-Contained Divided-Power Coordinate Machinery}\label{app:dp}
+
+Throughout this appendix, $p > 2$ and $s_p(n)$ denotes the sum of base-$p$ digits of $n \in \Z_{\ge 0}$.
+
+\begin{lemma}[Exact $p$-Power Divided-Power Identity]\label{lem:p-power}
+Let $p > 2$.
+\begin{enumerate}
+\item For every $r \ge 0$, $u_r := (p^r)! / p^{(p^r-1)/(p-1)} \equiv (-1)^r \pmod{p}$.
+\item For every $u \in \fm((m))$ and all $t, k \ge 0$, $(u^{(p^t)})^{(p^k)} = u^{(p^{k+t})}$ in $\cO((m))$.
+\item For every monomial $x^{(\alpha)}$ ($|\alpha| \ge 1$) and $k \ge 1$, $(x^{(\alpha)})^{(p^k)} = x_j^{(p^{k+t})}$ if $\alpha = p^t \varepsilon_j$ ($t \ge 0$), and $(x^{(\alpha)})^{(p^k)} = 0$ otherwise (whenever $\sum_{j=1}^m s_p(\alpha_j) \ge 2$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $u_0 = 1$, and $(p^{r+1})! = p^{p^r}(p^r)! \prod_{a=0}^{p^r-1}\prod_{b=1}^{p-1}(ap+b)$ gives $u_{r+1} \equiv u_r ((p-1)!)^{p^r} \equiv -u_r \pmod{p}$ by Wilson's theorem and oddness of $p^r$.
+(2) $(u^{(p^t)})^{(p^k)} = C(t,k) u^{(p^{k+t})}$ with $C(t,k) = \frac{(p^{k+t})!}{(p^t!)^{p^k}(p^k)!}$. By Legendre's formula $v_p(N!) = \frac{N - s_p(N)}{p-1}$, $v_p(C(t,k)) = 0$ and $C(t,k) \equiv \frac{u_{k+t}}{u_t^{p^k} u_k} \equiv \frac{(-1)^{k+t}}{(-1)^{t p^k}(-1)^k} = +1 \pmod{p}$.
+(3) $(x^{(\alpha)})^{(p^k)} = C(\alpha,k) x^{(p^k\alpha)}$ with $C(\alpha,k) = \frac{\prod_j (p^k\alpha_j)!}{(p^k)!\prod_j (\alpha_j!)^{p^k}}$, whose valuation is $v_p(C(\alpha,k)) = \frac{p^k-1}{p-1}(\sum_j s_p(\alpha_j) - 1)$. Equality $\sum_j s_p(\alpha_j) = 1$ holds iff $\alpha = p^t\varepsilon_j$, giving~(2); otherwise $v_p(C(\alpha,k)) \ge 1$ and $C(\alpha,k) \equiv 0 \pmod{p}$.
+\end{proof}
+
+\begin{proposition}[Exact Membership Criterion for $G(m;\underline{n})$; cf.\ Skryabin~\cite{Skryabin1986}, Prop.~1.6]\label{prop:G-membership}
+Let $y_i = \sum_{\alpha \neq 0} \lambda_{i,\alpha} x^{(\alpha)} \in \fm \cap \cO(m;\underline{n})$ ($1 \le i \le m$) have invertible linear part $M = (\lambda_{i,\varepsilon_j}) \in \GL_m(F)$. The continuous divided-power automorphism $\psi \in \Aut_c(\cO((m)))$ defined by $\psi(x_i) = y_i$ lies in $G(m;\underline{n})$ if and only if for all $i, j \in \{1,\dots,m\}$ and all $t \ge 0$,
+\[
+\lambda_{i, p^t \varepsilon_j} \neq 0 \;\implies\; t \le n_j - n_i.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\cO(m;\underline{n})$ is generated by $\{x_i^{(p^k)} : 1 \le i \le m,\, 0 \le k < n_i\}$, $\psi \in G(m;\underline{n}) \iff y_i^{(p^k)} \in \cO(m;\underline{n})$ for all $i$ and $0 \le k \le n_i - 1$. We show by induction on $k \in \{0,\dots,n_i-1\}$ that $y_i^{(p^0)},\dots,y_i^{(p^k)} \in \cO(m;\underline{n})$ holds iff $\lambda_{i,p^t\varepsilon_j} \neq 0 \Rightarrow t + k < n_j$. Base $k = 0$: automatic since $y_i \in \cO(m;\underline{n})$. For $k \ge 1$, the divided-power addition formula gives
+\[
+y_i^{(p^k)} \;=\; \sum_{\alpha \neq 0} \lambda_{i,\alpha}^{p^k} (x^{(\alpha)})^{(p^k)} \;+\; \sum_{\substack{\sum r_\alpha = p^k \\ 0 \le r_\alpha < p^k}} \prod_\alpha \lambda_{i,\alpha}^{r_\alpha} (x^{(\alpha)})^{(r_\alpha)}.
+\]
+Every cross-term factor $(x^{(\alpha)})^{(r_\alpha)}$ ($0 < r_\alpha < p^k$, $\lambda_{i,\alpha} \neq 0$) lies in $\cO(m;\underline{n})$: if $\alpha = p^t\varepsilon_j$, the $(k-1)$-hypothesis gives $t + k \le n_j$, so $r_\alpha p^t < p^{k+t} \le p^{n_j}$; if $\sum_j s_p(\alpha_j) \ge 2$, expanding $r_\alpha = \sum_{u=0}^{k-1} a_u p^u$ gives $(x^{(\alpha)})^{(r_\alpha)} = 0$ by Lemma~\ref{lem:p-power}(3) whenever any $a_u \ge 1$ ($u \ge 1$), and $(x^{(\alpha)})^{(r_\alpha)} = \frac{1}{r_\alpha!}(x^{(\alpha)})^{r_\alpha} \in \cO(m;\underline{n})$ when $r_\alpha < p$. By Lemma~\ref{lem:p-power}(3), the pure terms reduce modulo $\cO(m;\underline{n})$ to $\sum_{j,t} \lambda_{i,p^t\varepsilon_j}^{p^k} x_j^{(p^{k+t})}$. Linear independence of $x_j^{(p^{k+t})}$ with $k + t \ge n_j$ modulo $\cO(m;\underline{n})$ gives the inductive step; setting $k = n_i - 1$ yields $t \le n_j - n_i$.
+\end{proof}
+
+\begin{lemma}[Special Divided-Power Cohomology; Skryabin~\cite{Skryabin1986}, Prop.~1.9, citing Krylyuk~\cite{Krylyuk1978}]\label{fact:kunneth}
+The cohomology algebra $H^\bullet_{\dR}(\cO(m;\underline{n})) = H^\bullet(\Omega^\bullet(\cO(m;\underline{n})), d)$ is canonically isomorphic as a graded $F$-algebra to $\bigwedge^\bullet H^1_{\dR}(\cO(m;\underline{n}))$, where $H^1_{\dR}(\cO(m;\underline{n})) = \bigoplus_{i=1}^m F e_i$ with $e_i := [x_i^{(p^{n_i}-1)} dx_i] = [d(x_i^{(p^{n_i})})]$.
+\end{lemma}
+
+\begin{proof}
+For $m = 1$, $0 \to \cO(1;n) \xrightarrow{d} \cO(1;n)\,dx \to 0$ sends $1 \mapsto 0$ and $x^{(a)} \mapsto x^{(a-1)}dx$ ($1 \le a \le p^n - 1$), giving $H^0 = F$ and $H^1 = F[x^{(p^n-1)}dx]$. Since $\Omega^\bullet(\cO(m;\underline{n})) \cong \bigotimes_{i=1}^m \Omega^\bullet(\cO(1;n_i))$ as differential graded $F$-algebras, the K\"unneth theorem over~$F$ yields $H^\bullet_{\dR}(\cO(m;\underline{n})) \cong \bigwedge^\bullet H^1_{\dR}(\cO(m;\underline{n}))$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pi-tilde}]
+(1) By Proposition~\ref{prop:G-membership}, $y_i^{(r)} \in \cO(m;\underline{n})$ for $0 \le r < p^{n_i}$ and $\lambda_{i,p^t\varepsilon_j} = 0$ for $t > n_j - n_i$. By the addition formula and Lemma~\ref{lem:p-power}(3) (with cross-terms in $\cO(m;\underline{n})$ as in Proposition~\ref{prop:G-membership}),
+\[
+y_i^{(p^{n_i})} \;\equiv\; \sum_{j :\, n_j \ge n_i} \sum_{t=0}^{n_j-n_i} \lambda_{i,p^t\varepsilon_j}^{p^{n_i}} x_j^{(p^{n_i+t})} \;\equiv\; \sum_{j :\, n_j \ge n_i} \bigl(\lambda_{i, p^{n_j-n_i}\varepsilon_j}\bigr)^{p^{n_i}} x_j^{(p^{n_j})} \pmod{\cO(m;\underline{n})},
+\]
+since $x_j^{(p^{n_i+t})} \in \cO(m;\underline{n})$ for $t < n_j - n_i$. Applying~$d$ yields $\psi_*(e_i) = [d(y_i^{(p^{n_i})})] = \sum_{n_j \ge n_i} U_{ij} e_j$.
+
+(2) Since $(\psi\circ\varphi)(x) \equiv M_\varphi M_\psi x \pmod{\fm^{(2)}}$, transposing gives $\widetilde{M}_{\psi\circ\varphi} = \widetilde{M}_\psi \widetilde{M}_\varphi$ and identically $\widetilde{U}_{\psi\circ\varphi} = \widetilde{U}_\psi \widetilde{U}_\varphi$. By Proposition~\ref{prop:G-membership} and~(1), $M_\psi, U_\psi$ are block lower-triangular, so $\widetilde{M}_\psi, \widetilde{U}_\psi \in P_{\underline{n}}^{\up}$ with $\widetilde{U}_{aa} = \widetilde{M}_{aa}^{(p^{h_a})}$. Conversely, given $(\widetilde{M}, \widetilde{U}) \in P_{\underline{n}}^{\up} \times_{\Fr_{\underline{n}}} P_{\underline{n}}^{\up}$, set $M := \widetilde{M}^T$, $U := \widetilde{U}^T$, choose $c_{ij} := U_{ij}^{p^{-n_i}} \in F$ for $n_j > n_i$, and define $\psi(x_i) := \sum_{n_j \ge n_i} M_{ij} x_j + \sum_{n_j > n_i} c_{ij} x_j^{(p^{n_j-n_i})} \in G(m;\underline{n})$, achieving $\widetilde{\Pi}(\psi) = (\widetilde{M}, \widetilde{U})$.
+
+(3) Expanding $\sum_{i,k} A_{ik} \psi(dx_i)\wedge\psi(dx_k) \equiv \sum_{j,\ell} (\sum_{i,k} M_{ij} A_{ik} M_{k\ell}) dx_j\wedge dx_\ell = \sum_{j,\ell} (\widetilde{M}_\psi A \widetilde{M}_\psi^T)_{j\ell}\, dx_j\wedge dx_\ell \pmod{\fm\Omega^2}$, and identically for~$B$.
+\end{proof}
+
+\begin{lemma}[Power-Killing Exactness]\label{lem:power-kill}
+For any homogeneous $1$-form $\eta_{k+1} \in \Omega^1_{k+1}(\cO(m;\underline{n}))$ of degree $k+1 \ge 2$, there is an explicit $F$-linear map $\eta_{k+1} \mapsto h(\eta_{k+1}) \in \cO(m;\underline{n})_{k+2}$ such that $P_{k+1}(\eta_{k+1}) := \eta_{k+1} - d(h(\eta_{k+1}))$ contains no power monomials $x_j^{(p^t)} dx_i$ ($t \ge 1$) and satisfies $d(P_{k+1}(\eta_{k+1})) = d\eta_{k+1}$.
+\end{lemma}
+
+\begin{proof}
+Non-vacuous only when $k + 1 = p^t$ ($1 \le t \le n_j - 1$). For $i \neq j$, $h_{ij} := c x_j^{(p^t)} x_i \in \cO(m;\underline{n})$ gives $c x_j^{(p^t)} dx_i - d(h_{ij}) = -c x_j^{(p^t-1)} x_i dx_j$ (a $2$-variable monomial). For $i = j$, since $p \ge 3$ and $t \le n_j - 1$, $p^t + 1 < p^{n_j}$, so $h_{jj} := c x_j^{(p^t+1)} \in \cO(m;\underline{n})$ satisfies $d(h_{jj}) = c x_j^{(p^t)} dx_j$. Summing $h(\eta_{k+1}) = \sum h_{ij}$ is $F$-linear in $\eta_{k+1}$ and removes all power monomials.
+\end{proof}
+
+\begin{lemma}[Divided-Power Ideal Closure]\label{lem:ideal-closure}
+Let $f \in \cO(m;\underline{n})$ be homogeneous of degree $d_1 \ge 2$ containing no power monomials $x_j^{(p^t)}$ ($t \ge 1$). Then $f^{(r)} \in \cO(m;\underline{n})$ for all $r \ge 0$, and $f^{(p^u)} \in \cJ \subset \cO(m;\underline{n})$ for all $u \ge 1$, where $\cJ := \spn_F\{x^{(\alpha)} \in \cO(m;\underline{n}) : |\supp(\alpha)| \ge 2\}$.
+\end{lemma}
+
+\begin{proof}
+Every monomial $M \in \cJ$ satisfies $M^{(p)} = 0$ by Lemma~\ref{lem:p-power}(3), so for $v \in \cJ$, $v^{(p)}$ consists solely of cross terms in $\cJ$; by Lemma~\ref{lem:p-power}(2) ($v^{(p^{u+1})} = (v^{(p^u)})^{(p)}$), $v^{(p^u)} \in \cJ$ for all $u \ge 1$. Writing $f = \sum_j c_j x_j^{(d_1)} + v$ ($v \in \cJ$), either all $c_j = 0$ or $s_p(d_1) \ge 2$ (so $(x_j^{(d_1)})^{(p)} = 0$ by Lemma~\ref{lem:p-power}(3)), whence all surviving terms of $f^{(p)}$ lie in $\cJ$. Lemma~\ref{lem:p-power}(2) gives $f^{(p^u)} \in \cJ \subset \cO(m;\underline{n})$ for all $u \ge 1$, and base-$p$ expansion yields $f^{(r)} \in \cO(m;\underline{n})$ for all $r \ge 0$.
+\end{proof}
+
+\begin{lemma}[Polynomial Coordinate Structure of $G(m;\underline{n})$]\label{lem:poly-coords}
+Let $p > 2$ and $\underline{n} \in \N^m$ (sorted or unsorted).
+\begin{enumerate}
+\item Identifying $\psi \in G(m;\underline{n})$ with the coefficient tuple $(\lambda_{i,\alpha})_{1 \le i \le m,\, 0 < |\alpha|,\, \alpha_j < p^{n_j}}$ of $\psi(x_i) = \sum_\alpha \lambda_{i,\alpha} x^{(\alpha)}$ subject to the linear equations $\lambda_{i,p^t\varepsilon_j} = 0$ ($t > n_j - n_i$) of Proposition~\ref{prop:G-membership} and $\det(\lambda_{i,\varepsilon_j}) \neq 0$, $G(m;\underline{n})$ is a principal affine open subset of $\A^N_F$, with both multiplication $(\phi,\psi) \mapsto \phi\circ\psi$ and the induced action $(\psi,\omega) \mapsto \psi(\omega) \in \Omega^2(\cO(m;\underline{n}))$ given by regular (polynomial) morphisms.
+\item If $X$ is any algebraic variety over~$F$ and $\widetilde{M} : X \to L_{\underline{n}}$ is a regular morphism, then the linear substitution $\psi_0(x)(x_i) := \sum_{j : n_j = n_i} \widetilde{M}_{ji}(x)\, x_j$ defines a regular morphism $\psi_0 : X \to G(m;\underline{n})$ with $\widetilde{\Pi}(\psi_0(x)) = (\widetilde{M}(x),\, \Fr_{\underline{n}}(\widetilde{M}(x)))$ (zero $p$-th roots).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $0 \le r < p^{n_i}$, $\psi(x_i^{(r)}) = \sum_{\sum r_\alpha = r} (\prod_\alpha \lambda_{i,\alpha}^{r_\alpha}) \prod_\alpha (x^{(\alpha)})^{(r_\alpha)}$ has coefficients polynomial in $\lambda_{i,\alpha}$ (no $p$-th roots or denominators), and $\psi(dx_i) = \sum_\alpha \lambda_{i,\alpha}\, d(x^{(\alpha)})$ is linear in $\lambda_{i,\alpha}$.
+(2) Setting $\lambda_{i,\varepsilon_j}(x) = \widetilde{M}_{ji}(x)$ (vanishing when $n_j \neq n_i$) and $\lambda_{i,\alpha}(x) = 0$ for $|\alpha| \ge 2$ satisfies Proposition~\ref{prop:G-membership}, and Proposition~\ref{prop:pi-tilde}(1) gives $\widetilde{U}_{\psi_0(x)} = \Fr_{\underline{n}}(\widetilde{M}(x))$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{prop:strict-section}: Quiver Reduction and Explicit Section Coordinates}\label{app:section}
+
+\begin{proof}[Proof of Proposition~\ref{prop:strict-section}]
+\textbf{Step~1 (Quiver reduction with unipotent kernel).}
+Identifying $\ker(\chi) \le H_{A,B}$ with $\Aut_{\cA}(A_{\omega'})$ via $\Delta^{-1}((\widetilde{M}, \widetilde{U})) = (\widetilde{M}^{-T}, \widetilde{U}^{-T})$ and passing to the associated graded quiver representation $R(A_{\omega'}) = \bigoplus_{C} R_C$ defines a morphism $\Theta : \Aut_{\cA}(A_{\omega'}) \to \prod_C \Aut(R_C)$. Every element of $\ker(\Theta)$ acts trivially on every quotient of Skryabin's canonical filtration of $V \oplus W$, so $\ker(\Theta)$ is unipotent. On $F$-points, we identify $\Aut(R_C)(F)$ across all five Skryabin component types~\cite[Section~6]{Skryabin1986} (Step~2 evaluates at each component's minimum-exponent vertex $P_{\alpha_0(C)}$ to avoid inverse Frobenius and obtain a regular algebraic-group isomorphism):
+\begin{enumerate}
+\item \emph{Non-self-dual Type~I (Skryabin~\cite[(6.49)]{Skryabin1986}):} $\Aut(R_C)(F) \cong \GL(V_{P_1}) \cong \GL_{m'_j}(F)$ (connected reductive, rank $m'_j$).
+\item \emph{Self-dual Type~I (Skryabin~\cite[(6.48)]{Skryabin1986}):} By~\cite[Section~6]{Skryabin1986}, transporting the midpoint alternating pairing ($b_{P_\mu}$ for odd length $n = 2\mu - 1$, or the $\nu_{P_\mu}$-pullback of $c_{\rho P_\mu}$ for even length $n = 2\mu$) along the chain of alternating pairings gives a nondegenerate skew-symmetric form $(\cdot,\cdot)$ on $V_{P_1}$ ($\dim V_{P_1} = 2m_i$), and $\Aut(R_C)(F) \cong \Sp(V_{P_1}, (\cdot,\cdot)) \cong \Sp_{2m_i}(F)$ (connected reductive, rank~$m_i$).
+\item \emph{Non-self-dual Type~II (Skryabin~\cite[balanced~(6.51)]{Skryabin1986}, $K = L$):} $\Aut(R_C)(F) \cong Z_{\GL(V_{P_1})}(h)$ for the $F$-linear monodromy $h$ with Jordan decomposition $\bigoplus_{\lambda,s} J_s(\lambda)^{\oplus b_{C,\lambda,s}}$. Setting $N := h - \lambda I$ on each generalized eigenspace $V_\lambda$, the top-layer quotient $W_{\lambda,s} := \ker(N^s) / (\ker(N^{s-1}) + N\ker(N^{s+1}))$ has dimension $b_{C,\lambda,s}$, and the natural projection $Z_{\GL(V_{P_1})}(h) \twoheadrightarrow \prod_{\lambda,s} \GL(W_{\lambda,s}) \cong \prod_{\lambda,s} \GL_{b_{C,\lambda,s}}(F)$ has unipotent kernel $1 + \rad(\End_{F[h]}(V_{P_1}))$ (rank $\sum b_{C,\lambda,s}$).
+\item \emph{Self-dual Type~II (Skryabin~\cite[(6.50)]{Skryabin1986}, $K = L$):} By~\cite[Lemma~6.11]{Skryabin1986}, $V_{P_1}$ carries a nondegenerate skew-symmetric form $(\cdot,\cdot)$ and a symplectically self-adjoint linear monodromy $h$ ($(u, hv) = +(hu, v)$) with $\Aut(R_C)(F) \cong Z_{\Sp(V_{P_1})}(h)$. Each generalized eigenspace $V_\lambda = U_\lambda \oplus U'_\lambda$ splits into dual isotropic $h$-invariant subspaces with $h|_{U_\lambda} \cong h|_{U'_\lambda} \cong \bigoplus_s J_s(\lambda)^{\oplus a_{C,\lambda,s}}$. Setting $N := h - \lambda I$ ($N^* = +N$), the top-layer quotient $W_{\lambda,s} := \ker(N^s) / (\ker(N^{s-1}) + N\ker(N^{s+1}))$ has dimension $2a_{C,\lambda,s}$ and inherits the nondegenerate bilinear form $\langle \bar{u}, \bar{v}\rangle_{\lambda,s} := (u, N^{s-1} v)$, which is skew-symmetric for every $s \ge 1$:
+\[
+\langle \bar{v}, \bar{u}\rangle_{\lambda,s} = (v, N^{s-1} u) = -(N^{s-1} u, v) = -(u, N^{s-1} v) = -\langle \bar{u}, \bar{v}\rangle_{\lambda,s}.
+\]
+On each dual $N$-cyclic pair $(F[N]u_i, F[N]u'_i)$ of length~$s$ from~\cite[Lemma~6.11]{Skryabin1986}, set $c_k := (u_i, N^k u'_i)$ ($0 \le k \le s-1$). Since $N^{s-1}u_i \neq 0$ pairs nondegenerately with $F[N]u'_i$ and $(N^{s-1}u_i, N^j u'_i) = 0$ for $j \ge 1$, we have $c_{s-1} \in F^\times$. Setting $\alpha_0 := c_{s-1}^{-1}$ and solving $\alpha_{s-1-k} c_{s-1} + \sum_{j=0}^{s-2-k} \alpha_j c_{k+j} = 0$ backward ($k = s-2, \dots, 0$) yields a unique invertible polynomial $P(N) = \sum_{j=0}^{s-1} \alpha_j N^j \in (F[N]/(N^s))^\times$ such that replacing $u'_i$ by $P(N)u'_i$ normalizes $(N^a u_i, N^b u'_i) = \delta_{a+b, s-1}$. Grouping pairs of length~$s$ gives an orthogonal splitting $V_\lambda = \bigoplus_s (W_{\lambda,s} \otimes F[N]/(N^s))$ with $(u\otimes N^a, v\otimes N^b) = \langle u,v\rangle_{\lambda,s}\delta_{a+b,s-1}$, so $Z_{\Sp(V_\lambda)}(h) \twoheadrightarrow \prod_s \Sp(W_{\lambda,s}, \langle\cdot,\cdot\rangle_{\lambda,s})$ is split surjective via $g \mapsto g \otimes \id$. For its kernel: the finite-dimensional associative $F$-algebra $E_\lambda := \End_{F[N]}(V_\lambda)$ has semisimple quotient $E_\lambda / \rad(E_\lambda) \cong \prod_s \End_F(W_{\lambda,s})$ and nilpotent Jacobson radical $J := \rad(E_\lambda)$; every element $g$ in the kernel acts trivially on every $W_{\lambda,s}$, hence satisfies $g \in 1 + J$, so $g - 1$ is nilpotent and $g$ is unipotent. Thus $Z_{\Sp(V_{P_1})}(h)^\circ / R_u \cong \prod_{\lambda,s} \Sp_{2a_{C,\lambda,s}}(F)$.
+\item \emph{Type~III (Skryabin~\cite[unbalanced~(6.51)]{Skryabin1986}, $K \neq L$):} By Lang--Jacobson~\cite[Section~7]{Skryabin1986}, $\Aut(R_C)(F) \cong \{\varphi \in \GL_{c_C}(F) : \varphi^{(p^{|K-L|})} = \varphi\} = \GL_{c_C}(\F_{p^{|K-L|}})$ is finite, contributing $\{1\}$ to the connected component.
+\end{enumerate}
+
+\medskip
+\textbf{Step~2 (Explicit height-block-diagonal algebraic-group section $\iota$).}
+With the cumulative Frobenius transport exponents $f_\alpha = e_\alpha - e_{\min} \ge 0$ and minimum-exponent vertex $\alpha_0 = \alpha_0(C)$ from~\eqref{eq:frob-exp}, we define $\iota_C : G_C \hookrightarrow (L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}) \cap \ker(\chi)^\circ$ (acting as the identity on all other blocks, with $\widetilde{U}(g) := \Fr_{\underline{m}}(\widetilde{M}(g))$) directly in Skryabin normal coordinates:
+\begin{itemize}
+\item \emph{Non-self-dual Type~I ($G_C = \GL_{m'_j}(F)$):} Each $\mathbf{x}_\alpha$-block has uniform height $k_\alpha$ and each $\mathbf{y}_\alpha$-block has uniform height $\ell_\alpha$; set $\widetilde{M}_{\mathbf{x}_\alpha}(g) := g^{(p^{f_\alpha})}$ and $\widetilde{M}_{\mathbf{y}_\alpha}(g) := (g^{-T})^{(p^{f_\alpha})}$. Since $f_\alpha \ge 0$ and $k_\alpha + f_\alpha = \ell_{\alpha+1} + f_{\alpha+1}$, this is regular in $L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}$ and preserves $A_C$ and $B_C$ identically.
+\item \emph{Non-self-dual Type~II ($G_C = \GL_{b_{C,\lambda,s}}(F)$):} On the $(b_{C,\lambda,s} s)$-dimensional uniform-height blocks $\mathbf{x}_\alpha, \mathbf{y}_\alpha$, set $\widetilde{M}_{\mathbf{x}_\alpha}(g) := I_s \otimes g^{(p^{f_\alpha})}$ and $\widetilde{M}_{\mathbf{y}_\alpha}(g) := I_s \otimes (g^{-T})^{(p^{f_\alpha})}$; since $k_t + f_t = \ell_1 + f_1$, this preserves $A_C$ and both the superdiagonal and closing Jordan blocks $\mathcal{J}_s(\lambda) \otimes I_{b_{C,\lambda,s}}$ of $B_C$ identically.
+\item \emph{Self-dual Type~I ($G_C = \Sp_{2m_i}(F) = \{g : g J_{2m_i} g^T = J_{2m_i}\}$):} Group variables into uniform-height blocks $\mathbf{z}_\alpha := (\mathbf{x}_\alpha, \mathbf{y}_{n+1-\alpha})^T$ (height $k_\alpha = \ell_{n+1-\alpha}$), in which $A_C$ pairs $\mathbf{z}_\alpha$ with $\mathbf{z}_{n+1-\alpha}$ via $J_{2m_i}$ and $B_C$ pairs $\mathbf{z}_\alpha$ with $\mathbf{z}_{n-\alpha}$ via $J_{2m_i}$; setting $\widetilde{M}_{\mathbf{z}_\alpha}(g) := g^{(p^{f_\alpha})}$ preserves $A_C$ (as $f_\alpha = f_{n+1-\alpha}$) and $B_C$ (as $k_\alpha + f_\alpha = k_{n-\alpha} + f_{n-\alpha}$) identically.
+\item \emph{Self-dual Type~II ($G_C = \Sp_{2a_{C,\lambda,s}}(F)$):} Each vertex space $V_{P_\alpha}$ has uniform height $k_\alpha = \ell_{\tau(\alpha)}$ with dual-space basis paired to $(\mathbf{x}_{\alpha,\cdot}, \mathbf{y}_{\tau(\alpha),\cdot})$. At the minimum-exponent vertex $V_{P_{\alpha_0}}$ ($f_{\alpha_0} = 0$), Step~1(4) gives the algebraic-group embedding $\rho_{\alpha_0} : \Sp_{2a_{C,\lambda,s}}(F) \hookrightarrow Z_{\Sp(V_{P_{\alpha_0}})}(h_{\alpha_0})$ via $g \mapsto g \otimes \id_{F[N]/(N^s)}$. Transporting to every vertex $P_\alpha$ on the dual space $V$ along the quiver path from $\alpha_0$ to $\alpha$ via the $p^{f_\alpha}$-semilinear transport isomorphism $\Psi_{\alpha_0 \to \alpha}(v) = Q_\alpha v^{(p^{f_\alpha})}$ ($Q_\alpha$ fixed invertible, $f_\alpha \ge 0$, $f_{\alpha_0} = 0$, $f_{\tau(\alpha)} = f_\alpha$) defines dual-space matrices $P_\alpha(g) := Q_\alpha\, \rho_{\alpha_0}(g)^{(p^{f_\alpha})} Q_\alpha^{-1} \in \GL(V_{P_\alpha})$. Every edge pairing along the open path is preserved by construction; on the closing wrap-around edge, traversing the full cycle multiplies the transport by the monodromy $h_{\alpha_0}$ (or $h_{\alpha_0}^{-1}$), which commutes identically with $\rho_{\alpha_0}(g) \in Z_{\Sp(V_{P_{\alpha_0}})}(h_{\alpha_0})$, while the form $(\cdot,\cdot)$ on $V_{P_{\alpha_0}}$ is preserved because $\rho_{\alpha_0}(g) \in \Sp(V_{P_{\alpha_0}})$. Hence $P(g)^T A_C P(g) = A_C$ and $P(g)^{(p^{\underline{m}})T} B_C P(g)^{(p^{\underline{m}})} = B_C$ hold identically. Applying the dual-to-coordinate identification $\Delta : (P, U) \mapsto (P^{-T}, U^{-T})$ yields the coordinate-congruence matrices
+\[
+\widetilde{M}_{V_{P_\alpha}}(g) \;:=\; P_\alpha(g)^{-T} \;=\; Q_\alpha^{-T}\,\bigl(\rho_{\alpha_0}(g)^{-T}\bigr)^{(p^{f_\alpha})}\, Q_\alpha^T, \qquad
+\widetilde{U}(g) \;:=\; \Fr_{\underline{m}}\bigl(\widetilde{M}(g)\bigr),
+\]
+defining a regular algebraic-group homomorphism into $(L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}) \cap \ker(\chi)^\circ$ satisfying $\widetilde{M}(g) A_C \widetilde{M}(g)^T = A_C$ and $\widetilde{U}(g) B_C \widetilde{U}(g)^T = B_C$ identically for all $\lambda \in F^\times$ and $s \ge 1$.
+\end{itemize}
+
+Setting $\iota := \prod_C \iota_C : L_{\strict} \hookrightarrow (L_{\underline{m}} \times_{\Fr_{\underline{m}}} L_{\underline{m}}) \cap \ker(\chi)^\circ$ proves~(1). Finally, composing $\Delta^{-1}$ (with the corresponding inverse-transpose on the directly written Type~I and non-self-dual Type~II coordinate blocks) with quiver evaluation at each component's minimum-exponent vertex $P_{\alpha_0(C)}$ ($f_{\alpha_0(C)} = 0$) followed, on every Type~II component, by the top-layer quotient projections $Z_{\GL(V_{P_{\alpha_0}})}(h_{\alpha_0}) \twoheadrightarrow \prod_{\lambda,s} \GL(W_{\lambda,s})$ and $Z_{\Sp(V_{P_{\alpha_0}})}(h_{\alpha_0}) \twoheadrightarrow \prod_{\lambda,s} \Sp(W_{\lambda,s})$ of Step~1(3)--(4), defines a regular algebraic-group homomorphism $\Theta_{\min} : \ker(\chi)^\circ \to L_{\strict}$ with unipotent kernel (by Step~1) satisfying $\Theta_{\min} \circ \iota = \id_{L_{\strict}}$. Thus $\iota$ is a closed immersion and $\bar{\Theta}_{\min} : \ker(\chi)^\circ / R_u \xrightarrow{\sim} L_{\strict}$ is an exact separable isomorphism with two-sided inverse $\bar{\iota}$, proving~(2).
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BahturinKochetov2011}
+Y.~Bahturin and M.~Kochetov,
+\emph{Group gradings on restricted Cartan type Lie algebras},
+Pacific J.\ Math.\ \textbf{253} (2011), no.~2, 289--319;
+\newline\url{https://arxiv.org/abs/1001.0191}
+
+\bibitem{Borel1991}
+A.~Borel,
+\emph{Linear Algebraic Groups},
+2nd ed., Graduate Texts in Mathematics, vol.~126, Springer-Verlag, New York, 1991.
+
+\bibitem{CarantiMattarei2005}
+A.~Caranti and S.~Mattarei,
+\emph{Gradings of non-graded Hamiltonian Lie algebras},
+J.\ Aust.\ Math.\ Soc.\ \textbf{79} (2005), no.~3, 399--440;
+\newline\url{https://arxiv.org/abs/math/0510431}
+
+\bibitem{ElduqueKochetov2013}
+A.~Elduque and M.~Kochetov,
+\emph{Gradings on Simple Lie Algebras},
+Mathematical Surveys and Monographs, vol.~189, Amer.\ Math.\ Soc., Providence, RI, 2013.
+
+\bibitem{Humphreys1975}
+J.~E.~Humphreys,
+\emph{Linear Algebraic Groups},
+Graduate Texts in Mathematics, vol.~21, Springer-Verlag, New York, 1975.
+
+\bibitem{Kac1974}
+V.~G.~Kac,
+\emph{Description of filtered Lie algebras with which graded Lie algebras of Cartan type are associated},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{38} (1974), no.~4, 800--834; Errata, \textbf{40} (1976), 1415
+(English transl.: Math.\ USSR-Izv.\ \textbf{8} (1974), no.~4, 801--835).
+
+\bibitem{Krylyuk1978}
+Ya.~S.~Krylyuk,
+\emph{Algebras of Cartan type: representations and prolongations} (in Russian),
+Ph.D.\ thesis, Moscow State University, 1978.
+
+\bibitem{Ma2026}
+C.~Ma,
+\emph{Extremal derived length in the unipotent radicals of Cartan-type automorphism groups},
+preprint, 2026;
+\newline\url{https://arxiv.org/abs/2609.31711}
+
+\bibitem{McNinch2010}
+G.~J.~McNinch,
+\emph{Levi decompositions of a linear algebraic group},
+Transform.\ Groups \textbf{15} (2010), no.~4, 937--964.
+
+\bibitem{PremetStrade2006}
+A.~Premet and H.~Strade,
+\emph{Classification of finite dimensional simple Lie algebras in prime characteristics},
+in \emph{Representations of Algebraic Groups, Quantum Groups, and Lie Algebras},
+Contemp.\ Math., vol.~413, Amer.\ Math.\ Soc., Providence, RI, 2006, pp.~185--214;
+\newline\url{https://arxiv.org/abs/math/0601380}
+
+\bibitem{PremetStrade2008}
+A.~Premet and H.~Strade,
+\emph{Simple Lie algebras of small characteristic. VI. Completion of the classification},
+J.\ Algebra \textbf{320} (2008), no.~9, 3559--3604.
+
+\bibitem{Skryabin1986}
+S.~M.~Skryabin,
+\emph{The normal shapes of the symplectic and contact forms over algebras of divided powers},
+deposited at VINITI, no.~8504-B86, Moscow, 1986; English translation:
+\newline\url{https://arxiv.org/abs/1906.11496}
+
+\bibitem{Skryabin1991}
+S.~M.~Skryabin,
+\emph{Classification of Hamiltonian forms over divided power algebras},
+Mat.\ Sb.\ \textbf{181} (1990), no.~1, 114--133
+(English transl.: Math.\ USSR-Sb.\ \textbf{69} (1991), no.~1, 121--141).
+
+\bibitem{Stewart2013}
+D.~I.~Stewart,
+\emph{On unipotent algebraic $G$-groups and $1$-cohomology},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{365} (2013), no.~12, 6343--6365.
+
+\bibitem{Strade2004}
+H.~Strade,
+\emph{Simple Lie Algebras over Fields of Positive Characteristic. Vol.~1: Structure Theory},
+de Gruyter Expositions in Mathematics, vol.~38, Walter de Gruyter, Berlin, 2004.
+
+\bibitem{Strade2009}
+H.~Strade,
+\emph{Simple Lie Algebras over Fields of Positive Characteristic. Vol.~2: Classifying the Absolute Toral Rank Two Case},
+de Gruyter Expositions in Mathematics, vol.~42, Walter de Gruyter, Berlin, 2009.
+
+\bibitem{Strade2013}
+H.~Strade,
+\emph{Simple Lie Algebras over Fields of Positive Characteristic. Vol.~3: Completion of the Classification},
+de Gruyter Expositions in Mathematics, vol.~57, Walter de Gruyter, Berlin, 2013.
+
+\bibitem{Tyurin1978}
+S.~A.~Tyurin,
+\emph{Classification of deformations of a special Lie algebra of Cartan type},
+Mat.\ Zametki \textbf{24} (1978), no.~6, 847--857
+(English transl.: Math.\ Notes \textbf{24} (1978), 948--954).
+
+\bibitem{Wilson1976}
+R.~L.~Wilson,
+\emph{A structural characterization of the simple Lie algebras of generalized Cartan type over fields of prime characteristic},
+J.\ Algebra \textbf{40} (1976), no.~2, 418--465.
+
+\bibitem{Wilson1980}
+R.~L.~Wilson,
+\emph{Simple Lie algebras of type $S$},
+J.\ Algebra \textbf{62} (1980), no.~2, 292--298.
+
+\end{thebibliography}
+
+\end{document}

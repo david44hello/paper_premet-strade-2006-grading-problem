@@ -1,0 +1,226 @@
+version: v0.4
+project:
+  name: "Parametric Regular Moser Lift and Separable Reductive-Quotient Bridge for First-Kind Hamiltonian Automorphism Groups"
+  description: >-
+    This Lean 4 (v4.35.0) repository maps all 23 numbered results of the paper to 24 mapped
+    declarations in PremetStrade.Paper.Statements — including partial formalizations and 6
+    companion classification/algebraic-group bridges taking explicit project-specific Prop
+    hypotheses in PremetStrade/Defs/ExternalInputs.lean — all proved from Lean's three standard
+    kernel axioms (propext, Classical.choice, Quot.sound), with zero custom axioms, zero
+    native_decide, and zero sorry anywhere in lean/PremetStrade/ or lean/RegistrySolution.lean
+    (18 unconditional declarations with zero external hypotheses, plus the 6 companion bridges).
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 290 lines /
+    16.8 KiB, module mode, pure term-mode definitions with zero tactic proof blocks and 4
+    deliberate sorry placeholders as statement-side Comparator scaffolding, zero external
+    hypotheses) compares the 4 selected unconditional Section 4 / Theorem 1.3 declarations
+    directly against lean/RegistrySolution.lean: (1) Proposition 4.1 (exact action of G(m; n) on
+    H^1_dR, exact image P_n^up x_{Fr_n} P_n^up of Pi_tilde, and left congruence action on (A, B));
+    (2) Theorem 4.2 (Pointwise (A) and Parametric Regular Moser Lift (B) over arbitrary
+    commutative F-algebras R in the stated universe, including algebras with nilpotents, avoiding
+    the extraction of p-th roots, preserving identity and commuting with every F-algebra
+    homomorphism ev : R -> S); (3) Theorem 4.4 (partial formalization establishing the
+    height-block-diagonal F-point section sigma built from the regular lift of Theorem 4.2(B),
+    with sigma(1, 1) = id, homomorphism compatibility after applying Pi_tilde so discrepancy lies
+    in ker(Pi_tilde), and the two matrix identities used in the separability argument, I_{2k} not
+    in sp_{2k}(F) and the 2x2 sl_2 commutator [e, f] = diag(1, -1) != 0; the abstract separable
+    isomorphism of connected reductive quotients Aut(L)^0 / R_u ~= H_{A,B}^0 / R_u remains
+    outside the formalized scope); and (4) Theorem 1.3 (introductory partial summary combining the
+    arbitrary commutative F-algebra family lift R in the stated universe, including algebras with
+    nilpotents and avoiding the extraction of p-th roots, with lift R id 1 = id and the
+    height-block-diagonal F-point section sigma with Pi_tilde compatibility for p > 3; explicit
+    ev : R -> S base-change functoriality is proved in Theorem 4.2, and the abstract separable
+    isomorphism of connected reductive quotients remains outside the formalized scope). The
+    companion library PremetStrade.Paper.Statements and 24-target comparator under comparator/
+    additionally prove and compare 14 further unconditional declarations (all 6 Appendix B
+    divided-power engine results, with Lemma B.3 in degrees q = 0, 1, 2; Lemma 2.2 with Appendix A
+    transitivity across all Cartan families; Theorem 3.1 explicit closed-form primitive diagonal
+    tori for all Skryabin normal forms; Lemma 5.1 universal conformal rigidity; Proposition 5.2
+    Part (1) and Appendix C cumulative Frobenius transport and backward polynomial normalization;
+    Theorem 1.2 Algebraic Core with Lambda_cent, c_min, ker(dm) = 0, and the exact mu_2^{diag} vs
+    {1} parity trichotomy; and Examples 6.1-6.3) plus the 6 companion bridge declarations
+    (Theorems 1.1, 1.2, 2.4; Propositions 2.1, 2.3; Corollary 4.3).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.RA
+  - math.RT
+  msc2020:
+  - 17B50
+  - 17B70
+  - 17B40
+  - 20G15
+sources:
+- title: "Premet and Strade's (2006) Grading Problem Has an Affirmative Answer: Reductive Quotients of First-Kind Hamiltonian Automorphism Groups"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24912413
+  type: paper
+  location: https://zenodo.org/records/24912413
+  relationship: formalizes
+- title: "Classification of finite dimensional simple Lie algebras in prime characteristics"
+  authors:
+  - Alexander Premet
+  - Helmut Strade
+  id: arXiv:math/0601380
+  type: paper
+  location: https://arxiv.org/abs/math/0601380
+  relationship: background
+  note: Poses Problem 4 (existence of nontrivial Z-gradings and non-unipotence of Aut(L)^0 for finite-dimensional simple Lie algebras in prime characteristic p > 3) and motivates the project-specific Prop hypotheses PremetStradeClassification and NonH1Classification in the companion library declarations thm_1_1_main1 and thm_2_4_non_h1 (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+- title: "Simple Lie algebras of small characteristic. VI. Completion of the classification"
+  authors:
+  - Alexander Premet
+  - Helmut Strade
+  id: 10.1016/j.jalgebra.2008.08.012
+  type: paper
+  relationship: other
+  note: Published completion of the classification of finite-dimensional simple Lie algebras over algebraically closed fields of characteristic p > 3 that motivates the project-specific Prop hypotheses PremetStradeClassification and NonH1Classification in companion declarations thm_1_1_main1 and thm_2_4_non_h1 (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+- title: "The normal shapes of the symplectic and contact forms over algebras of divided powers"
+  authors:
+  - Serge M. Skryabin
+  id: arXiv:1906.11496
+  type: paper
+  location: https://arxiv.org/abs/1906.11496
+  relationship: background
+  note: Normal-shape classification of first-kind Hamiltonian forms h_1(2r; n) into Skryabin Types I, II, and III, providing the context for the Moser lift and reductive-quotient theory.
+- title: "Classification of Hamiltonian forms over divided power algebras"
+  authors:
+  - Serge M. Skryabin
+  id: 10.1070/SM1991v069n01ABEH001232
+  type: paper
+  relationship: other
+  note: Published study of Hamiltonian forms and automorphism lifting over divided-power algebras that, together with Kac (1974), motivates the project-specific Prop hypothesis KacSkryabinSurjectivity in companion declarations prop_2_3_sep_aut (part 3) and cor_4_3_conformal_seq (part 2) (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+- title: "Description of filtered Lie algebras with which graded Lie algebras of Cartan type are associated"
+  authors:
+  - Victor G. Kac
+  id: 10.1070/IM1974v008n04ABEH002128
+  type: paper
+  relationship: other
+  note: Published recognition and automorphism structure of filtered Lie algebras of Cartan type that motivates the project-specific Prop hypothesis KacSkryabinSurjectivity in companion declarations prop_2_3_sep_aut (part 3) and cor_4_3_conformal_seq (part 2) (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+- title: "Linear Algebraic Groups"
+  authors:
+  - Armand Borel
+  id: 10.1007/978-1-4612-0941-6
+  type: book
+  relationship: other
+  note: Published reference on linear algebraic groups (Borel-Kolchin unipotence, separability, and reductive quotients) that motivates the project-specific Prop hypotheses AlgebraicGroupStructure and ReductiveQuotientDescent in companion declarations prop_2_1_equiv, thm_1_1_main1, and thm_1_2_main2 (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+status:
+  scope: >-
+    Maps all 23 numbered results of the v1.01 paper (Zenodo 10.5281/zenodo.24912413, Hexagon
+    2612.00636v1, 28 pp.) to 24 mapped declarations in Lean 4.35.0, including partial
+    formalizations (notably Theorems 1.3 and 4.4, Lemma B.3 in degrees q = 0, 1, 2, and
+    Proposition 5.2 Part (1) + Appendix C) and 6 companion bridge declarations taking explicit
+    project-specific Prop hypotheses, using only Lean's three standard kernel axioms (propext,
+    Classical.choice, Quot.sound), with zero custom axioms, zero native_decide, and zero sorry
+    anywhere in lean/PremetStrade/ or lean/RegistrySolution.lean. The self-contained Mathlib-only
+    Palomar challenge (lean/RegistryChallenge.lean, 290 lines / 16.8 KiB, module mode, pure
+    term-mode definitions with zero tactic proof blocks and 4 deliberate sorry placeholders as
+    statement-side Comparator scaffolding, namespace PremetStrade) compares 4 selected
+    unconditional Section 4 / Theorem 1.3 declarations (Theorem 1.3, Proposition 4.1, Theorem 4.2,
+    Theorem 4.4; zero external hypotheses) directly against lean/RegistrySolution.lean. In
+    particular, for Theorem 4.4 and the corresponding clause of Theorem 1.3, the compared
+    declarations establish the height-block-diagonal F-point section sigma, compatibility after
+    applying Pi_tilde, and (in Theorem 4.4) two matrix identities used in the separability
+    argument, while the abstract separable isomorphism of connected reductive quotients
+    Aut(L)^0 / R_u ~= H_{A,B}^0 / R_u remains outside the formalized scope. The companion library
+    PremetStrade.Paper.Statements and 24-target comparator under comparator/ additionally prove
+    and compare 14 further unconditional declarations (Lemmas B.1, B.3-B.6, Proposition B.2,
+    Lemma 2.2 with Appendix A transitivity, Theorem 3.1, Lemma 5.1, Proposition 5.2, Theorem 1.2
+    Algebraic Core, and Examples 6.1-6.3) and 6 companion bridge declarations (Theorems 1.1, 1.2,
+    2.4; Propositions 2.1, 2.3; Corollary 4.3) that take explicit project-specific Prop hypotheses
+    from PremetStrade/Defs/ExternalInputs.lean (separated from the published classical theorems
+    that motivate them). Explicitly NOT formalized in Lean: the abstract separable isomorphism of
+    connected reductive quotients in Theorems 1.3 and 4.4, expository Remark 3.2
+    (rem:caranti-mattarei, Two-variable precedent, lines 582-584), historical introduction,
+    and bibliography.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization,
+      proof modules, and audit scripts; a separate Google Gemini session independently audited
+      definitions and statements against the paper and ran cold builds, multi-kernel replay,
+      and comparator verification; and a separate independent reader session audited statement
+      fidelity against the paper. Separate sessions with strictly partitioned authoring and
+      verification roles were used throughout (sharing the same public model family across
+      authoring and independent review, never the same session or authorship).
+fidelity:
+  divergences: >-
+    Proposition 4.1 (prop_4_1_pi_tilde) and Theorem 4.2 (thm_4_2_moser_lift) match the printed
+    statements directly (and generalize sorted n / m = 2r to arbitrary m : Nat and n : Fin m ->
+    Nat, with thm_4_2_moser_lift proving full ev : R ->_a[F] S base-change functoriality over
+    arbitrary commutative F-algebras R in the stated universe u, including algebras with
+    nilpotents, via a construction that avoids extracting p-th roots). On the other two compared
+    targets: (a) thm_4_4_reductive_bridge and the second conjunct of thm_1_3_moser_intro
+    formalize the concrete F-point height-block-diagonal Moser section sigma (constructed via
+    the regular parametric lift of thm_4_2_moser_lift, with sigma 1 1 = dpIdMap m in
+    thm_4_4_reductive_bridge, Pi_tilde homomorphism compatibility / discrepancy in ker(Pi_tilde),
+    I_{2k} not in sp_{2k}(F), and 2x2 sl_2 commutator [e, f] = diag(1, -1) != 0), rather than
+    abstract linear-algebraic-group quotients Aut(L)^0 / R_u ~= H_{A,B}^0 / R_u or ev-functoriality
+    on sigma itself; and (b) thm_1_3_moser_intro's first conjunct states the F-algebra family
+    lift R and lift R id 1 = id while the explicit ev : R ->_a[F] S functoriality clause is
+    proved in thm_4_2_moser_lift. Among companion library declarations outside
+    RegistryChallenge.lean: lem_B_3_kunneth covers degrees q = 0, 1, 2 (the exact degrees used
+    in Section 4; printed Lemma B.3 states full H^bullet_dR ~= exterior H^1_dR);
+    prop_5_2_strict_section formalizes the unconditional Part (1) + Appendix C algebraic core
+    (Part (2) quotient ker(chi)^0 / R_u ~= L_strict and self-dual Type II dual-space transport
+    enter thm_1_2_main2 via ReductiveQuotientDescent); and the 6 companion bridge declarations
+    take project-specific Prop hypotheses in PremetStrade/Defs/ExternalInputs.lean (rather than
+    custom axioms) while proving all underlying algebraic subclaims unconditionally.
+    Representation details and Mathlib credits are documented in lean/WHAT_TO_READ.md,
+    lean/AUDIT_NOTES.md, and lean/PROOF_STEPS.tsv.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    An independent verifier executed cold bash scripts/check.sh from empty (2,080 jobs, 7m27s,
+    exit 0, 0 warnings, clean working tree, 24/24 declarations strictly propext,
+    Classical.choice, Quot.sound), RegistrySolution build (2.1s) and leanchecker
+    RegistrySolution (exit 0), independent 24-declaration #print axioms probe (rows 24 = 24
+    standard-only + 0 with cited axioms, error lines 0), whole-library kernel_replay.sh
+    (14m43s, 25 non-empty modules plus 1 empty parent = 26 inventoried, 1,237/1,237 safe
+    names, missing=0, 23,538 declaration records, 181,830,731 bytes, export SHA-256
+    f62b66308f5f9d9fc4bc8de01d52bdca166bf43260c6eb74b454f24682cc9399, 6/6 configured export
+    checkers accepted: leanchecker 99s, leanchecker-paranoid 108s, lean4lean 23,535 decls
+    168s, bundled nanoda 24,789 decls 33s, con-leche 23,538 decls 60s, con-ron 23,538 decls
+    21s), separate standalone nanoda 0.4.32 run on the retained export (24,789 declarations,
+    zero errors, 31.6s, 193.8 MiB RSS), sandboxed 3-mode 4-target lake comparator on
+    RegistryChallenge vs RegistrySolution (standard 1m35s, external nanoda 0.4.32 1m21s,
+    6-kernel --paranoid 3m51s with lean4lean 14,874 and con-leche/con-ron 14,877), sandboxed
+    3-mode 24-target lake comparator on comparator/Challenge.lean vs PremetStrade (standard
+    2m39s, external nanoda 0.4.32 3m32s, 6-kernel --paranoid 10m33s with lean4lean 23,184 and
+    con-leche/con-ron 23,187), and a mutated-definition negative control changing n j < n i to
+    n j <= n i in InParabolicUp in RegistryChallenge.lean (properly rejected, exit 1, 45s).
+alignment:
+  namespace: PremetStrade
+  statements:
+  - source: "Theorem 1.3 (partial formalization): Parametric Moser-lift F-algebra family over arbitrary commutative F-algebras (including nilpotents, avoiding extracting p-th roots) and height-block-diagonal F-point section core (abstract reductive-quotient isomorphism outside scope)"
+    lean: PremetStrade.thm_1_3_moser_intro
+    module: RegistryChallenge
+    status: proved
+    note: "Proved unconditionally for {F : Type u} [Field F] {p m : Nat} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p) (n : Fin m -> Nat) (hn : forall i, 0 < n i) (omega : Omega2 F m) (homega : IsFirstKindForm p n omega): no IsAlgClosed hypothesis; states the parametric F-algebra family lift R over arbitrary commutative F-algebras R in universe u, including algebras with nilpotents, via a construction that avoids extracting p-th roots (with lift R id 1 = id; explicit ev : R ->_a[F] S functoriality is proved in thm_4_2_moser_lift) together with the height-block-diagonal F-point section sigma (built from the regular lift of Theorem 4.2(B)) satisfying Pi_tilde(sigma(s1) o sigma(s2)) = Pi_tilde(sigma(s1 s2)). Partial formalization: the abstract separable isomorphism of connected reductive quotients Aut(L)^0 / R_u ~= H_{A,B}^0 / R_u remains outside the formalized scope."
+  - source: "Proposition 4.1: Action of G(m; n) on H^1_dR, exact image P_n^up x_{Fr_n} P_n^up of Pi_tilde, and left congruence action on (A, B)"
+    lean: PremetStrade.prop_4_1_pi_tilde
+    module: RegistryChallenge
+    status: proved
+    note: "Proved unconditionally for {F : Type*} [Field F] [IsAlgClosed F] {p m : Nat} [CharP F p] (hp : Nat.Prime p) (hp2 : 2 < p) (n : Fin m -> Nat) (hn : forall i, 0 < n i): exact cohomMatrix1 formula, group homomorphism Pi_tilde on dpComp, exact image InPiTildeImage p n Mtilde Utilde (using IsAlgClosed F for p^{n_i}-th roots in surjectivity), and left congruence action on constMatrix2 and cohomMatrix2."
+  - source: "Theorem 4.2: Pointwise (A) and Parametric Regular Moser Lift (B) in h_1(m; n) over arbitrary commutative F-algebras R (including nilpotents), avoiding the extraction of p-th roots"
+    lean: PremetStrade.thm_4_2_moser_lift
+    module: RegistryChallenge
+    status: proved
+    note: "Proved unconditionally for {F : Type u} [Field F] {p m : Nat} [CharP F p] (hp : Nat.Prime p) (hp2 : 2 < p) (n : Fin m -> Nat) (hn : forall i, 0 < n i) (omega : Omega2 F m) (homega : IsFirstKindForm p n omega): no IsAlgClosed hypothesis; Part (A) pointwise conjugacy in ker(Pi_tilde) for any omega' sharing (constMatrix2, cohomMatrix2), and Part (B) canonical functor-of-points lift phi over arbitrary commutative F-algebras R (CommRing R, Algebra F R) in universe u, including algebras with nilpotents, constructed without extracting p-th roots, preserving identity and commuting with every F-algebra homomorphism ev : R ->_a[F] S."
+  - source: "Theorem 4.4 (partial formalization): Height-block-diagonal F-point section sigma, Pi_tilde homomorphism compatibility, and two matrix identities used in the separability argument (abstract reductive-quotient isomorphism outside scope)"
+    lean: PremetStrade.thm_4_4_reductive_bridge
+    module: RegistryChallenge
+    status: proved
+    note: "Proved unconditionally for {F : Type*} [Field F] {p m : Nat} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p) (n : Fin m -> Nat) (hn : forall i, 0 < n i) (omega : Omega2 F m) (homega : IsFirstKindForm p n omega): establishes the height-block-diagonal F-point section sigma(M, lam) (built from the regular lift of Theorem 4.2(B)) with sigma 1 1 = dpIdMap m and compatibility after applying Pi_tilde on dpComp (discrepancy in ker(Pi_tilde)), plus the two matrix identities used in the separability argument: forall k > 0, not InSpLieAlg (1 : Matrix (Fin (k+k)) (Fin (k+k)) F), and explicit 2x2 sl_2 commutator e*f - f*e = diag(1, -1) != 0. Partial formalization: the abstract separable isomorphism of connected reductive quotients Aut(L)^0 / R_u ~= H_{A,B}^0 / R_u and ev-functoriality on sigma itself remain outside the formalized scope."

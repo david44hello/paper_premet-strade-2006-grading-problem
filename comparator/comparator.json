@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "PremetStrade",
+  "theorem_names": [
+    "PremetStrade.thm_1_1_main1",
+    "PremetStrade.thm_1_2_algebraic_core",
+    "PremetStrade.thm_1_2_main2",
+    "PremetStrade.thm_1_3_moser_intro",
+    "PremetStrade.prop_2_1_equiv",
+    "PremetStrade.lem_2_2_faithful",
+    "PremetStrade.prop_2_3_sep_aut",
+    "PremetStrade.thm_2_4_non_h1",
+    "PremetStrade.thm_3_1_h1_weights",
+    "PremetStrade.prop_4_1_pi_tilde",
+    "PremetStrade.thm_4_2_moser_lift",
+    "PremetStrade.cor_4_3_conformal_seq",
+    "PremetStrade.thm_4_4_reductive_bridge",
+    "PremetStrade.lem_5_1_conformal_rigidity",
+    "PremetStrade.prop_5_2_strict_section",
+    "PremetStrade.ex_6_1_type3",
+    "PremetStrade.ex_6_2_type2",
+    "PremetStrade.ex_6_3_moser_cocycle",
+    "PremetStrade.lem_B_1_p_power",
+    "PremetStrade.prop_B_2_G_membership",
+    "PremetStrade.lem_B_3_kunneth",
+    "PremetStrade.lem_B_4_power_kill",
+    "PremetStrade.lem_B_5_ideal_closure",
+    "PremetStrade.lem_B_6_poly_coords"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

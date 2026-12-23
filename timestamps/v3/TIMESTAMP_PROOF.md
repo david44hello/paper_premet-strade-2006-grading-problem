@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 17:00:17 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `fd9afeca7b96379f49645dcb3db05f1537581ff2b1aa635caa3299caba4c9342`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 17:00:15 UTC** (signed by DigiCert, serial `0xD8FF09FDB5EF8FB350FA0580E545E68E`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 17:00 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981332 at 2026-12-23 18:01:27 UTC** (block hash `0000000000000000000002a5beb1e48824d5019623462edd12c3b82c582758c0`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `fd9afeca7b96379f49645dcb3db05f1537581ff2b1aa635caa3299caba4c9342`) at **`2026-12-23 17:00:15 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `premet_strade_grading_v3.pdf.tsr` certifies `premet_strade_grading_v3.pdf` (SHA-256 `c7cf1d464a138676e10d988a46f1a4dfa2e224a113634fea0364a3ee6b9fe817`) at **`2026-12-23 17:00:15 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `fd9afeca7b96379f49645dcb3db05f1537581ff2b1aa635caa3299caba4c9342`) — **Pending Bitcoin confirmation — submitted 2026-12-23 17:00 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `premet_strade_grading_v3.pdf.ots` certifies `premet_strade_grading_v3.pdf` (SHA-256 `c7cf1d464a138676e10d988a46f1a4dfa2e224a113634fea0364a3ee6b9fe817`) — **Pending Bitcoin confirmation — submitted 2026-12-23 17:00 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `fd9afeca7b96379f49645dcb3db05f1537581ff2b1aa635caa3299caba4c9342`) — **Confirmed in Bitcoin block #981332 at `2026-12-23 18:01:27 UTC`** (block `0000000000000000000002a5beb1e48824d5019623462edd12c3b82c582758c0`).
+- **OpenTimestamps (`.ots`):** `premet_strade_grading_v3.pdf.ots` certifies `premet_strade_grading_v3.pdf` (SHA-256 `c7cf1d464a138676e10d988a46f1a4dfa2e224a113634fea0364a3ee6b9fe817`) — **Confirmed in Bitcoin block #981332 at `2026-12-23 18:01:27 UTC`** (block `0000000000000000000002a5beb1e48824d5019623462edd12c3b82c582758c0`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25574253

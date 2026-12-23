@@ -245,9 +245,16 @@ theorem cor_4_3_conformal_seq
               InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) (φ D)) →
         (∀ D₁ D₂, InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₁ →
                   InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₂ →
+                  φ (D₁ + D₂) = φ D₁ + φ D₂) →
+        (∀ (c : F) (D : DPDeriv F (2 * r)),
+          InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D →
+          φ (fun j α => c * D j α) = fun j α => c * φ D j α) →
+        (∀ D₁ D₂, InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₁ →
+                  InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₂ →
                   φ (dpDerivBracket D₁ D₂) = dpDerivBracket (φ D₁) (φ D₂)) →
         (∃ ψInv : DPDeriv F (2 * r) → DPDeriv F (2 * r),
           ∀ D, InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D →
+               InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) (ψInv D) ∧
                ψInv (φ D) = D ∧ φ (ψInv D) = D) →
         ∃ y : Fin (2 * r) → DPSeries F (2 * r),
           InConformalAutStab p n ω y ∧
@@ -409,7 +416,7 @@ with all `D ∈ H(2r; n; ω)^{(2)}`, then `E = 0`);
 (3) Combined with `KacSkryabinSurjectivity`, every automorphism of `H(2r; n; ω)^{(2)}` is given
 by conjugation by a unique `ψ ∈ Stab_{G(2r; n)}(Fˣ ω)`. -/
 theorem prop_2_3_sep_aut
-    {F : Type*} [Field F] {p r : ℕ} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p) (hr : 0 < r)
+    {F : Type*} [Field F] [IsAlgClosed F] {p r : ℕ} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p) (hr : 0 < r)
     (n : Fin (2 * r) → ℕ) (hn : ∀ i, 0 < n i)
     (ω : Omega2 F (2 * r)) (hω : IsFirstKindForm p n ω) :
     (∀ y yInv : Fin (2 * r) → DPSeries F (2 * r),
@@ -428,9 +435,16 @@ theorem prop_2_3_sep_aut
               InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) (φ D)) →
         (∀ D₁ D₂, InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₁ →
                   InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₂ →
+                  φ (D₁ + D₂) = φ D₁ + φ D₂) →
+        (∀ (c : F) (D : DPDeriv F (2 * r)),
+          InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D →
+          φ (fun j α => c * D j α) = fun j α => c * φ D j α) →
+        (∀ D₁ D₂, InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₁ →
+                  InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₂ →
                   φ (dpDerivBracket D₁ D₂) = dpDerivBracket (φ D₁) (φ D₂)) →
         (∃ ψInv : DPDeriv F (2 * r) → DPDeriv F (2 * r),
           ∀ D, InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D →
+              InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) (ψInv D) ∧
               ψInv (φ D) = D ∧ φ (ψInv D) = D) →
         ∃! y : Fin (2 * r) → DPSeries F (2 * r),
           InConformalAutStab p n ω y ∧

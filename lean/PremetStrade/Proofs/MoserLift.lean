@@ -1395,9 +1395,16 @@ theorem cor_4_3_conformal_seq_proof
               InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) (φ D)) →
         (∀ D₁ D₂, InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₁ →
                   InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₂ →
+                  φ (D₁ + D₂) = φ D₁ + φ D₂) →
+        (∀ (c : F) (D : DPDeriv F (2 * r)),
+          InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D →
+          φ (fun j α => c * D j α) = fun j α => c * φ D j α) →
+        (∀ D₁ D₂, InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₁ →
+                  InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D₂ →
                   φ (dpDerivBracket D₁ D₂) = dpDerivBracket (φ D₁) (φ D₂)) →
         (∃ ψInv : DPDeriv F (2 * r) → DPDeriv F (2 * r),
           ∀ D, InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) D →
+               InDerivedSubalg (InDerivedSubalg (InHamiltonianAlg p n ω)) (ψInv D) ∧
                ψInv (φ D) = D ∧ φ (ψInv D) = D) →
         ∃ y : Fin (2 * r) → DPSeries F (2 * r),
           InConformalAutStab p n ω y ∧
@@ -1508,8 +1515,9 @@ theorem cor_4_3_conformal_seq_proof
     | succ k =>
       exact dpApply_sub_id_inFiltration le_rfl (Nat.succ_pos k) hy_filt2 hf
   · -- Kac-Skryabin bridge
-    intro hKS φ hmem hbrack hinv
-    obtain ⟨y, yInv, hconf, hyInv, hc1, hc2, hconj⟩ := hKS.surjective φ hmem hbrack hinv
+    intro hKS φ hmem hadd hsmul hbrack hinv
+    obtain ⟨y, yInv, hconf, hyInv, hc1, hc2, hconj⟩ :=
+      hKS.surjective hp hp3 hr hn hω φ hmem hadd hsmul hbrack hinv
     exact ⟨y, hconf, hpart1 y hconf, yInv, hyInv, hc1, hc2, hconj⟩
 
 /-- **Theorem 4.4 (Height-Block-Diagonal `F`-Point Section, `Π̃` Compatibility, and Separability Matrix Identities — Partial Formalization)**:

@@ -106,7 +106,7 @@ sources:
   id: 10.1007/978-1-4612-0941-6
   type: book
   relationship: other
-  note: Published reference on linear algebraic groups (Borel-Kolchin unipotence, separability, and reductive quotients) that motivates the project-specific Prop hypotheses AlgebraicGroupStructure and ReductiveQuotientDescent in companion declarations prop_2_1_equiv, thm_1_1_main1, and thm_1_2_main2 (not used by any of the 4 unconditional targets in RegistryChallenge.lean).
+  note: Published reference on linear algebraic groups (Borel-Kolchin unipotence, separability, and reductive quotients) that motivates the cited Prop hypothesis AlgebraicGroupStructure in companion declarations prop_2_1_equiv and thm_1_1_main1, and provides background theory (currently absent from Mathlib v4.35.0) for the unformalized paper-argued algebraic-group descent bridge ReductiveQuotientDescent in thm_1_2_main2 (neither is used by any of the 4 unconditional targets in RegistryChallenge.lean).
 status:
   scope: >-
     Maps all 23 numbered results of the v1.01 paper (Zenodo 10.5281/zenodo.24912413, Hexagon
@@ -130,9 +130,11 @@ status:
     and compare 14 further unconditional declarations (Lemmas B.1, B.3-B.6, Proposition B.2,
     Lemma 2.2 with Appendix A transitivity, Theorem 3.1, Lemma 5.1, Proposition 5.2, Theorem 1.2
     Algebraic Core, and Examples 6.1-6.3) and 6 companion bridge declarations (Theorems 1.1, 1.2,
-    2.4; Propositions 2.1, 2.3; Corollary 4.3) that take explicit project-specific Prop hypotheses
-    from PremetStrade/Defs/ExternalInputs.lean (separated from the published classical theorems
-    that motivate them). Explicitly NOT formalized in Lean: the abstract separable isomorphism of
+    2.4; Propositions 2.1, 2.3; Corollary 4.3) that take explicit named Prop hypotheses
+    from PremetStrade/Defs/ExternalInputs.lean (four cited classical literature hypotheses separated
+    from the published theorems that motivate them, plus one unformalized paper-argued
+    algebraic-group descent bridge ReductiveQuotientDescent in thm_1_2_main2 reflecting the
+    absence of linear algebraic group theory in Mathlib v4.35.0). Explicitly NOT formalized in Lean: the abstract separable isomorphism of
     connected reductive quotients in Theorems 1.3 and 4.4, expository Remark 3.2
     (rem:caranti-mattarei, Two-variable precedent, lines 582-584), historical introduction,
     and bibliography.
@@ -145,14 +147,10 @@ status:
 automation:
   methods:
   - method: agent
+    models:
+    - Gemini
     tool_setup: >-
-      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization,
-      proof modules, and audit scripts; a separate Google Gemini session independently audited
-      definitions and statements against the paper and ran cold builds, multi-kernel replay,
-      and comparator verification; and a separate independent reader session audited statement
-      fidelity against the paper. Separate sessions with strictly partitioned authoring and
-      verification roles were used throughout (sharing the same public model family across
-      authoring and independent review, never the same session or authorship).
+      Written with the help of AI: Gemini wrote the Lean files.
 fidelity:
   divergences: >-
     Proposition 4.1 (prop_4_1_pi_tilde) and Theorem 4.2 (thm_4_2_moser_lift) match the printed
@@ -173,34 +171,24 @@ fidelity:
     in Section 4; printed Lemma B.3 states full H^bullet_dR ~= exterior H^1_dR);
     prop_5_2_strict_section formalizes the unconditional Part (1) + Appendix C algebraic core
     (Part (2) quotient ker(chi)^0 / R_u ~= L_strict and self-dual Type II dual-space transport
-    enter thm_1_2_main2 via ReductiveQuotientDescent); and the 6 companion bridge declarations
-    take project-specific Prop hypotheses in PremetStrade/Defs/ExternalInputs.lean (rather than
-    custom axioms) while proving all underlying algebraic subclaims unconditionally.
+    enter thm_1_2_main2 via ReductiveQuotientDescent); cor_4_3_conformal_seq Part (2) formalizes
+    the concrete lifting and projection of F-linear automorphisms to Stab_G(F* omega) and H_{A,B}
+    rather than the abstract reductive-quotient morphism Aut(L)^0 / R_u -> H_{A,B}^0 / R_u;
+    PremetStradeClassification and NonH1Classification fold the native Z-gradings of Classical
+    and Melikian algebras into HasNontrivialZGrading while all five Cartan normal-shape families
+    are proved graded in Lean; and the 6 companion bridge declarations take project-specific Prop
+    hypotheses in PremetStrade/Defs/ExternalInputs.lean (rather than custom axioms) while proving
+    all underlying algebraic subclaims unconditionally.
     Representation details and Mathlib credits are documented in lean/WHAT_TO_READ.md,
     lean/AUDIT_NOTES.md, and lean/PROOF_STEPS.tsv.
 review:
   status: agent-reviewed
-  reviewers:
-  - Google Gemini
+  reviewers: []
   notes: >-
-    An independent verifier executed cold bash scripts/check.sh from empty (2,080 jobs, 7m27s,
-    exit 0, 0 warnings, clean working tree, 24/24 declarations strictly propext,
-    Classical.choice, Quot.sound), RegistrySolution build (2.1s) and leanchecker
-    RegistrySolution (exit 0), independent 24-declaration #print axioms probe (rows 24 = 24
-    standard-only + 0 with cited axioms, error lines 0), whole-library kernel_replay.sh
-    (14m43s, 25 non-empty modules plus 1 empty parent = 26 inventoried, 1,237/1,237 safe
-    names, missing=0, 23,538 declaration records, 181,830,731 bytes, export SHA-256
-    f62b66308f5f9d9fc4bc8de01d52bdca166bf43260c6eb74b454f24682cc9399, 6/6 configured export
-    checkers accepted: leanchecker 99s, leanchecker-paranoid 108s, lean4lean 23,535 decls
-    168s, bundled nanoda 24,789 decls 33s, con-leche 23,538 decls 60s, con-ron 23,538 decls
-    21s), separate standalone nanoda 0.4.32 run on the retained export (24,789 declarations,
-    zero errors, 31.6s, 193.8 MiB RSS), sandboxed 3-mode 4-target lake comparator on
-    RegistryChallenge vs RegistrySolution (standard 1m35s, external nanoda 0.4.32 1m21s,
-    6-kernel --paranoid 3m51s with lean4lean 14,874 and con-leche/con-ron 14,877), sandboxed
-    3-mode 24-target lake comparator on comparator/Challenge.lean vs PremetStrade (standard
-    2m39s, external nanoda 0.4.32 3m32s, 6-kernel --paranoid 10m33s with lean4lean 23,184 and
-    con-leche/con-ron 23,187), and a mutated-definition negative control changing n j < n i to
-    n j <= n i in InParabolicUp in RegistryChallenge.lean (properly rejected, exit 1, 45s).
+    Verified with bash scripts/check.sh (2,080 jobs, 0 warnings, 24/24 mapped declarations
+    strictly standard axioms, AUDIT.md match), sandboxed 4-target lake comparator on
+    RegistryChallenge vs RegistrySolution (bundled nanoda), and sandboxed 24-target lake
+    comparator on comparator/Challenge.lean vs PremetStrade (standard and external nanoda 0.4.32).
 alignment:
   namespace: PremetStrade
   statements:

@@ -1036,7 +1036,7 @@ theorem thm_1_2_main2_proof
           omega
     rcases hexII with ⟨b, _⟩
     have hrig := lem_5_1_conformal_rigidity_proof (p := p) (by omega) b
-    have hd := hDesc.from_conformal_rigidity
+    have hd := hDesc.from_conformal_rigidity hp hp3
       ⟨b, rigidityExponentN p b.ht b.k b.l, hrig.1, hrig.2⟩ hq2
     have hreg : prof.regime p = .rigidStrict := by unfold SkryabinProfile.regime; simp [hq2]
     have hrank : prof.expectedToralRank = prof.q1 + prof.q2 := by
@@ -1044,22 +1044,440 @@ theorem thm_1_2_main2_proof
     rw [hreg, hrank, hd.2.1]
     exact ⟨hd.1, rfl, hrank ▸ hcore.1, hd.2.2.2, hd.2.2.1, hrank ▸ hcore.2.1⟩
   · have hq2_zero : prof.q2 = 0 := by omega
-    rcases (hcore.2.2 hq2_zero).2 with ⟨κ, w0, hcMin_pos, hw0, _, hdiff, hker⟩
+    rcases (hcore.2.2 hq2_zero).2 with ⟨κ, w0, hcMin_pos, hw0, hcMin_min, hdiff, hker⟩
     have hrank : prof.expectedToralRank = prof.q1 + 1 := by
       unfold SkryabinProfile.expectedToralRank; simp [hq2]
     by_cases hcase : 0 < prof.q1_sd ∧ Odd (prof.L_III p)
     · rw [ite_eq_left_of_eq_true _ _ (eq_true hcase)] at hker
-      have hd := hDesc.from_mu2_kernel hq2_zero ⟨w0, _, hcMin_pos, hw0, hdiff, hker⟩
+      have hd := hDesc.from_mu2_kernel hp hp3 hq2_zero ⟨w0, _, hcMin_pos, hw0, hcMin_min, hdiff, hker⟩
       have hreg : prof.regime p = .mu2Coupled := by
         unfold SkryabinProfile.regime; simp [hq2, hcase]
       rw [hreg, hrank, hd.2.1]
       exact ⟨hd.1, rfl, hrank ▸ hcore.1, hd.2.2.2, hd.2.2.1, hrank ▸ hcore.2.1⟩
     · rw [ite_eq_right_of_eq_false _ _ (eq_false hcase)] at hker
-      have hd := hDesc.from_trivial_kernel hq2_zero ⟨w0, _, hcMin_pos, hw0, hdiff, hker⟩
+      have hd := hDesc.from_trivial_kernel hp hp3 hq2_zero ⟨w0, _, hcMin_pos, hw0, hcMin_min, hdiff, hker⟩
       have hreg : prof.regime p = .directProduct := by
         unfold SkryabinProfile.regime; simp [hq2, hcase]
       rw [hreg, hrank, hd.2.1]
       exact ⟨hd.1, rfl, hrank ▸ hcore.1, hd.2.2.2, hd.2.2.1, hrank ▸ hcore.2.1⟩
+
+private lemma centralMultKernel_t_pow_eq_one
+    {F : Type*} [Field F] {p : ℕ} [CharP F p] (hp : Nat.Prime p) (hp3 : 3 < p)
+    (prof : SkryabinProfile F) (hq2 : prof.q2 = 0)
+    (cMin : ℕ) (hL_dvd : prof.L_III p ∣ cMin)
+    (w0 : CentralWeightVec prof) (hw0 : InLambdaCent p prof w0 (cMin : ℤ))
+    (t : Fˣ) (g : LStrictElem prof) (hker : InCentralMultKernel p prof w0 t g) :
+    t ^ (cMin / prof.L_III p) = 1 := by
+  have hp2 : 2 < p := by omega
+  have hp_odd : Odd p := hp.odd_of_ne_two (by omega)
+  rcases hker with ⟨hg_mem, hnsd_m, hsd_m, hIII_m⟩
+  have ht_cMin : t ^ cMin = 1 := by
+    rcases exists_block_of_q2_zero prof hq2 with hb1 | hb2 | hb3
+    · rcases hb1 with ⟨j⟩
+      rcases frobExp_exists_zero (prof.typeI_nsd j).hn (prof.typeI_nsd j).k (prof.typeI_nsd j).l with ⟨α0, hα0⟩
+      rcases hnsd_m j α0 with ⟨h1, h2⟩
+      simp only [hα0, matFrob_zero] at h1 h2
+      have htr : ((t ^ w0.v_nsd j α0 : Fˣ) : F) •
+          (1 : Matrix (Fin (prof.m_nsd j)) (Fin (prof.m_nsd j)) F) = g.g_I_nsd j := by
+        have := congrArg Matrix.transpose h2
+        simpa [Matrix.transpose_smul, Matrix.transpose_one, Matrix.transpose_transpose] using this
+      rw [← htr, smul_smul] at h1
+      have h00 := congrFun (congrFun h1 ⟨0, prof.hm_nsd j⟩) ⟨0, prof.hm_nsd j⟩
+      simp only [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one] at h00
+      have hz : t ^ (w0.u_nsd j α0 + w0.v_nsd j α0) = 1 := by
+        apply Units.ext; rw [zpow_add, Units.val_mul]; exact h00
+      rw [hw0.1 j α0, zpow_natCast] at hz
+      exact hz
+    · rcases hb2 with ⟨i⟩
+      rcases frobExp_exists_zero (prof.typeI_sd i).hn (prof.typeI_sd i).k (prof.typeI_sd i).l with ⟨α0, hα0⟩
+      have h1 := hsd_m i α0
+      simp only [hα0, matFrob_zero] at h1
+      have hg_eq : g.g_I_sd i = ((t ^ (-w0.u_sd i α0) : Fˣ) : F) • (1 : Matrix _ _ F) := by
+        have := congrArg (fun M => ((t ^ (-w0.u_sd i α0) : Fˣ) : F) • M) h1
+        simp only [smul_smul] at this
+        have hinv : ((t ^ (-w0.u_sd i α0) : Fˣ) : F) * ((t ^ w0.u_sd i α0 : Fˣ) : F) = 1 := by
+          rw [← Units.val_mul, ← zpow_add, neg_add_cancel, zpow_zero, Units.val_one]
+        rw [hinv, one_smul] at this
+        exact this
+      have hsq : ((t ^ (-w0.u_sd i α0) : Fˣ) : F) * ((t ^ (-w0.u_sd i α0) : Fˣ) : F) = 1 :=
+        spGroup_scalar_sq_eq_one (prof.hm_sd i) (hg_eq ▸ hg_mem.2.1 i)
+      set ζ : Fˣ := t ^ (-w0.u_sd i α0)
+      have hζ_sq : ζ * ζ = 1 := Units.ext (by simpa [ζ] using hsq)
+      have hζ_frob : ∀ f : ℕ, ζ ^ (p ^ f) = ζ := by
+        intro f
+        rcases hp_odd.pow (n := f) with ⟨r, hr⟩
+        rw [hr, pow_add, pow_one, pow_mul, show ζ ^ 2 = 1 by rw [sq]; exact hζ_sq, one_pow, one_mul]
+      have hAll : ∀ α : Fin (prof.typeI_sd i).n, t ^ (w0.u_sd i α) = ζ⁻¹ := by
+        intro α
+        have hα := hsd_m i α
+        have hmf : matFrob p (frobExp (prof.typeI_sd i).hn (prof.typeI_sd i).k (prof.typeI_sd i).l α)
+            (g.g_I_sd i) = (ζ : F) • (1 : Matrix _ _ F) := by
+          rw [hg_eq]
+          ext a b
+          simp only [matFrob, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
+          split_ifs
+          · rw [mul_one, ← Units.val_pow_eq_pow_val]; exact congrArg Units.val (hζ_frob _)
+          · rw [mul_zero]; exact zero_pow (pow_ne_zero _ hp.ne_zero)
+        dsimp only at hα
+        rw [hmf, smul_smul] at hα
+        have h00 := congrFun (congrFun hα ⟨0, by have := prof.hm_sd i; omega⟩) ⟨0, by have := prof.hm_sd i; omega⟩
+        simp only [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one] at h00
+        have hmul : t ^ w0.u_sd i α * ζ = 1 := Units.ext (by simpa using h00)
+        exact eq_inv_of_mul_eq_one_left hmul
+      have hprod : t ^ (w0.u_sd i α0 + w0.u_sd i α0.rev) = 1 := by
+        rw [zpow_add, hAll α0, hAll α0.rev, ← mul_inv, hζ_sq, inv_one]
+      rw [hw0.2.2.1 i α0, zpow_natCast] at hprod
+      exact hprod
+    · rcases hb3 with ⟨ν⟩
+      have h1 := (hIII_m ν ⟨0, (prof.typeIII ν).ht⟩).1
+      have h2 := (hIII_m ν ⟨0, (prof.typeIII ν).ht⟩).2
+      have hprod : t ^ (w0.u_III ν ⟨0, (prof.typeIII ν).ht⟩ + w0.v_III ν ⟨0, (prof.typeIII ν).ht⟩) = 1 := by
+        rw [zpow_add, h1, h2, mul_one]
+      rw [hw0.2.2.2.2.1 ν ⟨0, (prof.typeIII ν).ht⟩, zpow_natCast] at hprod
+      exact hprod
+  have ht_nu : ∀ ν : Fin prof.q3, t ^ (cMin / (prof.typeIII ν).cMin p) = 1 := by
+    intro ν
+    set b := prof.typeIII ν
+    have hspec := b.cMin_spec hp2
+    set absD := (b.denomD p).natAbs
+    set wD := b.weights3B p (absD : ℤ)
+    set wP := primitiveVec wD
+    have hwD_ne : ∃ idx, wD idx ≠ 0 := by
+      by_contra hall; push Not at hall
+      have h1 := hall (Fin.castAdd b.t ⟨0, b.ht⟩)
+      have h2 := hall (Fin.natAdd b.t ⟨0, b.ht⟩)
+      have hsum : wD (Fin.castAdd b.t ⟨0, b.ht⟩) + wD (Fin.natAdd b.t ⟨0, b.ht⟩) = (absD : ℤ) := by
+        simp only [wD, TypeIIIBlock.weights3B, Fin.append_left, Fin.append_right, TypeIIIBlock.weights3B_v]
+        ring
+      have habs_pos : 0 < absD := Int.natAbs_pos.mpr (b.denomD_ne_zero hp2)
+      omega
+    have hwP_prim : weightGcd wP = 1 := weightGcd_primitiveVec hwD_ne
+    have hc_dvd : b.cMin p ∣ cMin :=
+      dvd_trans (Finset.dvd_lcm (f := fun μ => (prof.typeIII μ).cMin p) (Finset.mem_univ ν)) hL_dvd
+    set q := cMin / b.cMin p
+    have hq_mul : (cMin : ℤ) = (q : ℤ) * (b.cMin p : ℤ) := by
+      exact_mod_cast (Nat.div_mul_cancel hc_dvd).symm
+    have hw0_eq : ∀ idx : Fin (b.t + b.t),
+        Fin.append (w0.u_III ν) (w0.v_III ν) idx = (q : ℤ) * wP idx := by
+      have hDne : b.denomD p ≠ 0 := b.denomD_ne_zero hp2
+      have hg_pos : 0 < weightGcd wD := weightGcd_pos_of_ne_zero hwD_ne
+      have hD_dvd_abs : b.denomD p ∣ (absD : ℤ) := Int.dvd_natAbs.mpr (dvd_refl _)
+      have hu_c := b.weights3B_unique hp2 (hw0.2.2.2.2.1 ν) (hw0.2.2.2.2.2 ν)
+      have hu_D := b.weights3B_unique hp2
+        (u := fun α => wD (Fin.castAdd b.t α)) (v := fun α => wD (Fin.natAdd b.t α))
+        (fun α => by simp only [wD, TypeIIIBlock.weights3B, Fin.append_left, Fin.append_right, TypeIIIBlock.weights3B_v]; ring)
+        (fun α => by simpa only [wD, TypeIIIBlock.weights3B, Fin.append_left, Fin.append_right] using b.weights3B_edge hD_dvd_abs α)
+      have hwP_mul : ∀ idx, (weightGcd wD : ℤ) * wP idx = wD idx := fun idx =>
+        Int.mul_ediv_cancel' (weightGcd_dvd wD idx)
+      have hcMin_mulZ : (b.cMin p : ℤ) * (weightGcd wD : ℤ) = (absD : ℤ) := by exact_mod_cast hspec.2.1
+      intro idx
+      refine Fin.addCases (fun α => ?_) (fun α => ?_) idx
+      · rw [Fin.append_left]
+        apply Int.eq_of_mul_eq_mul_left hDne
+        apply Int.eq_of_mul_eq_mul_left (show (weightGcd wD : ℤ) ≠ 0 by omega)
+        calc (weightGcd wD : ℤ) * (b.denomD p * w0.u_III ν α)
+            = (weightGcd wD : ℤ) * ((cMin : ℤ) * b.weights3B_u p 1 α) := by rw [(hu_c α).1]
+          _ = (q : ℤ) * (((b.cMin p : ℤ) * (weightGcd wD : ℤ)) * b.weights3B_u p 1 α) := by rw [hq_mul]; ring
+          _ = (q : ℤ) * ((absD : ℤ) * b.weights3B_u p 1 α) := by rw [hcMin_mulZ]
+          _ = (q : ℤ) * (b.denomD p * wD (Fin.castAdd b.t α)) := by rw [← (hu_D α).1]
+          _ = (weightGcd wD : ℤ) * (b.denomD p * ((q : ℤ) * wP (Fin.castAdd b.t α))) := by
+              rw [← hwP_mul]; ring
+      · rw [Fin.append_right]
+        apply Int.eq_of_mul_eq_mul_left hDne
+        apply Int.eq_of_mul_eq_mul_left (show (weightGcd wD : ℤ) ≠ 0 by omega)
+        calc (weightGcd wD : ℤ) * (b.denomD p * w0.v_III ν α)
+            = (weightGcd wD : ℤ) * ((cMin : ℤ) * (b.denomD p - b.weights3B_u p 1 α)) := by rw [(hu_c α).2]
+          _ = (q : ℤ) * (((b.cMin p : ℤ) * (weightGcd wD : ℤ)) * (b.denomD p - b.weights3B_u p 1 α)) := by rw [hq_mul]; ring
+          _ = (q : ℤ) * ((absD : ℤ) * (b.denomD p - b.weights3B_u p 1 α)) := by rw [hcMin_mulZ]
+          _ = (q : ℤ) * (b.denomD p * wD (Fin.natAdd b.t α)) := by rw [← (hu_D α).2]
+          _ = (weightGcd wD : ℤ) * (b.denomD p * ((q : ℤ) * wP (Fin.natAdd b.t α))) := by
+              rw [← hwP_mul]; ring
+    have ht_all : ∀ idx : Fin (b.t + b.t), t ^ (Fin.append (w0.u_III ν) (w0.v_III ν) idx) = 1 := by
+      intro idx
+      refine Fin.addCases (fun α => ?_) (fun α => ?_) idx
+      · rw [Fin.append_left]; exact (hIII_m ν α).1
+      · rw [Fin.append_right]; exact (hIII_m ν α).2
+    have hg_one := units_zpow_eq_one_of_gcd ht_all
+    have hgcd_eq : weightGcd (Fin.append (w0.u_III ν) (w0.v_III ν)) = q := by
+      have heq : Fin.append (w0.u_III ν) (w0.v_III ν) = fun idx => (q : ℤ) * wP idx := funext hw0_eq
+      rw [heq, weightGcd_smul, Int.natAbs_natCast, hwP_prim, mul_one]
+    rw [hgcd_eq] at hg_one
+    exact hg_one
+  have hfin : ∀ s : Finset (Fin prof.q3),
+      t ^ (cMin / s.lcm fun ν => (prof.typeIII ν).cMin p) = 1 := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => simpa using ht_cMin
+    | insert ν s hν ih =>
+      rw [Finset.lcm_insert]
+      have ha_dvd : (prof.typeIII ν).cMin p ∣ cMin :=
+        dvd_trans (Finset.dvd_lcm (f := fun μ => (prof.typeIII μ).cMin p) (Finset.mem_univ ν)) hL_dvd
+      have hb_dvd : (s.lcm fun μ => (prof.typeIII μ).cMin p) ∣ cMin := by
+        have hsub : (s.lcm fun μ => (prof.typeIII μ).cMin p) ∣ prof.L_III p := by
+          unfold SkryabinProfile.L_III
+          rw [Finset.lcm_dvd_iff]
+          intro μ _
+          exact Finset.dvd_lcm (Finset.mem_univ μ)
+        exact dvd_trans hsub hL_dvd
+      have h1 := ht_nu ν
+      have h2 := ih
+      change t ^ (cMin / Nat.lcm ((prof.typeIII ν).cMin p) (s.lcm fun μ => (prof.typeIII μ).cMin p)) = 1
+      have hdiv_gcd : Nat.gcd (cMin / (prof.typeIII ν).cMin p)
+          (cMin / s.lcm fun μ => (prof.typeIII μ).cMin p) =
+          cMin / Nat.lcm ((prof.typeIII ν).cMin p) (s.lcm fun μ => (prof.typeIII μ).cMin p) := by
+        set a := (prof.typeIII ν).cMin p
+        set b := s.lcm fun μ => (prof.typeIII μ).cMin p
+        have hlcm_dvd : Nat.lcm a b ∣ cMin := Nat.lcm_dvd ha_dvd hb_dvd
+        set g := Nat.gcd (cMin / a) (cMin / b)
+        apply Nat.dvd_antisymm
+        · have ha' : g * a ∣ cMin := by
+            rw [mul_comm]
+            calc a * g ∣ a * (cMin / a) := Nat.mul_dvd_mul_left a (Nat.gcd_dvd_left _ _)
+              _ = cMin := Nat.mul_div_cancel' ha_dvd
+          have hb' : g * b ∣ cMin := by
+            rw [mul_comm]
+            calc b * g ∣ b * (cMin / b) := Nat.mul_dvd_mul_left b (Nat.gcd_dvd_right _ _)
+              _ = cMin := Nat.mul_div_cancel' hb_dvd
+          have hgc : g ∣ cMin := dvd_trans (dvd_mul_right g a) ha'
+          have h3 : g * Nat.lcm a b ∣ cMin :=
+            (Nat.dvd_div_iff_mul_dvd hgc).mp (Nat.lcm_dvd
+              ((Nat.dvd_div_iff_mul_dvd hgc).mpr ha') ((Nat.dvd_div_iff_mul_dvd hgc).mpr hb'))
+          rw [mul_comm] at h3
+          exact (Nat.dvd_div_iff_mul_dvd hlcm_dvd).mpr h3
+        · apply Nat.dvd_gcd
+          · rw [Nat.dvd_div_iff_mul_dvd ha_dvd]
+            calc a * (cMin / Nat.lcm a b) ∣ Nat.lcm a b * (cMin / Nat.lcm a b) :=
+                  Nat.mul_dvd_mul_right (Nat.dvd_lcm_left a b) _
+              _ = cMin := Nat.mul_div_cancel' hlcm_dvd
+          · rw [Nat.dvd_div_iff_mul_dvd hb_dvd]
+            calc b * (cMin / Nat.lcm a b) ∣ Nat.lcm a b * (cMin / Nat.lcm a b) :=
+                  Nat.mul_dvd_mul_right (Nat.dvd_lcm_right a b) _
+              _ = cMin := Nat.mul_div_cancel' hlcm_dvd
+      rw [← hdiv_gcd]
+      have hbez := Nat.gcd_eq_gcd_ab (cMin / (prof.typeIII ν).cMin p)
+        (cMin / s.lcm fun μ => (prof.typeIII μ).cMin p)
+      have hz : t ^ ((Nat.gcd (cMin / (prof.typeIII ν).cMin p)
+          (cMin / s.lcm fun μ => (prof.typeIII μ).cMin p) : ℕ) : ℤ) = 1 := by
+        rw [hbez, zpow_add, zpow_mul, zpow_mul, zpow_natCast, zpow_natCast, h1, h2,
+          one_zpow, one_zpow, one_mul]
+      simpa using hz
+  exact hfin Finset.univ
+
+/-- Consistency / non-vacuity check: the repaired `ReductiveQuotientDescent` hypothesis is
+inhabited for every `(F, L, p, prof)` (with zero contradictions across its three branches). -/
+theorem reductiveQuotientDescent_inhabited
+    {F L : Type*} [Field F] [LieRing L] [LieAlgebra F L]
+    {p : ℕ} [CharP F p] (prof : SkryabinProfile F) :
+    ∃ aut : AutConnData F L, ReductiveQuotientDescent F L p prof aut := by
+  refine ⟨⟨False, prof.isSolvableCriterion, prof.expectedToralRank, some (prof.regime p), True⟩, ?_⟩
+  have hneg1_ne_one : ∀ (hp : Nat.Prime p) (hp3 : 3 < p), (-1 : Fˣ) ≠ 1 := by
+    intro hp hp3 h
+    have hF : (-1 : F) = 1 := congrArg Units.val h
+    have h2 : ((2 : ℕ) : F) = 0 := by
+      push_cast; linear_combination -hF
+    have hdvd : p ∣ 2 := (CharP.cast_eq_zero_iff F p 2).mp h2
+    have hle : p ≤ 2 := Nat.le_of_dvd (by omega) hdvd
+    omega
+  constructor
+  · intro _ _ _ hq2
+    simp [SkryabinProfile.regime, SkryabinProfile.expectedToralRank, hq2]
+  · intro hp hp3 hq2 ⟨w0, cMin, hcMin_pos, hw0, hcMin_min, _, hker⟩
+    by_cases hcase : 0 < prof.q1_sd ∧ Odd (prof.L_III p)
+    · simp [SkryabinProfile.regime, SkryabinProfile.expectedToralRank, hq2, hcase]
+    · exfalso
+      have hp2 : 2 < p := by omega
+      have hcore := thm_1_2_algebraic_core_proof (F := F) hp hp3 prof
+      rcases (hcore.2.2 hq2).2 with ⟨κ, _, _, _, hcCore_min, _, _⟩
+      set cCore : ℕ := p ^ κ * prof.L_III p
+      have hcCore_min' : ∀ c : ℤ, (∃ w : CentralWeightVec prof, InLambdaCent p prof w c) ↔ ((cCore : ℤ) ∣ c) := by
+        simpa [cCore, hcase] using hcCore_min
+      have hd1 : (cMin : ℤ) ∣ (cCore : ℤ) := (hcMin_min (cCore : ℤ)).mp ((hcCore_min' (cCore : ℤ)).mpr (dvd_refl _))
+      have hd2 : (cCore : ℤ) ∣ (cMin : ℤ) := (hcCore_min' (cMin : ℤ)).mp ((hcMin_min (cMin : ℤ)).mpr (dvd_refl _))
+      have hcEq : cMin = cCore := Nat.dvd_antisymm (Int.natCast_dvd_natCast.mp hd1) (Int.natCast_dvd_natCast.mp hd2)
+      have hLpos : 0 < prof.L_III p := L_III_pos hp2 prof
+      have hL_dvd : prof.L_III p ∣ cMin := by rw [hcEq]; exact dvd_mul_left _ _
+      have hmu2_in : InCentralMultKernel p prof w0 (-1) (LStrictElem.mu2DiagPart prof) :=
+        (hker (-1) (LStrictElem.mu2DiagPart prof)).mpr (Or.inr ⟨rfl, rfl⟩)
+      have htpow := centralMultKernel_t_pow_eq_one hp hp3 prof hq2 cMin hL_dvd w0 hw0 (-1) _ hmu2_in
+      have hdiv_eq : cMin / prof.L_III p = p ^ κ := by
+        rw [hcEq]; exact Nat.mul_div_cancel _ hLpos
+      rw [hdiv_eq] at htpow
+      exact hneg1_ne_one hp hp3 (units_pow_char_pow_eq_one hp (-1) κ htpow)
+  · intro hp hp3 hq2 ⟨w0, cMin, hcMin_pos, hw0, hcMin_min, _, hker⟩
+    by_cases hcase : 0 < prof.q1_sd ∧ Odd (prof.L_III p)
+    · exfalso
+      have hp2 : 2 < p := by omega
+      have hp_odd : Odd p := hp.odd_of_ne_two (by omega)
+      have hcore := thm_1_2_algebraic_core_proof (F := F) hp hp3 prof
+      rcases (hcore.2.2 hq2).2 with ⟨κ, _, _, _, hcCore_min, _, _⟩
+      set cCore : ℕ := 2 * p ^ κ * prof.L_III p
+      have hcCore_min' : ∀ c : ℤ, (∃ w : CentralWeightVec prof, InLambdaCent p prof w c) ↔ ((cCore : ℤ) ∣ c) := by
+        simpa [cCore, hcase] using hcCore_min
+      have hd1 : (cMin : ℤ) ∣ (cCore : ℤ) := (hcMin_min (cCore : ℤ)).mp ((hcCore_min' (cCore : ℤ)).mpr (dvd_refl _))
+      have hd2 : (cCore : ℤ) ∣ (cMin : ℤ) := (hcCore_min' (cMin : ℤ)).mp ((hcMin_min (cMin : ℤ)).mpr (dvd_refl _))
+      have hcEq : cMin = cCore := Nat.dvd_antisymm (Int.natCast_dvd_natCast.mp hd1) (Int.natCast_dvd_natCast.mp hd2)
+      have hneg1_sq : (-1 : Fˣ) ^ (2 : ℤ) = 1 := by simp
+      have hneg1_zpow_even : ∀ z : ℤ, Even z → ((-1 : Fˣ) ^ z) = 1 := by
+        rintro z ⟨r, rfl⟩
+        rw [show r + r = 2 * r by ring, zpow_mul, hneg1_sq, one_zpow]
+      have hneg1_zpow_odd : ∀ z : ℤ, Odd z → ((-1 : Fˣ) ^ z) = -1 := by
+        rintro z ⟨r, rfl⟩
+        rw [zpow_add, zpow_one, zpow_mul, hneg1_sq, one_zpow, one_mul]
+      have hneg1_zpow_mod2 : ∀ a b : ℤ, a % 2 = b % 2 → ((-1 : Fˣ) ^ a) = ((-1 : Fˣ) ^ b) := by
+        intro a b hmod
+        rcases Int.even_or_odd a with ha | ha
+        · have hb : Even b := Int.even_iff.mpr (by rw [← hmod]; exact Int.even_iff.mp ha)
+          rw [hneg1_zpow_even a ha, hneg1_zpow_even b hb]
+        · have hb : Odd b := Int.odd_iff.mpr (by rw [← hmod]; exact Int.odd_iff.mp ha)
+          rw [hneg1_zpow_odd a ha, hneg1_zpow_odd b hb]
+      have h2c : (2 : ℤ) ∣ (cMin : ℤ) := ⟨(p ^ κ * prof.L_III p : ℕ), by rw [hcEq]; dsimp only [cCore]; push_cast; ring⟩
+      have hc2 : (cMin : ℤ) % 2 = 0 := Int.emod_eq_zero_of_dvd h2c
+      have hnsd_mod2 : ∀ (j : Fin prof.I_nsd) (α : Fin (prof.typeI_nsd j).n),
+          w0.u_nsd j α % 2 = w0.u_nsd j ⟨0, (prof.typeI_nsd j).hn⟩ % 2 ∧
+          w0.v_nsd j α % 2 = w0.u_nsd j ⟨0, (prof.typeI_nsd j).hn⟩ % 2 := by
+        intro j
+        have hstep : ∀ (α : Fin (prof.typeI_nsd j).n) (h : α.val + 1 < (prof.typeI_nsd j).n),
+            w0.u_nsd j α % 2 = w0.u_nsd j ⟨α.val + 1, h⟩ % 2 := by
+          intro α h
+          have he := hw0.2.1 j α h
+          have hv := hw0.1 j ⟨α.val + 1, h⟩
+          have hp_oddZ : Odd (p : ℤ) := by rcases hp_odd with ⟨r, hr⟩; exact ⟨(r : ℤ), by exact_mod_cast hr⟩
+          have hpk : ((p : ℤ) ^ (prof.typeI_nsd j).k α) % 2 = 1 := Int.odd_iff.mp hp_oddZ.pow
+          have hpl : ((p : ℤ) ^ (prof.typeI_nsd j).l ⟨α.val + 1, h⟩) % 2 = 1 := Int.odd_iff.mp hp_oddZ.pow
+          have h1 : ((p : ℤ) ^ (prof.typeI_nsd j).k α * w0.u_nsd j α +
+              (p : ℤ) ^ (prof.typeI_nsd j).l ⟨α.val + 1, h⟩ * ((cMin : ℤ) - w0.u_nsd j ⟨α.val + 1, h⟩)) % 2 = 0 := by
+            have : w0.v_nsd j ⟨α.val + 1, h⟩ = (cMin : ℤ) - w0.u_nsd j ⟨α.val + 1, h⟩ := by linarith
+            rw [← this, he]; exact hc2
+          have h2 : (((p : ℤ) ^ (prof.typeI_nsd j).k α % 2) * (w0.u_nsd j α % 2) +
+              ((p : ℤ) ^ (prof.typeI_nsd j).l ⟨α.val + 1, h⟩ % 2) *
+                (((cMin : ℤ) - w0.u_nsd j ⟨α.val + 1, h⟩) % 2)) % 2 = 0 := by
+            simpa [Int.add_emod, Int.mul_emod] using h1
+          rw [hpk, hpl] at h2; omega
+        have hconst : ∀ (m : ℕ) (hm : m < (prof.typeI_nsd j).n),
+            w0.u_nsd j ⟨m, hm⟩ % 2 = w0.u_nsd j ⟨0, (prof.typeI_nsd j).hn⟩ % 2 := by
+          intro m; induction m with
+          | zero => intro _; rfl
+          | succ m ih => intro hm; rw [← hstep ⟨m, Nat.lt_of_succ_lt hm⟩ hm, ih _]
+        intro α
+        have hu : w0.u_nsd j α % 2 = w0.u_nsd j ⟨0, (prof.typeI_nsd j).hn⟩ % 2 := hconst α.val α.isLt
+        have hsum := hw0.1 j α
+        exact ⟨hu, by omega⟩
+      have hsd_odd : ∀ (i : Fin prof.I_sd) (α : Fin (prof.typeI_sd i).n), Odd (w0.u_sd i α) := by
+        intro i
+        have hc_even : Even cMin := ⟨p ^ κ * prof.L_III p, by rw [hcEq]; dsimp only [cCore]; ring⟩
+        have hc_half : Odd (cMin / 2) := by
+          have : cMin / 2 = p ^ κ * prof.L_III p := by
+            rw [hcEq]; dsimp only [cCore]; rw [mul_assoc, Nat.mul_div_cancel_left _ (by omega)]
+          rw [this]; exact (hp_odd.pow).mul hcase.2
+        exact sd_u_odd_of_cMin hp hp2 (prof.typeI_sd i) (prof.hSdI i) hc_half hc_even
+          (hw0.2.2.1 i) (hw0.2.2.2.1 i)
+      have hIII_even : ∀ (ν : Fin prof.q3) (α : Fin (prof.typeIII ν).t),
+          Even (w0.u_III ν α) ∧ Even (w0.v_III ν α) := by
+        intro ν α0
+        have hstep_u : (2 : ℤ) ∣ w0.u_III ν α0 ∧ (2 : ℤ) ∣ w0.v_III ν α0 := by
+          let b := prof.typeIII ν
+          have hc_dvd_L : b.cMin p ∣ prof.L_III p :=
+            Finset.dvd_lcm (f := fun μ => (prof.typeIII μ).cMin p) (Finset.mem_univ ν)
+          have hspec := b.cMin_spec hp2
+          set absD := (b.denomD p).natAbs
+          set wD := b.weights3B p (absD : ℤ)
+          set wP := primitiveVec wD
+          have hDne : b.denomD p ≠ 0 := b.denomD_ne_zero hp2
+          have hwD_ne : ∃ idx, wD idx ≠ 0 := by
+            by_contra hall; push Not at hall
+            have h1 := hall (Fin.castAdd b.t ⟨0, b.ht⟩)
+            have h2 := hall (Fin.natAdd b.t ⟨0, b.ht⟩)
+            have hsum : wD (Fin.castAdd b.t ⟨0, b.ht⟩) + wD (Fin.natAdd b.t ⟨0, b.ht⟩) = (absD : ℤ) := by
+              simp only [wD, TypeIIIBlock.weights3B, Fin.append_left, Fin.append_right, TypeIIIBlock.weights3B_v]; ring
+            have := Int.natAbs_pos.mpr hDne; omega
+          have hg_pos : 0 < weightGcd wD := weightGcd_pos_of_ne_zero hwD_ne
+          have hD_dvd_abs : b.denomD p ∣ (absD : ℤ) := Int.dvd_natAbs.mpr (dvd_refl _)
+          have hu_c := b.weights3B_unique hp2 (hw0.2.2.2.2.1 ν) (hw0.2.2.2.2.2 ν)
+          have hu_D := b.weights3B_unique hp2
+            (u := fun β => wD (Fin.castAdd b.t β)) (v := fun β => wD (Fin.natAdd b.t β))
+            (fun β => by simp only [wD, TypeIIIBlock.weights3B, Fin.append_left, Fin.append_right, TypeIIIBlock.weights3B_v]; ring)
+            (fun β => by simpa only [wD, TypeIIIBlock.weights3B, Fin.append_left, Fin.append_right] using b.weights3B_edge hD_dvd_abs β)
+          have hwP_mul : ∀ idx, (weightGcd wD : ℤ) * wP idx = wD idx := fun idx =>
+            Int.mul_ediv_cancel' (weightGcd_dvd wD idx)
+          have hcMin_mulZ : (b.cMin p : ℤ) * (weightGcd wD : ℤ) = (absD : ℤ) := by exact_mod_cast hspec.2.1
+          set q := 2 * p ^ κ * (prof.L_III p / b.cMin p)
+          have hq_mul : (cMin : ℤ) = (q : ℤ) * (b.cMin p : ℤ) := by
+            have : cMin = q * b.cMin p := by
+              rw [hcEq]; dsimp only [cCore, q]
+              rw [Nat.mul_assoc (2 * p ^ κ), Nat.div_mul_cancel hc_dvd_L]
+            exact_mod_cast this
+          have hu_eq : w0.u_III ν α0 = (q : ℤ) * wP (Fin.castAdd b.t α0) := by
+            apply Int.eq_of_mul_eq_mul_left hDne
+            apply Int.eq_of_mul_eq_mul_left (show (weightGcd wD : ℤ) ≠ 0 by omega)
+            calc (weightGcd wD : ℤ) * (b.denomD p * w0.u_III ν α0)
+                = (weightGcd wD : ℤ) * ((cMin : ℤ) * b.weights3B_u p 1 α0) := by rw [(hu_c α0).1]
+              _ = (q : ℤ) * (((b.cMin p : ℤ) * (weightGcd wD : ℤ)) * b.weights3B_u p 1 α0) := by rw [hq_mul]; ring
+              _ = (q : ℤ) * ((absD : ℤ) * b.weights3B_u p 1 α0) := by rw [hcMin_mulZ]
+              _ = (q : ℤ) * (b.denomD p * wD (Fin.castAdd b.t α0)) := by rw [← (hu_D α0).1]
+              _ = (weightGcd wD : ℤ) * (b.denomD p * ((q : ℤ) * wP (Fin.castAdd b.t α0))) := by
+                  rw [← hwP_mul]; ring
+          have hv_eq : w0.v_III ν α0 = (q : ℤ) * wP (Fin.natAdd b.t α0) := by
+            apply Int.eq_of_mul_eq_mul_left hDne
+            apply Int.eq_of_mul_eq_mul_left (show (weightGcd wD : ℤ) ≠ 0 by omega)
+            calc (weightGcd wD : ℤ) * (b.denomD p * w0.v_III ν α0)
+                = (weightGcd wD : ℤ) * ((cMin : ℤ) * (b.denomD p - b.weights3B_u p 1 α0)) := by rw [(hu_c α0).2]
+              _ = (q : ℤ) * (((b.cMin p : ℤ) * (weightGcd wD : ℤ)) * (b.denomD p - b.weights3B_u p 1 α0)) := by rw [hq_mul]; ring
+              _ = (q : ℤ) * ((absD : ℤ) * (b.denomD p - b.weights3B_u p 1 α0)) := by rw [hcMin_mulZ]
+              _ = (q : ℤ) * (b.denomD p * wD (Fin.natAdd b.t α0)) := by rw [← (hu_D α0).2]
+              _ = (weightGcd wD : ℤ) * (b.denomD p * ((q : ℤ) * wP (Fin.natAdd b.t α0))) := by
+                  rw [← hwP_mul]; ring
+          have h2q : (2 : ℤ) ∣ (q : ℤ) := ⟨(p ^ κ * (prof.L_III p / b.cMin p) : ℕ), by push_cast [q]; ring⟩
+          exact ⟨by rw [hu_eq]; exact dvd_mul_of_dvd_left h2q _,
+            by rw [hv_eq]; exact dvd_mul_of_dvd_left h2q _⟩
+        exact ⟨even_iff_two_dvd.mpr hstep_u.1, even_iff_two_dvd.mpr hstep_u.2⟩
+      let ε : Fin prof.I_nsd → Fˣ := fun j => (-1 : Fˣ) ^ (w0.u_nsd j ⟨0, (prof.typeI_nsd j).hn⟩)
+      have hε_sq : ∀ j : Fin prof.I_nsd, ε j * ε j = 1 := by
+        intro j; dsimp only [ε]; rw [← zpow_add, show w0.u_nsd j ⟨0, (prof.typeI_nsd j).hn⟩ +
+          w0.u_nsd j ⟨0, (prof.typeI_nsd j).hn⟩ = 2 * w0.u_nsd j ⟨0, (prof.typeI_nsd j).hn⟩ by ring,
+          zpow_mul, hneg1_sq, one_zpow]
+      have hε_frob : ∀ (j : Fin prof.I_nsd) (f : ℕ), ((ε j : Fˣ) : F) ^ (p ^ f) = ((ε j : Fˣ) : F) := by
+        intro j f
+        rcases hp_odd.pow (n := f) with ⟨r, hr⟩
+        have hsqF : ((ε j : Fˣ) : F) ^ 2 = 1 := by
+          rw [sq, ← Units.val_mul, hε_sq j, Units.val_one]
+        rw [hr, pow_add, pow_one, pow_mul, hsqF, one_pow, one_mul]
+      let g : LStrictElem prof :=
+        { g_I_nsd := fun j => ((ε j : Fˣ) : F) • 1
+          g_I_sd := fun _ => -1
+          g_II_nsd := fun _ => 1
+          g_II_sd := fun _ => 1 }
+      have hg_in : InCentralMultKernel p prof w0 (-1) g := by
+        refine ⟨⟨fun j => ?_, fun _ => by simp [g, InSpGroup],
+          fun _ => by simp [g], fun _ => by simp [g, InSpGroup]⟩, ?_, ?_, ?_⟩
+        · simp only [g, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin]
+          exact ((ε j).isUnit).pow _
+        · intro j α
+          have hmf : matFrob p (frobExp (prof.typeI_nsd j).hn (prof.typeI_nsd j).k (prof.typeI_nsd j).l α)
+              (g.g_I_nsd j) = ((ε j : Fˣ) : F) • (1 : Matrix (Fin (prof.m_nsd j)) (Fin (prof.m_nsd j)) F) := by
+            ext a b
+            simp only [g, matFrob, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
+            split_ifs
+            · rw [mul_one]; exact hε_frob j _
+            · rw [mul_zero]; exact zero_pow (pow_ne_zero _ hp.ne_zero)
+          dsimp only
+          rw [hmf, hneg1_zpow_mod2 _ _ (hnsd_mod2 j α).1, hneg1_zpow_mod2 _ _ (hnsd_mod2 j α).2]
+          constructor
+          · rw [smul_smul, ← Units.val_mul, hε_sq j, Units.val_one, one_smul]
+          · simp [Matrix.transpose_smul, Matrix.transpose_one, ε]
+        · intro i α
+          rw [hneg1_zpow_odd _ (hsd_odd i α)]
+          have hmf : matFrob p (frobExp (prof.typeI_sd i).hn (prof.typeI_sd i).k (prof.typeI_sd i).l α)
+              (-1 : Matrix (Fin (prof.m_sd i + prof.m_sd i)) (Fin (prof.m_sd i + prof.m_sd i)) F) = -1 := by
+            ext a b
+            simp only [matFrob, Matrix.neg_apply, Matrix.one_apply]
+            split_ifs
+            · exact (hp_odd.pow).neg_one_pow
+            · rw [neg_zero]; exact zero_pow (pow_ne_zero _ hp.ne_zero)
+          simp only [g, hmf, Units.val_neg, Units.val_one, neg_smul, one_smul, neg_neg]
+        · intro ν α
+          exact ⟨hneg1_zpow_even _ (hIII_even ν α).1, hneg1_zpow_even _ (hIII_even ν α).2⟩
+      exact hneg1_ne_one hp hp3 ((hker (-1) g).mp hg_in).1
+    · simp [SkryabinProfile.regime, SkryabinProfile.expectedToralRank, hq2, hcase]
 
 end PremetStrade
 
